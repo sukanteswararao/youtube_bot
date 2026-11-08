@@ -75,9 +75,8 @@ def generate_viral_content():
 
 def generate_voiceover(script_text, output_file):
     print("Generating ElevenLabs high-quality voiceover...")
-    # Adam (pNInz6obpgDQGcFmaJgB) is the official free-tier supported voice
     audio_generator = eleven_client.text_to_speech.convert(
-        voice_id="pNInz6obpgDQGcFmaJgB",
+        voice_id="pNInz6obpgDQGcFmaJgB",  # Free-tier supported voice
         optimize_streaming_latency="0",
         output_format="mp3_44100_128",
         text=script_text,
