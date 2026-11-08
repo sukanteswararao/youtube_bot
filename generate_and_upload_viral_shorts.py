@@ -5,10 +5,11 @@ import urllib.parse
 import urllib.request
 import subprocess
 import pickle
+import asyncio
+import edge_tts
 from datetime import datetime
 from google import genai
 from google.genai import types
-from elevenlabs.client import ElevenLabs
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -16,14 +17,11 @@ from google.auth.transport.requests import Request
 
 # --- API KEYS ---
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AQ.Ab8RN6LFzcGwuVJMyeaCbbR2AjM_o4sbvwLGKXxNvQayZk6Agw")
-ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "sk_bf8eeb5442669d80ad7fed0a3d3dc2e5cba972ce0de78670")
 
-# v1alpha ఎండ్‌పాయింట్ ద్వారా 404 ఎర్రర్స్ రాకుండా సెట్ చేస్తున్నాం
 gemini_client = genai.Client(
     api_key=GEMINI_API_KEY,
     http_options={'api_version': 'v1alpha'}
 )
-eleven_client = ElevenLabs(api_key=ELEVEN_API_KEY)
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 AUDIO_OUTPUT = f"audio_{timestamp}.mp3"
@@ -49,7 +47,6 @@ def generate_viral_content():
     }
     """
     
-    # ఒకవేళ ఏదైనా మోడల్ 503 బిజీగా ఉంటే ఆటోమేటిక్‌గా నెక్స్ట్ మోడల్‌కు వెళ్తుంది
     candidate_models = [
         'gemini-2.0-flash',
         'gemini-2.5-flash-lite',
@@ -75,19 +72,14 @@ def generate_viral_content():
 
     raise RuntimeError("All models failed to generate content.")
 
+async def create_voiceover_async(script_text, output_file):
+    voice = "en-US-ChristopherNeural"
+    communicate = edge_tts.Communicate(script_text, voice)
+    await communicate.save(output_file)
+
 def generate_voiceover(script_text, output_file):
-    print("Generating ElevenLabs voiceover...")
-    audio_generator = eleven_client.text_to_speech.convert(
-        voice_id="pNInz6obpgDQGcFmaJgB",  # Adam - Free Tier API Supported
-        optimize_streaming_latency="0",
-        output_format="mp3_44100_128",
-        text=script_text,
-        model_id="eleven_multilingual_v2"
-    )
-    with open(output_file, "wb") as f:
-        for chunk in audio_generator:
-            if chunk:
-                f.write(chunk)
+    print("Generating natural neural voiceover (Free & Unlimited)...")
+    asyncio.run(create_voiceover_async(script_text, output_file))
     print(f"Audio saved to: {output_file}")
 
 def download_ai_images(image_prompts):
