@@ -5,7 +5,7 @@ from elevenlabs.client import ElevenLabs
 
 # --- API KEYS ---
 GEMINI_API_KEY = "AQ.Ab8RN6LFzcGwuVJMyeaCbbR2AjM_o4sbvwLGKXxNvQayZk6Agw"
-ELEVEN_API_KEY = "sk_bf8eeb5442669d80ad7fed0a3d3dc2e5cba972ce0de78670"  # Paste your valid ElevenLabs key here
+ELEVEN_API_KEY = "2e35a56e3f275383983dd4dd66eb62c4de4ebeb83b2eb65759550ae5709b83c1"  # Paste your valid ElevenLabs key here
 
 # --- FILE PATHS ---
 AUDIO_OUTPUT = "english_voice.mp3"
