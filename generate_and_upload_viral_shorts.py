@@ -18,10 +18,13 @@ from google.auth.transport.requests import Request
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AQ.Ab8RN6LFzcGwuVJMyeaCbbR2AjM_o4sbvwLGKXxNvQayZk6Agw")
 ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "sk_bf8eeb5442669d80ad7fed0a3d3dc2e5cba972ce0de78670")
 
-gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+# v1alpha ఎండ్‌పాయింట్ ద్వారా 404 ఎర్రర్స్ రాకుండా సెట్ చేస్తున్నాం
+gemini_client = genai.Client(
+    api_key=GEMINI_API_KEY,
+    http_options={'api_version': 'v1alpha'}
+)
 eleven_client = ElevenLabs(api_key=ELEVEN_API_KEY)
 
-# Dynamic filenames generated with timestamp
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 AUDIO_OUTPUT = f"audio_{timestamp}.mp3"
 FINAL_SHORT = f"short_{timestamp}.mp4"
@@ -46,27 +49,36 @@ def generate_viral_content():
     }
     """
     
-    for attempt in range(1, 4):
+    # ఒకవేళ ఏదైనా మోడల్ 503 బిజీగా ఉంటే ఆటోమేటిక్‌గా నెక్స్ట్ మోడల్‌కు వెళ్తుంది
+    candidate_models = [
+        'gemini-2.0-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-3.7-flash',
+        'gemini-3-flash-preview'
+    ]
+    
+    for model_name in candidate_models:
         try:
-            print(f"Requesting content using gemini-flash-latest (Attempt {attempt})...")
+            print(f"Trying model: {model_name}...")
             response = gemini_client.models.generate_content(
-                model='gemini-flash-latest',
+                model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json"
                 )
             )
+            print(f"Success with model: {model_name}!")
             return json.loads(response.text)
         except Exception as e:
-            print(f"Error on attempt {attempt}: {e}")
-            time.sleep(3 * attempt)
+            print(f"Model {model_name} failed: {e}. Moving to next candidate...")
+            time.sleep(2)
 
-    raise RuntimeError("Failed to generate content after retries.")
+    raise RuntimeError("All models failed to generate content.")
 
 def generate_voiceover(script_text, output_file):
     print("Generating ElevenLabs voiceover...")
     audio_generator = eleven_client.text_to_speech.convert(
-        voice_id="21m00Tcm4TlvDq8ikWAM",  # Rachel
+        voice_id="21m00Tcm4TlvDq8ikWAM",
         optimize_streaming_latency="0",
         output_format="mp3_44100_128",
         text=script_text,
