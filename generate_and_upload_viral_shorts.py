@@ -16,7 +16,7 @@ from google.auth.transport.requests import Request
 
 # --- API KEYS ---
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AQ.Ab8RN6LFzcGwuVJMyeaCbbR2AjM_o4sbvwLGKXxNvQayZk6Agw")
-ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "2e35a56e3f275383983dd4dd66eb62c4de4ebeb83b2eb65759550ae5709b83c1")
+ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "sk_32c20efe8fa0b7397a3caf8bd888d5999c48119532c78f54")
 
 gemini_client = genai.Client(
     api_key=GEMINI_API_KEY,
