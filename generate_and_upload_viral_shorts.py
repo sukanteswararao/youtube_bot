@@ -85,14 +85,23 @@ def generate_voiceover(script_text, output_file):
 def download_ai_images(image_prompts):
     print("Generating 4 unique AI visual scenes...")
     image_paths = []
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+
     for i, p in enumerate(image_prompts):
-        encoded_prompt = urllib.parse.quote(f"{p}, vertical 9:16 aspect ratio, cinematic lighting, 8k render")
-        img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&model=flux&nologo=true"
+        encoded_prompt = urllib.parse.quote(f"{p}, 9:16 vertical orientation, highly detailed, photorealistic")
+        # 100% ఉచిత మరియు వేగవంతమైన పబ్లిక్ ఎండ్‌పాయింట్
+        img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&nologo=true&seed={int(time.time()) + i}"
+        
         file_name = f"scene_{i}.jpg"
-        urllib.request.urlretrieve(img_url, file_name)
+        
+        req = urllib.request.Request(img_url, headers=headers)
+        with urllib.request.urlopen(req) as resp, open(file_name, 'wb') as f:
+            f.write(resp.read())
+            
         image_paths.append(file_name)
         print(f"Downloaded scene {i+1}/4")
         time.sleep(1)
+        
     return image_paths
 
 def render_dynamic_short(image_paths, audio_file, output_file):
