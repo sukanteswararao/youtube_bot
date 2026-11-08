@@ -21,7 +21,7 @@ ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "sk_bf8eeb5442669d80ad7fed0a3d
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 eleven_client = ElevenLabs(api_key=ELEVEN_API_KEY)
 
-# Dynamic timestamped filenames for each execution
+# Dynamic filenames generated with timestamp
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 AUDIO_OUTPUT = f"audio_{timestamp}.mp3"
 FINAL_SHORT = f"short_{timestamp}.mp4"
@@ -46,25 +46,22 @@ def generate_viral_content():
     }
     """
     
-    # Try gemini-2.0-flash first, fallback to gemini-1.5-flash with retries on high demand (503)
-    models_to_try = ['gemini-2.0-flash', 'gemini-1.5-flash']
-    for model_name in models_to_try:
-        for attempt in range(1, 4):
-            try:
-                print(f"Requesting content using {model_name} (Attempt {attempt})...")
-                response = gemini_client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json"
-                    )
+    for attempt in range(1, 4):
+        try:
+            print(f"Requesting content using gemini-flash-latest (Attempt {attempt})...")
+            response = gemini_client.models.generate_content(
+                model='gemini-flash-latest',
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json"
                 )
-                return json.loads(response.text)
-            except Exception as e:
-                print(f"Error on {model_name} (attempt {attempt}): {e}")
-                time.sleep(4 * attempt)
+            )
+            return json.loads(response.text)
+        except Exception as e:
+            print(f"Error on attempt {attempt}: {e}")
+            time.sleep(3 * attempt)
 
-    raise RuntimeError("Failed to generate content after trying multiple Gemini models.")
+    raise RuntimeError("Failed to generate content after retries.")
 
 def generate_voiceover(script_text, output_file):
     print("Generating ElevenLabs voiceover...")
