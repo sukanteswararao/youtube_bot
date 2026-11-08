@@ -40,19 +40,19 @@ def generate_viral_content():
       "script": "A fast-paced, highly engaging 45-second voiceover script in English. No stage directions, no speaker tags. Pure spoken words.",
       "description": "Engaging description with hashtags #NextGenAIFeed #AI #TechNews #FutureTech",
       "image_prompts": [
-        "Photorealistic 8k vertical 9:16 visual prompt describing scene 1 of this news, ultra detailed, futuristic lighting",
-        "Photorealistic 8k vertical 9:16 visual prompt describing scene 2 of this news, high tech cinematic",
-        "Photorealistic 8k vertical 9:16 visual prompt describing scene 3 of this news, dramatic laboratory or tech scene",
-        "Photorealistic 8k vertical 9:16 visual prompt describing scene 4 of this news, futuristic breakthrough concept"
+        "futuristic artificial intelligence neural network glowing nodes dark tech vertical",
+        "humanoid robot advanced cybernetic engineering high tech laboratory vertical",
+        "quantum computer microchip glowing cyan circuits supercomputer vertical",
+        "futuristic digital city with high speed fiber optics glowing vertical"
       ]
     }
     """
     
     candidate_models = [
-        'gemini-2.0-flash',
-        'gemini-2.5-flash-lite',
         'gemini-3.7-flash',
-        'gemini-3-flash-preview'
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-flash-latest'
     ]
     
     for model_name in candidate_models:
@@ -76,7 +76,7 @@ def generate_viral_content():
 def generate_voiceover(script_text, output_file):
     print("Generating ElevenLabs high-quality voiceover...")
     audio_generator = eleven_client.text_to_speech.convert(
-        voice_id="pNInz6obpgDQGcFmaJgB",  # Free-tier supported voice
+        voice_id="pNInz6obpgDQGcFmaJgB",
         optimize_streaming_latency="0",
         output_format="mp3_44100_128",
         text=script_text,
@@ -88,32 +88,50 @@ def generate_voiceover(script_text, output_file):
                 f.write(chunk)
     print(f"Audio saved to: {output_file}")
 
+def create_fallback_visual(index, file_name):
+    """Creates a futuristic abstract background natively if an external image API fails."""
+    gradients = [
+        "testsrc=size=1080x1920:rate=1,format=yuv420p,hue=s=0.6:h=180",
+        "testsrc=size=1080x1920:rate=1,format=yuv420p,hue=s=0.8:h=260",
+        "testsrc=size=1080x1920:rate=1,format=yuv420p,hue=s=0.7:h=320",
+        "testsrc=size=1080x1920:rate=1,format=yuv420p,hue=s=0.9:h=40"
+    ]
+    grad = gradients[index % len(gradients)]
+    cmd = f'ffmpeg -y -f lavfi -i "{grad}" -frames:v 1 {file_name}'
+    subprocess.run(cmd, shell=True, check=True)
+
 def download_ai_images(image_prompts):
-    print("Generating 4 unique AI visual scenes...")
+    print("Generating 4 unique visual scenes...")
     image_paths = []
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
     for i, p in enumerate(image_prompts):
-        encoded_prompt = urllib.parse.quote(f"{p}, 9:16 vertical orientation, highly detailed, photorealistic")
-        img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&nologo=true&seed={int(time.time()) + i}"
         file_name = f"scene_{i}.jpg"
+        clean_prompt = urllib.parse.quote(p)
+        img_url = f"https://image.pollinations.ai/prompt/{clean_prompt}?width=1080&height=1920&nologo=true"
         
-        req = urllib.request.Request(img_url, headers=headers)
-        with urllib.request.urlopen(req) as resp, open(file_name, 'wb') as f:
-            f.write(resp.read())
+        try:
+            req = urllib.request.Request(img_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp, open(file_name, 'wb') as f:
+                f.write(resp.read())
+            print(f"Downloaded scene {i+1}/4 from AI image provider")
+            time.sleep(3)
+        except Exception as e:
+            print(f"Image API returned error ({e}). Generating fallback high-tech scene {i+1}...")
+            create_fallback_visual(i, file_name)
             
         image_paths.append(file_name)
-        print(f"Downloaded scene {i+1}/4")
-        time.sleep(1)
         
     return image_paths
 
-def render_dynamic_short(image_paths, audio_file, output_file):
-    print("Rendering video with dynamic zoom and audio sync via FFmpeg...")
+def render_dynamic_short(image_paths, audio_file, output_file, meta):
+    print("Rendering video with dynamic zoom, headline overlays, and audio sync...")
     
     cmd_probe = f'ffprobe -i {audio_file} -show_entries format=duration -v quiet -of csv="p=0"'
     duration = float(subprocess.check_output(cmd_probe, shell=True).decode().strip())
     per_img_duration = duration / len(image_paths)
+    
+    headline = meta.get("title", "AI BREAKTHROUGH").replace('"', '').replace("'", "")[:45]
     
     filter_complex = ""
     inputs = ""
@@ -122,7 +140,11 @@ def render_dynamic_short(image_paths, audio_file, output_file):
         filter_complex += f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.0015,1.25)':d={int(per_img_duration*30)}:s=1080x1920:fps=30[v{i}];"
     
     concat_inputs = "".join([f"[v{i}]" for i in range(len(image_paths))])
-    filter_complex += f"{concat_inputs}concat=n={len(image_paths)}:v=1:a=0[outv]"
+    filter_complex += (
+        f"{concat_inputs}concat=n={len(image_paths)}:v=1:a=0[rawv];"
+        f"[rawv]drawtext=text='NEXTGEN AI FEED':fontcolor=yellow:fontsize=46:x=(w-text_w)/2:y=240,"
+        f"drawtext=text='{headline}':fontcolor=white:fontsize=40:x=(w-text_w)/2:y=350:box=1:boxcolor=black@0.6:boxborderw=15[outv]"
+    )
     
     ffmpeg_cmd = (
         f'ffmpeg -y {inputs}-i {audio_file} '
@@ -174,5 +196,5 @@ if __name__ == "__main__":
     content = generate_viral_content()
     generate_voiceover(content['script'], AUDIO_OUTPUT)
     images = download_ai_images(content['image_prompts'])
-    render_dynamic_short(images, AUDIO_OUTPUT, FINAL_SHORT)
+    render_dynamic_short(images, AUDIO_OUTPUT, FINAL_SHORT, content)
     upload_to_youtube(FINAL_SHORT, content)
