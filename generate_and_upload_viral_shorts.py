@@ -21,7 +21,7 @@ ELEVEN_API_KEY = os.environ.get("ELEVEN_API_KEY", "sk_bf8eeb5442669d80ad7fed0a3d
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 eleven_client = ElevenLabs(api_key=ELEVEN_API_KEY)
 
-# డైనమిక్ ఫైల్ పేర్లు (ప్రతి రన్‌కు ప్రత్యేకంగా ఉంటాయి)
+# Dynamic timestamped filenames for each execution
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 AUDIO_OUTPUT = f"audio_{timestamp}.mp3"
 FINAL_SHORT = f"short_{timestamp}.mp4"
@@ -46,19 +46,30 @@ def generate_viral_content():
     }
     """
     
-    response = gemini_client.models.generate_content(
-        model='gemini-3.8-flash',
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json"
-        )
-    )
-    return json.loads(response.text)
+    # Try gemini-2.0-flash first, fallback to gemini-1.5-flash with retries on high demand (503)
+    models_to_try = ['gemini-2.0-flash', 'gemini-1.5-flash']
+    for model_name in models_to_try:
+        for attempt in range(1, 4):
+            try:
+                print(f"Requesting content using {model_name} (Attempt {attempt})...")
+                response = gemini_client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json"
+                    )
+                )
+                return json.loads(response.text)
+            except Exception as e:
+                print(f"Error on {model_name} (attempt {attempt}): {e}")
+                time.sleep(4 * attempt)
+
+    raise RuntimeError("Failed to generate content after trying multiple Gemini models.")
 
 def generate_voiceover(script_text, output_file):
-    print("Generating ElevenLabs high-quality voiceover...")
+    print("Generating ElevenLabs voiceover...")
     audio_generator = eleven_client.text_to_speech.convert(
-        voice_id="21m00Tcm4TlvDq8ikWAM",  # Rachel or George
+        voice_id="21m00Tcm4TlvDq8ikWAM",  # Rachel
         optimize_streaming_latency="0",
         output_format="mp3_44100_128",
         text=script_text,
@@ -68,31 +79,28 @@ def generate_voiceover(script_text, output_file):
         for chunk in audio_generator:
             if chunk:
                 f.write(chunk)
-    print(f"Audio saved as {output_file}")
+    print(f"Audio saved to: {output_file}")
 
 def download_ai_images(image_prompts):
-    print("Generating and downloading 4 dynamic AI images for scenes...")
+    print("Generating 4 unique AI visual scenes...")
     image_paths = []
     for i, p in enumerate(image_prompts):
-        encoded_prompt = urllib.parse.quote(f"{p}, 9:16 aspect ratio, ultra-realistic, 8k cinematic")
-        # Pollinations FLUX Engine (Free, high-speed, dynamic visual generator)
+        encoded_prompt = urllib.parse.quote(f"{p}, vertical 9:16 aspect ratio, cinematic lighting, 8k render")
         img_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1080&height=1920&model=flux&nologo=true"
         file_name = f"scene_{i}.jpg"
         urllib.request.urlretrieve(img_url, file_name)
         image_paths.append(file_name)
-        print(f"Downloaded scene image {i+1}/4")
+        print(f"Downloaded scene {i+1}/4")
         time.sleep(1)
     return image_paths
 
 def render_dynamic_short(image_paths, audio_file, output_file):
-    print("Merging AI visuals with dynamic zoom and voiceover via FFmpeg...")
+    print("Rendering video with dynamic zoom and audio sync via FFmpeg...")
     
-    # గెట్ ఆడియో డ్యురేషన్
     cmd_probe = f'ffprobe -i {audio_file} -show_entries format=duration -v quiet -of csv="p=0"'
     duration = float(subprocess.check_output(cmd_probe, shell=True).decode().strip())
     per_img_duration = duration / len(image_paths)
     
-    # FFmpeg ద్వారా ప్రతి ఫోటోకు Ken-Burns స్మూత్ జూమ్ మరియు క్రాస్ ఫేడ్
     filter_complex = ""
     inputs = ""
     for i, img in enumerate(image_paths):
@@ -108,7 +116,7 @@ def render_dynamic_short(image_paths, audio_file, output_file):
         f'-map "[outv]" -map {len(image_paths)}:a -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest {output_file}'
     )
     subprocess.run(ffmpeg_cmd, shell=True, check=True)
-    print(f"Final Short rendered successfully: {output_file}")
+    print(f"Render complete: {output_file}")
 
 def get_authenticated_service():
     SCOPES = ['https://www.googleapis.com/auth/youtube.upload']
@@ -127,12 +135,13 @@ def get_authenticated_service():
     return build('youtube', 'v3', credentials=creds)
 
 def upload_to_youtube(video_path, meta):
+    print("Uploading to YouTube...")
     youtube = get_authenticated_service()
     body = {
         'snippet': {
             'title': meta['title'],
             'description': meta['description'],
-            'tags': ['Shorts', 'AI', 'NextGenAIFeed', 'Technology'],
+            'tags': ['Shorts', 'AI', 'NextGenAIFeed', 'TechNews'],
             'categoryId': '28'
         },
         'status': {
