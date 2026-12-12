@@ -1,0 +1,115 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsPop,Archivo Black,82,&H00FFFFFF,&H0000EAFF,&H00000000,&H99000000,-1,0,0,0,100,100,1,0,1,8,4,2,60,60,410,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.27,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}THERE{\c&H00FFFFFF&\fscx100\fscy100} IS NO
+Dialogue: 0,0:00:00.27,0:00:00.40,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THERE {\c&H0000EAFF&\fscx108\fscy108}IS{\c&H00FFFFFF&\fscx100\fscy100} NO
+Dialogue: 0,0:00:00.40,0:00:00.59,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THERE IS {\c&H0000EAFF&\fscx108\fscy108}NO{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:00.59,0:00:00.98,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}HUMAN{\c&H00FFFFFF&\fscx100\fscy100} ADRENALINE
+Dialogue: 0,0:00:00.98,0:00:01.57,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}HUMAN {\c&H0000EAFF&\fscx108\fscy108}ADRENALINE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.57,0:00:01.90,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}RUSH{\c&H00FFFFFF&\fscx100\fscy100} QUITE LIKE
+Dialogue: 0,0:00:01.90,0:00:02.21,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}RUSH {\c&H0000EAFF&\fscx108\fscy108}QUITE{\c&H00FFFFFF&\fscx100\fscy100} LIKE
+Dialogue: 0,0:00:02.21,0:00:02.43,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}RUSH QUITE {\c&H0000EAFF&\fscx108\fscy108}LIKE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.43,0:00:02.73,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}HEARING{\c&H00FFFFFF&\fscx100\fscy100} YOUR MANAGER
+Dialogue: 0,0:00:02.73,0:00:02.91,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}HEARING {\c&H0000EAFF&\fscx108\fscy108}YOUR{\c&H00FFFFFF&\fscx100\fscy100} MANAGER
+Dialogue: 0,0:00:02.91,0:00:03.42,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}HEARING YOUR {\c&H0000EAFF&\fscx108\fscy108}MANAGER{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.42,0:00:03.80,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}APPROACH{\c&H00FFFFFF&\fscx100\fscy100} YOUR DESK.
+Dialogue: 0,0:00:03.80,0:00:03.97,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}APPROACH {\c&H0000EAFF&\fscx108\fscy108}YOUR{\c&H00FFFFFF&\fscx100\fscy100} DESK.
+Dialogue: 0,0:00:03.97,0:00:04.82,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}APPROACH YOUR {\c&H0000EAFF&\fscx108\fscy108}DESK.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.85,0:00:05.94,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}INSTANTLY,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.94,0:00:06.59,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}THIRTY-SEVEN{\c&H00FFFFFF&\fscx100\fscy100} TABS OF
+Dialogue: 0,0:00:06.59,0:00:07.02,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THIRTY-SEVEN {\c&H0000EAFF&\fscx108\fscy108}TABS{\c&H00FFFFFF&\fscx100\fscy100} OF
+Dialogue: 0,0:00:07.02,0:00:07.15,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THIRTY-SEVEN TABS {\c&H0000EAFF&\fscx108\fscy108}OF{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:07.15,0:00:07.74,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ONLINE{\c&H00FFFFFF&\fscx100\fscy100} SHOPPING GET
+Dialogue: 0,0:00:07.74,0:00:08.22,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ONLINE {\c&H0000EAFF&\fscx108\fscy108}SHOPPING{\c&H00FFFFFF&\fscx100\fscy100} GET
+Dialogue: 0,0:00:08.22,0:00:08.44,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ONLINE SHOPPING {\c&H0000EAFF&\fscx108\fscy108}GET{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.44,0:00:09.10,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}MINIMIZED{\c&H00FFFFFF&\fscx100\fscy100} IN POINT
+Dialogue: 0,0:00:09.10,0:00:09.28,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}MINIMIZED {\c&H0000EAFF&\fscx108\fscy108}IN{\c&H00FFFFFF&\fscx100\fscy100} POINT
+Dialogue: 0,0:00:09.28,0:00:09.59,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}MINIMIZED IN {\c&H0000EAFF&\fscx108\fscy108}POINT{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.59,0:00:09.90,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}TWO{\c&H00FFFFFF&\fscx100\fscy100} SECONDS.
+Dialogue: 0,0:00:09.90,0:00:10.98,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}TWO {\c&H0000EAFF&\fscx108\fscy108}SECONDS.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.02,0:00:11.46,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}SUDDENLY{\c&H00FFFFFF&\fscx100\fscy100} YOU ADOPT
+Dialogue: 0,0:00:11.46,0:00:11.64,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}SUDDENLY {\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} ADOPT
+Dialogue: 0,0:00:11.64,0:00:12.07,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}SUDDENLY YOU {\c&H0000EAFF&\fscx108\fscy108}ADOPT{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.07,0:00:12.19,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}THE{\c&H00FFFFFF&\fscx100\fscy100} MOST INTENSE
+Dialogue: 0,0:00:12.19,0:00:12.47,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THE {\c&H0000EAFF&\fscx108\fscy108}MOST{\c&H00FFFFFF&\fscx100\fscy100} INTENSE
+Dialogue: 0,0:00:12.47,0:00:13.02,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THE MOST {\c&H0000EAFF&\fscx108\fscy108}INTENSE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.02,0:00:13.42,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}CORPORATE{\c&H00FFFFFF&\fscx100\fscy100} POSTURE
+Dialogue: 0,0:00:13.42,0:00:13.88,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}CORPORATE {\c&H0000EAFF&\fscx108\fscy108}POSTURE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.88,0:00:14.18,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}KNOWN{\c&H00FFFFFF&\fscx100\fscy100} TO SCIENCE.
+Dialogue: 0,0:00:14.18,0:00:14.32,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}KNOWN {\c&H0000EAFF&\fscx108\fscy108}TO{\c&H00FFFFFF&\fscx100\fscy100} SCIENCE.
+Dialogue: 0,0:00:14.32,0:00:15.36,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}KNOWN TO {\c&H0000EAFF&\fscx108\fscy108}SCIENCE.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.39,0:00:15.60,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} STARE
+Dialogue: 0,0:00:15.60,0:00:16.00,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOU {\c&H0000EAFF&\fscx108\fscy108}STARE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.00,0:00:16.74,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}FEROCIOUSLY{\c&H00FFFFFF&\fscx100\fscy100} AT AN
+Dialogue: 0,0:00:16.74,0:00:16.87,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FEROCIOUSLY {\c&H0000EAFF&\fscx108\fscy108}AT{\c&H00FFFFFF&\fscx100\fscy100} AN
+Dialogue: 0,0:00:16.87,0:00:17.01,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FEROCIOUSLY AT {\c&H0000EAFF&\fscx108\fscy108}AN{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.01,0:00:17.34,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}EMPTY{\c&H00FFFFFF&\fscx100\fscy100} SPREADSHEET,
+Dialogue: 0,0:00:17.34,0:00:18.22,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}EMPTY {\c&H0000EAFF&\fscx108\fscy108}SPREADSHEET,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:18.22,0:00:18.91,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}AGGRESSIVELY{\c&H00FFFFFF&\fscx100\fscy100} NODDING
+Dialogue: 0,0:00:18.91,0:00:19.42,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}AGGRESSIVELY {\c&H0000EAFF&\fscx108\fscy108}NODDING{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.42,0:00:19.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}LIKE{\c&H00FFFFFF&\fscx100\fscy100} YOU JUST
+Dialogue: 0,0:00:19.66,0:00:19.82,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}LIKE {\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} JUST
+Dialogue: 0,0:00:19.82,0:00:20.02,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}LIKE YOU {\c&H0000EAFF&\fscx108\fscy108}JUST{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.02,0:00:20.46,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}SOLVED{\c&H00FFFFFF&\fscx100\fscy100} GLOBAL
+Dialogue: 0,0:00:20.46,0:00:20.91,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}SOLVED {\c&H0000EAFF&\fscx108\fscy108}GLOBAL{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.91,0:00:22.09,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}INFLATION.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.09,0:00:22.29,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}YOUR{\c&H00FFFFFF&\fscx100\fscy100} FINGERS UNLEASH
+Dialogue: 0,0:00:22.29,0:00:22.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOUR {\c&H0000EAFF&\fscx108\fscy108}FINGERS{\c&H00FFFFFF&\fscx100\fscy100} UNLEASH
+Dialogue: 0,0:00:22.66,0:00:23.14,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOUR FINGERS {\c&H0000EAFF&\fscx108\fscy108}UNLEASH{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:23.14,0:00:23.76,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}FURIOUS{\c&H00FFFFFF&\fscx100\fscy100} TYPING
+Dialogue: 0,0:00:23.76,0:00:24.24,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FURIOUS {\c&H0000EAFF&\fscx108\fscy108}TYPING{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.24,0:00:24.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}SOUNDS{\c&H00FFFFFF&\fscx100\fscy100} ACROSS
+Dialogue: 0,0:00:24.66,0:00:25.03,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}SOUNDS {\c&H0000EAFF&\fscx108\fscy108}ACROSS{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:25.03,0:00:25.73,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}COMPLETELY{\c&H00FFFFFF&\fscx100\fscy100} RANDOM
+Dialogue: 0,0:00:25.73,0:00:26.27,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}COMPLETELY {\c&H0000EAFF&\fscx108\fscy108}RANDOM{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.27,0:00:27.38,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}KEYS.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.38,0:00:27.57,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} PULL A
+Dialogue: 0,0:00:27.57,0:00:27.83,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOU {\c&H0000EAFF&\fscx108\fscy108}PULL{\c&H00FFFFFF&\fscx100\fscy100} A
+Dialogue: 0,0:00:27.83,0:00:27.94,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOU PULL {\c&H0000EAFF&\fscx108\fscy108}A{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.94,0:00:28.32,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}FACE{\c&H00FFFFFF&\fscx100\fscy100} LIKE THIS
+Dialogue: 0,0:00:28.32,0:00:28.57,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FACE {\c&H0000EAFF&\fscx108\fscy108}LIKE{\c&H00FFFFFF&\fscx100\fscy100} THIS
+Dialogue: 0,0:00:28.57,0:00:28.82,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FACE LIKE {\c&H0000EAFF&\fscx108\fscy108}THIS{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.82,0:00:29.32,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}QUARTERLY{\c&H00FFFFFF&\fscx100\fscy100} REPORT IS
+Dialogue: 0,0:00:29.32,0:00:29.76,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}QUARTERLY {\c&H0000EAFF&\fscx108\fscy108}REPORT{\c&H00FFFFFF&\fscx100\fscy100} IS
+Dialogue: 0,0:00:29.76,0:00:29.99,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}QUARTERLY REPORT {\c&H0000EAFF&\fscx108\fscy108}IS{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.99,0:00:30.68,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}PERSONALLY{\c&H00FFFFFF&\fscx100\fscy100} RUINING
+Dialogue: 0,0:00:30.68,0:00:31.20,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}PERSONALLY {\c&H0000EAFF&\fscx108\fscy108}RUINING{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.20,0:00:31.44,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}YOUR{\c&H00FFFFFF&\fscx100\fscy100} MARRIAGE.
+Dialogue: 0,0:00:31.44,0:00:32.50,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOUR {\c&H0000EAFF&\fscx108\fscy108}MARRIAGE.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.53,0:00:32.75,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}THEY{\c&H00FFFFFF&\fscx100\fscy100} SLOWLY WALK
+Dialogue: 0,0:00:32.75,0:00:33.19,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THEY {\c&H0000EAFF&\fscx108\fscy108}SLOWLY{\c&H00FFFFFF&\fscx100\fscy100} WALK
+Dialogue: 0,0:00:33.19,0:00:33.46,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}THEY SLOWLY {\c&H0000EAFF&\fscx108\fscy108}WALK{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.46,0:00:33.81,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}PAST{\c&H00FFFFFF&\fscx100\fscy100} WITHOUT SAYING
+Dialogue: 0,0:00:33.81,0:00:34.15,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}PAST {\c&H0000EAFF&\fscx108\fscy108}WITHOUT{\c&H00FFFFFF&\fscx100\fscy100} SAYING
+Dialogue: 0,0:00:34.15,0:00:34.48,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}PAST WITHOUT {\c&H0000EAFF&\fscx108\fscy108}SAYING{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:34.48,0:00:34.56,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}A{\c&H00FFFFFF&\fscx100\fscy100} SINGLE WORD.
+Dialogue: 0,0:00:34.56,0:00:34.92,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}A {\c&H0000EAFF&\fscx108\fscy108}SINGLE{\c&H00FFFFFF&\fscx100\fscy100} WORD.
+Dialogue: 0,0:00:34.92,0:00:35.69,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}A SINGLE {\c&H0000EAFF&\fscx108\fscy108}WORD.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.69,0:00:35.94,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} EXHALE IN
+Dialogue: 0,0:00:35.94,0:00:36.64,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOU {\c&H0000EAFF&\fscx108\fscy108}EXHALE{\c&H00FFFFFF&\fscx100\fscy100} IN
+Dialogue: 0,0:00:36.64,0:00:36.86,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}YOU EXHALE {\c&H0000EAFF&\fscx108\fscy108}IN{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.86,0:00:37.33,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}TOTAL{\c&H00FFFFFF&\fscx100\fscy100} RELIEF, ONLY
+Dialogue: 0,0:00:37.33,0:00:38.14,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}TOTAL {\c&H0000EAFF&\fscx108\fscy108}RELIEF,{\c&H00FFFFFF&\fscx100\fscy100} ONLY
+Dialogue: 0,0:00:38.14,0:00:38.53,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}TOTAL RELIEF, {\c&H0000EAFF&\fscx108\fscy108}ONLY{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:38.53,0:00:38.70,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}TO{\c&H00FFFFFF&\fscx100\fscy100} REALIZE YOU
+Dialogue: 0,0:00:38.70,0:00:39.35,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}TO {\c&H0000EAFF&\fscx108\fscy108}REALIZE{\c&H00FFFFFF&\fscx100\fscy100} YOU
+Dialogue: 0,0:00:39.35,0:00:39.56,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}TO REALIZE {\c&H0000EAFF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:39.56,0:00:40.23,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}FURIOUSLY{\c&H00FFFFFF&\fscx100\fscy100} TYPED FIVE
+Dialogue: 0,0:00:40.23,0:00:40.62,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FURIOUSLY {\c&H0000EAFF&\fscx108\fscy108}TYPED{\c&H00FFFFFF&\fscx100\fscy100} FIVE
+Dialogue: 0,0:00:40.62,0:00:41.11,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}FURIOUSLY TYPED {\c&H0000EAFF&\fscx108\fscy108}FIVE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:41.11,0:00:41.89,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}PARAGRAPHS{\c&H00FFFFFF&\fscx100\fscy100} INTO THE
+Dialogue: 0,0:00:41.89,0:00:42.13,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}PARAGRAPHS {\c&H0000EAFF&\fscx108\fscy108}INTO{\c&H00FFFFFF&\fscx100\fscy100} THE
+Dialogue: 0,0:00:42.13,0:00:42.26,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}PARAGRAPHS INTO {\c&H0000EAFF&\fscx108\fscy108}THE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:42.26,0:00:42.71,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}COMPANY{\c&H00FFFFFF&\fscx100\fscy100} GENERAL
+Dialogue: 0,0:00:42.71,0:00:43.13,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}COMPANY {\c&H0000EAFF&\fscx108\fscy108}GENERAL{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:43.13,0:00:44.61,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}CHAT.{\c&H00FFFFFF&\fscx100\fscy100}

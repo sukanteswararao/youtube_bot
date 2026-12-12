@@ -1,0 +1,499 @@
+{
+  "words": [
+    {
+      "word": "I",
+      "start": 0.0,
+      "end": 0.081
+    },
+    {
+      "word": "just",
+      "start": 0.197,
+      "end": 0.383
+    },
+    {
+      "word": "paid",
+      "start": 0.43,
+      "end": 0.673
+    },
+    {
+      "word": "forty-two",
+      "start": 0.755,
+      "end": 1.254
+    },
+    {
+      "word": "dollars",
+      "start": 1.324,
+      "end": 1.718
+    },
+    {
+      "word": "for",
+      "start": 1.765,
+      "end": 1.892
+    },
+    {
+      "word": "one",
+      "start": 1.962,
+      "end": 2.194
+    },
+    {
+      "word": "lukewarm",
+      "start": 2.252,
+      "end": 2.914
+    },
+    {
+      "word": "burrito!",
+      "start": 2.984,
+      "end": 3.738
+    },
+    {
+      "word": "The",
+      "start": 4.145,
+      "end": 4.249
+    },
+    {
+      "word": "burrito",
+      "start": 4.296,
+      "end": 4.667
+    },
+    {
+      "word": "was",
+      "start": 4.725,
+      "end": 4.853
+    },
+    {
+      "word": "nine",
+      "start": 4.923,
+      "end": 5.213
+    },
+    {
+      "word": "bucks,",
+      "start": 5.271,
+      "end": 5.77
+    },
+    {
+      "word": "but",
+      "start": 5.828,
+      "end": 5.979
+    },
+    {
+      "word": "then",
+      "start": 6.014,
+      "end": 6.177
+    },
+    {
+      "word": "came",
+      "start": 6.246,
+      "end": 6.525
+    },
+    {
+      "word": "service",
+      "start": 6.583,
+      "end": 6.943
+    },
+    {
+      "word": "fees,",
+      "start": 6.978,
+      "end": 7.314
+    },
+    {
+      "word": "delivery",
+      "start": 7.361,
+      "end": 7.79
+    },
+    {
+      "word": "fees,",
+      "start": 7.86,
+      "end": 8.208
+    },
+    {
+      "word": "and",
+      "start": 8.231,
+      "end": 8.394
+    },
+    {
+      "word": "city",
+      "start": 8.475,
+      "end": 8.719
+    },
+    {
+      "word": "breathing",
+      "start": 8.777,
+      "end": 9.16
+    },
+    {
+      "word": "tax.",
+      "start": 9.23,
+      "end": 9.822
+    },
+    {
+      "word": "My",
+      "start": 10.112,
+      "end": 10.228
+    },
+    {
+      "word": "stomach",
+      "start": 10.286,
+      "end": 10.612
+    },
+    {
+      "word": "is",
+      "start": 10.658,
+      "end": 10.728
+    },
+    {
+      "word": "happy,",
+      "start": 10.786,
+      "end": 11.204
+    },
+    {
+      "word": "but",
+      "start": 11.285,
+      "end": 11.436
+    },
+    {
+      "word": "my",
+      "start": 11.494,
+      "end": 11.61
+    },
+    {
+      "word": "thumb",
+      "start": 11.691,
+      "end": 12.005
+    },
+    {
+      "word": "is",
+      "start": 12.063,
+      "end": 12.167
+    },
+    {
+      "word": "nervously",
+      "start": 12.237,
+      "end": 12.748
+    },
+    {
+      "word": "hovering",
+      "start": 12.806,
+      "end": 13.177
+    },
+    {
+      "word": "over",
+      "start": 13.235,
+      "end": 13.386
+    },
+    {
+      "word": "the",
+      "start": 13.433,
+      "end": 13.502
+    },
+    {
+      "word": "banking",
+      "start": 13.549,
+      "end": 13.862
+    },
+    {
+      "word": "app.",
+      "start": 13.944,
+      "end": 14.339
+    },
+    {
+      "word": "Face",
+      "start": 14.687,
+      "end": 15.012
+    },
+    {
+      "word": "ID",
+      "start": 15.07,
+      "end": 15.372
+    },
+    {
+      "word": "unlocks...",
+      "start": 15.592,
+      "end": 16.614
+    },
+    {
+      "word": "and",
+      "start": 16.904,
+      "end": 17.055
+    },
+    {
+      "word": "my",
+      "start": 17.125,
+      "end": 17.241
+    },
+    {
+      "word": "soul",
+      "start": 17.322,
+      "end": 17.729
+    },
+    {
+      "word": "instantly",
+      "start": 17.984,
+      "end": 18.576
+    },
+    {
+      "word": "leaves",
+      "start": 18.634,
+      "end": 18.901
+    },
+    {
+      "word": "my",
+      "start": 18.959,
+      "end": 19.075
+    },
+    {
+      "word": "body.",
+      "start": 19.145,
+      "end": 19.621
+    },
+    {
+      "word": "Account",
+      "start": 19.807,
+      "end": 20.236
+    },
+    {
+      "word": "balance:",
+      "start": 20.294,
+      "end": 20.852
+    },
+    {
+      "word": "four",
+      "start": 20.956,
+      "end": 21.177
+    },
+    {
+      "word": "dollars",
+      "start": 21.235,
+      "end": 21.618
+    },
+    {
+      "word": "and",
+      "start": 21.653,
+      "end": 21.746
+    },
+    {
+      "word": "twelve",
+      "start": 21.804,
+      "end": 22.129
+    },
+    {
+      "word": "cents.",
+      "start": 22.175,
+      "end": 22.744
+    },
+    {
+      "word": "Twelve",
+      "start": 22.849,
+      "end": 23.209
+    },
+    {
+      "word": "cents!",
+      "start": 23.255,
+      "end": 23.986
+    },
+    {
+      "word": "My",
+      "start": 24.277,
+      "end": 24.393
+    },
+    {
+      "word": "roommate",
+      "start": 24.451,
+      "end": 24.811
+    },
+    {
+      "word": "walks",
+      "start": 24.857,
+      "end": 25.194
+    },
+    {
+      "word": "in",
+      "start": 25.252,
+      "end": 25.426
+    },
+    {
+      "word": "eating",
+      "start": 25.531,
+      "end": 25.809
+    },
+    {
+      "word": "instant",
+      "start": 25.89,
+      "end": 26.285
+    },
+    {
+      "word": "ramen",
+      "start": 26.343,
+      "end": 26.715
+    },
+    {
+      "word": "like",
+      "start": 26.773,
+      "end": 26.935
+    },
+    {
+      "word": "an",
+      "start": 26.97,
+      "end": 27.04
+    },
+    {
+      "word": "absolute",
+      "start": 27.144,
+      "end": 27.853
+    },
+    {
+      "word": "financial",
+      "start": 27.887,
+      "end": 28.387
+    },
+    {
+      "word": "genius.",
+      "start": 28.445,
+      "end": 29.118
+    },
+    {
+      "word": "He",
+      "start": 29.373,
+      "end": 29.478
+    },
+    {
+      "word": "asks",
+      "start": 29.548,
+      "end": 29.849
+    },
+    {
+      "word": "if",
+      "start": 29.896,
+      "end": 29.977
+    },
+    {
+      "word": "I",
+      "start": 30.047,
+      "end": 30.105
+    },
+    {
+      "word": "am",
+      "start": 30.175,
+      "end": 30.279
+    },
+    {
+      "word": "saving",
+      "start": 30.337,
+      "end": 30.651
+    },
+    {
+      "word": "for",
+      "start": 30.709,
+      "end": 30.847
+    },
+    {
+      "word": "retirement,",
+      "start": 30.905,
+      "end": 31.486
+    },
+    {
+      "word": "and",
+      "start": 31.509,
+      "end": 31.602
+    },
+    {
+      "word": "I",
+      "start": 31.683,
+      "end": 31.718
+    },
+    {
+      "word": "just",
+      "start": 31.823,
+      "end": 32.055
+    },
+    {
+      "word": "stare",
+      "start": 32.159,
+      "end": 32.496
+    },
+    {
+      "word": "blankly",
+      "start": 32.554,
+      "end": 32.96
+    },
+    {
+      "word": "at",
+      "start": 33.019,
+      "end": 33.077
+    },
+    {
+      "word": "my",
+      "start": 33.135,
+      "end": 33.227
+    },
+    {
+      "word": "foil",
+      "start": 33.297,
+      "end": 33.576
+    },
+    {
+      "word": "wrapper.",
+      "start": 33.634,
+      "end": 34.18
+    },
+    {
+      "word": "Now",
+      "start": 34.47,
+      "end": 34.621
+    },
+    {
+      "word": "I",
+      "start": 34.679,
+      "end": 34.714
+    },
+    {
+      "word": "have",
+      "start": 34.795,
+      "end": 34.969
+    },
+    {
+      "word": "four",
+      "start": 35.004,
+      "end": 35.19
+    },
+    {
+      "word": "dollars,",
+      "start": 35.248,
+      "end": 35.631
+    },
+    {
+      "word": "five",
+      "start": 35.666,
+      "end": 35.967
+    },
+    {
+      "word": "napkins,",
+      "start": 36.025,
+      "end": 36.525
+    },
+    {
+      "word": "and",
+      "start": 36.56,
+      "end": 36.699
+    },
+    {
+      "word": "the",
+      "start": 36.745,
+      "end": 36.815
+    },
+    {
+      "word": "horrifying",
+      "start": 36.885,
+      "end": 37.454
+    },
+    {
+      "word": "realization",
+      "start": 37.512,
+      "end": 38.185
+    },
+    {
+      "word": "that...",
+      "start": 38.243,
+      "end": 38.731
+    }
+  ]
+}

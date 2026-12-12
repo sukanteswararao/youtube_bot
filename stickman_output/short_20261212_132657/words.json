@@ -1,0 +1,534 @@
+{
+  "words": [
+    {
+      "word": "There",
+      "start": 0.0,
+      "end": 0.221
+    },
+    {
+      "word": "is",
+      "start": 0.255,
+      "end": 0.325
+    },
+    {
+      "word": "no",
+      "start": 0.372,
+      "end": 0.476
+    },
+    {
+      "word": "panic",
+      "start": 0.569,
+      "end": 0.94
+    },
+    {
+      "word": "on",
+      "start": 1.022,
+      "end": 1.149
+    },
+    {
+      "word": "Earth",
+      "start": 1.231,
+      "end": 1.474
+    },
+    {
+      "word": "like",
+      "start": 1.544,
+      "end": 1.741
+    },
+    {
+      "word": "hearing",
+      "start": 1.776,
+      "end": 2.043
+    },
+    {
+      "word": "your",
+      "start": 2.09,
+      "end": 2.206
+    },
+    {
+      "word": "boss",
+      "start": 2.264,
+      "end": 2.577
+    },
+    {
+      "word": "take",
+      "start": 2.612,
+      "end": 2.798
+    },
+    {
+      "word": "heavy",
+      "start": 2.833,
+      "end": 3.042
+    },
+    {
+      "word": "steps",
+      "start": 3.111,
+      "end": 3.437
+    },
+    {
+      "word": "toward",
+      "start": 3.483,
+      "end": 3.715
+    },
+    {
+      "word": "your",
+      "start": 3.762,
+      "end": 3.866
+    },
+    {
+      "word": "desk.",
+      "start": 3.936,
+      "end": 4.528
+    },
+    {
+      "word": "You",
+      "start": 5.039,
+      "end": 5.178
+    },
+    {
+      "word": "instantly",
+      "start": 5.271,
+      "end": 5.77
+    },
+    {
+      "word": "close",
+      "start": 5.84,
+      "end": 6.269
+    },
+    {
+      "word": "thirty-seven",
+      "start": 6.327,
+      "end": 6.92
+    },
+    {
+      "word": "tabs",
+      "start": 6.978,
+      "end": 7.384
+    },
+    {
+      "word": "of",
+      "start": 7.419,
+      "end": 7.477
+    },
+    {
+      "word": "online",
+      "start": 7.546,
+      "end": 8.092
+    },
+    {
+      "word": "shopping",
+      "start": 8.127,
+      "end": 8.591
+    },
+    {
+      "word": "and",
+      "start": 8.649,
+      "end": 8.777
+    },
+    {
+      "word": "random",
+      "start": 8.893,
+      "end": 9.404
+    },
+    {
+      "word": "video",
+      "start": 9.485,
+      "end": 9.88
+    },
+    {
+      "word": "essays.",
+      "start": 9.961,
+      "end": 10.728
+    },
+    {
+      "word": "You",
+      "start": 10.937,
+      "end": 11.064
+    },
+    {
+      "word": "slam",
+      "start": 11.146,
+      "end": 11.494
+    },
+    {
+      "word": "open",
+      "start": 11.564,
+      "end": 11.761
+    },
+    {
+      "word": "a",
+      "start": 11.807,
+      "end": 11.831
+    },
+    {
+      "word": "blank",
+      "start": 11.889,
+      "end": 12.144
+    },
+    {
+      "word": "spreadsheet",
+      "start": 12.19,
+      "end": 12.783
+    },
+    {
+      "word": "and",
+      "start": 12.841,
+      "end": 12.957
+    },
+    {
+      "word": "start",
+      "start": 13.038,
+      "end": 13.34
+    },
+    {
+      "word": "typing",
+      "start": 13.398,
+      "end": 13.909
+    },
+    {
+      "word": "like",
+      "start": 14.234,
+      "end": 14.431
+    },
+    {
+      "word": "your",
+      "start": 14.466,
+      "end": 14.594
+    },
+    {
+      "word": "mortgage",
+      "start": 14.663,
+      "end": 15.093
+    },
+    {
+      "word": "depends",
+      "start": 15.139,
+      "end": 15.523
+    },
+    {
+      "word": "on",
+      "start": 15.592,
+      "end": 15.72
+    },
+    {
+      "word": "it.",
+      "start": 15.778,
+      "end": 16.01
+    },
+    {
+      "word": "Just",
+      "start": 16.335,
+      "end": 16.533
+    },
+    {
+      "word": "aggressively",
+      "start": 16.579,
+      "end": 17.171
+    },
+    {
+      "word": "punching",
+      "start": 17.241,
+      "end": 17.647
+    },
+    {
+      "word": "keys,",
+      "start": 17.74,
+      "end": 18.495
+    },
+    {
+      "word": "squinting",
+      "start": 18.669,
+      "end": 19.157
+    },
+    {
+      "word": "at",
+      "start": 19.215,
+      "end": 19.284
+    },
+    {
+      "word": "column",
+      "start": 19.342,
+      "end": 19.749
+    },
+    {
+      "word": "B",
+      "start": 19.807,
+      "end": 19.923
+    },
+    {
+      "word": "like",
+      "start": 20.132,
+      "end": 20.341
+    },
+    {
+      "word": "it",
+      "start": 20.387,
+      "end": 20.468
+    },
+    {
+      "word": "personally",
+      "start": 20.561,
+      "end": 21.2
+    },
+    {
+      "word": "insulted",
+      "start": 21.281,
+      "end": 21.978
+    },
+    {
+      "word": "you.",
+      "start": 22.036,
+      "end": 22.523
+    },
+    {
+      "word": "He",
+      "start": 22.965,
+      "end": 23.081
+    },
+    {
+      "word": "stops",
+      "start": 23.127,
+      "end": 23.429
+    },
+    {
+      "word": "right",
+      "start": 23.475,
+      "end": 23.661
+    },
+    {
+      "word": "behind",
+      "start": 23.708,
+      "end": 24.044
+    },
+    {
+      "word": "your",
+      "start": 24.102,
+      "end": 24.207
+    },
+    {
+      "word": "chair.",
+      "start": 24.265,
+      "end": 24.845
+    },
+    {
+      "word": "Do",
+      "start": 25.356,
+      "end": 25.484
+    },
+    {
+      "word": "not",
+      "start": 25.565,
+      "end": 25.716
+    },
+    {
+      "word": "turn",
+      "start": 25.751,
+      "end": 25.972
+    },
+    {
+      "word": "around.",
+      "start": 26.018,
+      "end": 26.715
+    },
+    {
+      "word": "Breathe",
+      "start": 27.098,
+      "end": 27.736
+    },
+    {
+      "word": "through",
+      "start": 27.829,
+      "end": 28.119
+    },
+    {
+      "word": "the",
+      "start": 28.154,
+      "end": 28.224
+    },
+    {
+      "word": "nose.",
+      "start": 28.305,
+      "end": 29.037
+    },
+    {
+      "word": "He",
+      "start": 29.315,
+      "end": 29.42
+    },
+    {
+      "word": "slowly",
+      "start": 29.489,
+      "end": 29.896
+    },
+    {
+      "word": "leans",
+      "start": 29.954,
+      "end": 30.291
+    },
+    {
+      "word": "in",
+      "start": 30.36,
+      "end": 30.534
+    },
+    {
+      "word": "close",
+      "start": 30.627,
+      "end": 30.999
+    },
+    {
+      "word": "over",
+      "start": 31.034,
+      "end": 31.196
+    },
+    {
+      "word": "your",
+      "start": 31.254,
+      "end": 31.382
+    },
+    {
+      "word": "shoulder",
+      "start": 31.451,
+      "end": 31.823
+    },
+    {
+      "word": "and",
+      "start": 31.881,
+      "end": 31.974
+    },
+    {
+      "word": "whispers.",
+      "start": 32.032,
+      "end": 32.74
+    },
+    {
+      "word": "Nice",
+      "start": 32.984,
+      "end": 33.286
+    },
+    {
+      "word": "keyboard",
+      "start": 33.332,
+      "end": 33.843
+    },
+    {
+      "word": "solo,",
+      "start": 33.913,
+      "end": 34.389
+    },
+    {
+      "word": "Dave.",
+      "start": 34.424,
+      "end": 34.888
+    },
+    {
+      "word": "Your",
+      "start": 35.039,
+      "end": 35.178
+    },
+    {
+      "word": "computer",
+      "start": 35.225,
+      "end": 35.608
+    },
+    {
+      "word": "is",
+      "start": 35.666,
+      "end": 35.736
+    },
+    {
+      "word": "not",
+      "start": 35.782,
+      "end": 35.91
+    },
+    {
+      "word": "even",
+      "start": 35.956,
+      "end": 36.119
+    },
+    {
+      "word": "plugged",
+      "start": 36.165,
+      "end": 36.525
+    },
+    {
+      "word": "in.",
+      "start": 36.583,
+      "end": 36.92
+    },
+    {
+      "word": "And",
+      "start": 37.047,
+      "end": 37.198
+    },
+    {
+      "word": "you",
+      "start": 37.256,
+      "end": 37.338
+    },
+    {
+      "word": "are",
+      "start": 37.396,
+      "end": 37.5
+    },
+    {
+      "word": "just",
+      "start": 37.535,
+      "end": 37.709
+    },
+    {
+      "word": "staring",
+      "start": 37.767,
+      "end": 38.313
+    },
+    {
+      "word": "into",
+      "start": 38.383,
+      "end": 38.603
+    },
+    {
+      "word": "a",
+      "start": 38.696,
+      "end": 38.731
+    },
+    {
+      "word": "completely",
+      "start": 38.789,
+      "end": 39.428
+    },
+    {
+      "word": "black",
+      "start": 39.509,
+      "end": 39.811
+    },
+    {
+      "word": "screen",
+      "start": 39.869,
+      "end": 40.333
+    },
+    {
+      "word": "looking",
+      "start": 40.414,
+      "end": 40.693
+    },
+    {
+      "word": "like",
+      "start": 40.751,
+      "end": 40.914
+    },
+    {
+      "word": "a",
+      "start": 40.948,
+      "end": 40.972
+    },
+    {
+      "word": "total",
+      "start": 41.041,
+      "end": 41.32
+    },
+    {
+      "word": "clown.",
+      "start": 41.378,
+      "end": 42.585
+    }
+  ]
+}
