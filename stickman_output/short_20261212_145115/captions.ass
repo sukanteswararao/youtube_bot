@@ -1,0 +1,83 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ShortsPop,Nirmala UI,72,&H00FFFFFF,&H0000EAFF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,8,4,2,60,60,410,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.41,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అరేయ్{\c&H00FFFFFF&\fscx100\fscy100} బాస్ వెనకాలే
+Dialogue: 0,0:00:00.41,0:00:00.79,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అరేయ్ {\c&H0000EAFF&\fscx108\fscy108}బాస్{\c&H00FFFFFF&\fscx100\fscy100} వెనకాలే
+Dialogue: 0,0:00:00.79,0:00:01.39,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అరేయ్ బాస్ {\c&H0000EAFF&\fscx108\fscy108}వెనకాలే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.39,0:00:02.88,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఉన్నాడురా!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.91,0:00:03.22,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఫుల్{\c&H00FFFFFF&\fscx100\fscy100} స్పీడ్‌లో టైప్
+Dialogue: 0,0:00:03.22,0:00:03.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ఫుల్ {\c&H0000EAFF&\fscx108\fscy108}స్పీడ్‌లో{\c&H00FFFFFF&\fscx100\fscy100} టైప్
+Dialogue: 0,0:00:03.66,0:00:03.96,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ఫుల్ స్పీడ్‌లో {\c&H0000EAFF&\fscx108\fscy108}టైప్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.96,0:00:04.99,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}చేసేయ్!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.08,0:00:05.52,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ముఖంలో{\c&H00FFFFFF&\fscx100\fscy100} ఆస్కార్
+Dialogue: 0,0:00:05.52,0:00:05.99,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ముఖంలో {\c&H0000EAFF&\fscx108\fscy108}ఆస్కార్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.99,0:00:06.26,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}లెవెల్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.26,0:00:07.46,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఎక్స్‌ప్రెషన్...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:07.46,0:00:08.03,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}చేతులేమో{\c&H00FFFFFF&\fscx100\fscy100} రాకెట్ కంటే
+Dialogue: 0,0:00:08.03,0:00:08.45,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}చేతులేమో {\c&H0000EAFF&\fscx108\fscy108}రాకెట్{\c&H00FFFFFF&\fscx100\fscy100} కంటే
+Dialogue: 0,0:00:08.45,0:00:08.82,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}చేతులేమో రాకెట్ {\c&H0000EAFF&\fscx108\fscy108}కంటే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.82,0:00:09.95,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఫాస్ట్!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.98,0:00:10.33,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}లోపల{\c&H00FFFFFF&\fscx100\fscy100} బీపీ వంద...
+Dialogue: 0,0:00:10.33,0:00:10.69,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}లోపల {\c&H0000EAFF&\fscx108\fscy108}బీపీ{\c&H00FFFFFF&\fscx100\fscy100} వంద...
+Dialogue: 0,0:00:10.69,0:00:11.46,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}లోపల బీపీ {\c&H0000EAFF&\fscx108\fscy108}వంద...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.46,0:00:11.67,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}బయట{\c&H00FFFFFF&\fscx100\fscy100} మాత్రం సీఈఓ
+Dialogue: 0,0:00:11.67,0:00:12.04,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}బయట {\c&H0000EAFF&\fscx108\fscy108}మాత్రం{\c&H00FFFFFF&\fscx100\fscy100} సీఈఓ
+Dialogue: 0,0:00:12.04,0:00:12.39,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}బయట మాత్రం {\c&H0000EAFF&\fscx108\fscy108}సీఈఓ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.39,0:00:12.67,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}లెవెల్{\c&H00FFFFFF&\fscx100\fscy100} ఫోకస్
+Dialogue: 0,0:00:12.67,0:00:12.99,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}లెవెల్ {\c&H0000EAFF&\fscx108\fscy108}ఫోకస్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.99,0:00:13.77,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}బిల్డప్!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.77,0:00:14.18,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అసలు{\c&H00FFFFFF&\fscx100\fscy100} ఏ కీ
+Dialogue: 0,0:00:14.18,0:00:14.35,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అసలు {\c&H0000EAFF&\fscx108\fscy108}ఏ{\c&H00FFFFFF&\fscx100\fscy100} కీ
+Dialogue: 0,0:00:14.35,0:00:14.56,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అసలు ఏ {\c&H0000EAFF&\fscx108\fscy108}కీ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.56,0:00:15.44,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}కొడుతున్నానో{\c&H00FFFFFF&\fscx100\fscy100} నాకే
+Dialogue: 0,0:00:15.44,0:00:15.82,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}కొడుతున్నానో {\c&H0000EAFF&\fscx108\fscy108}నాకే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.82,0:00:16.61,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}తెలీదు...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.61,0:00:16.80,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}టక{\c&H00FFFFFF&\fscx100\fscy100} టక టక!
+Dialogue: 0,0:00:16.80,0:00:16.96,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}టక {\c&H0000EAFF&\fscx108\fscy108}టక{\c&H00FFFFFF&\fscx100\fscy100} టక!
+Dialogue: 0,0:00:16.96,0:00:17.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}టక టక {\c&H0000EAFF&\fscx108\fscy108}టక!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.69,0:00:18.05,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}బాస్{\c&H00FFFFFF&\fscx100\fscy100} భుజం తట్టి,
+Dialogue: 0,0:00:18.05,0:00:18.44,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}బాస్ {\c&H0000EAFF&\fscx108\fscy108}భుజం{\c&H00FFFFFF&\fscx100\fscy100} తట్టి,
+Dialogue: 0,0:00:18.44,0:00:19.42,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}బాస్ భుజం {\c&H0000EAFF&\fscx108\fscy108}తట్టి,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.42,0:00:19.80,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}'వెరీ{\c&H00FFFFFF&\fscx100\fscy100} గుడ్ వర్క్
+Dialogue: 0,0:00:19.80,0:00:19.99,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}'వెరీ {\c&H0000EAFF&\fscx108\fscy108}గుడ్{\c&H00FFFFFF&\fscx100\fscy100} వర్క్
+Dialogue: 0,0:00:19.99,0:00:20.23,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}'వెరీ గుడ్ {\c&H0000EAFF&\fscx108\fscy108}వర్క్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.23,0:00:21.66,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}డెడికేషన్...'{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:21.66,0:00:22.77,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అన్నాడు.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.93,0:00:23.31,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}కానీ{\c&H00FFFFFF&\fscx100\fscy100} నెక్స్ట్
+Dialogue: 0,0:00:23.31,0:00:23.75,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}కానీ {\c&H0000EAFF&\fscx108\fscy108}నెక్స్ట్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:23.75,0:00:24.75,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}సెకండ్...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.84,0:00:25.30,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}'అసలు{\c&H00FFFFFF&\fscx100\fscy100} నీ ల్యాప్‌టాప్
+Dialogue: 0,0:00:25.30,0:00:25.45,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}'అసలు {\c&H0000EAFF&\fscx108\fscy108}నీ{\c&H00FFFFFF&\fscx100\fscy100} ల్యాప్‌టాప్
+Dialogue: 0,0:00:25.45,0:00:26.22,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}'అసలు నీ {\c&H0000EAFF&\fscx108\fscy108}ల్యాప్‌టాప్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.22,0:00:26.69,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఇంకా{\c&H00FFFFFF&\fscx100\fscy100} ఆన్
+Dialogue: 0,0:00:26.69,0:00:27.07,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}ఇంకా {\c&H0000EAFF&\fscx108\fscy108}ఆన్{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.07,0:00:28.63,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}చేయలేదేంటయ్యా?'{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.63,0:00:29.75,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అన్నాడు!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.84,0:00:30.29,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అప్పుడే{\c&H00FFFFFF&\fscx100\fscy100} చూశా...
+Dialogue: 0,0:00:30.29,0:00:31.27,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అప్పుడే {\c&H0000EAFF&\fscx108\fscy108}చూశా...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.27,0:00:31.57,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}స్క్రీన్{\c&H00FFFFFF&\fscx100\fscy100} మొత్తం
+Dialogue: 0,0:00:31.57,0:00:31.95,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}స్క్రీన్ {\c&H0000EAFF&\fscx108\fscy108}మొత్తం{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.95,0:00:32.72,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}బ్లాక్...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.72,0:00:33.05,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అసలు{\c&H00FFFFFF&\fscx100\fscy100} ప్లగ్గే
+Dialogue: 0,0:00:33.05,0:00:33.70,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అసలు {\c&H0000EAFF&\fscx108\fscy108}ప్లగ్గే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.70,0:00:34.41,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}పెట్టలేదు{\c&H00FFFFFF&\fscx100\fscy100} రా బాబూ!
+Dialogue: 0,0:00:34.41,0:00:34.67,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}పెట్టలేదు {\c&H0000EAFF&\fscx108\fscy108}రా{\c&H00FFFFFF&\fscx100\fscy100} బాబూ!
+Dialogue: 0,0:00:34.67,0:00:35.53,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}పెట్టలేదు రా {\c&H0000EAFF&\fscx108\fscy108}బాబూ!{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.53,0:00:35.96,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అయినా{\c&H00FFFFFF&\fscx100\fscy100} సిగ్గులేకుండా
+Dialogue: 0,0:00:35.96,0:00:36.97,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అయినా {\c&H0000EAFF&\fscx108\fscy108}సిగ్గులేకుండా{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.97,0:00:37.47,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}మళ్ళీ{\c&H00FFFFFF&\fscx100\fscy100} గట్టిగా...
+Dialogue: 0,0:00:37.47,0:00:38.78,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}మళ్ళీ {\c&H0000EAFF&\fscx108\fscy108}గట్టిగా...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:38.87,0:00:39.29,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}అరేయ్{\c&H00FFFFFF&\fscx100\fscy100} బాస్ వెనకాలే
+Dialogue: 0,0:00:39.29,0:00:39.97,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అరేయ్ {\c&H0000EAFF&\fscx108\fscy108}బాస్{\c&H00FFFFFF&\fscx100\fscy100} వెనకాలే
+Dialogue: 0,0:00:39.97,0:00:40.79,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}అరేయ్ బాస్ {\c&H0000EAFF&\fscx108\fscy108}వెనకాలే{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:40.79,0:00:42.28,ShortsPop,,0,0,0,,{\an2\pos(540,1470)}{\c&H0000EAFF&\fscx108\fscy108}ఉన్నాడురా!{\c&H00FFFFFF&\fscx100\fscy100}

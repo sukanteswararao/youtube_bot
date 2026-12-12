@@ -218,18 +218,18 @@ def generate_comedy_script_plan(gemini_key: str, topic: str | None = None) -> di
 
     prompt = f"""
 You are the head comedy writer and stickman director for the viral YouTube Shorts channel "{CHANNEL_NAME}".
-Write a hilarious, fast-paced, hyper-relatable real-life stickman comedy skit based on this scenario:
+Write a hilarious, fast-paced, hyper-relatable real-life stickman comedy skit in NATURAL, CRISP ENGLISH based on this scenario:
 "{chosen_topic}"
 {avoid_block}
 
 CHANNEL STYLE & DURATION TARGET:
-- Theme: Everyday relatable chaos (student/exam panic, office/boss awkwardness, strict Indian/family moments, 2 AM overthinking, money/online shopping regrets, friend group chaos, public embarrassment).
-- Length: Strictly 30 to 40 seconds when spoken energetically (~80 to 105 words total across 7 to 9 scenes).
-- Snappy, conversational English dialogue with sharp comedic timing (use "..." or "—" occasionally for awkward pauses and punchy beats).
+- Theme: Everyday relatable chaos (student/exam panic, office/boss awkwardness, strict parents/home moments, 2 AM overthinking, online shopping/bank balance regrets, friend group chaos, public embarrassment).
+- Length: Strictly 30 to 40 seconds when spoken energetically (~80 to 105 English words total across 7 to 9 scenes).
+- Snappy, conversational English dialogue with sharp comedic timing (use "..." or "—" occasionally for awkward pauses and punchy reactions).
 
 COMEDY STRUCTURE (MANDATORY):
 1. **0-3s HOOK (`scenes[0]`, ~8-12 words):** Drop straight MID-CHAOS into the funniest, most relatable moment. NEVER use slow intros like "Have you ever...", "Today we are talking about...", or "Hey guys...".
-2. **ESCALATING CHAOS (`scenes[1..n-2]`):** Contrast exaggerated inner-monologue panic vs. calm/awkward outer reactions, include second-character interactions (`"second_character": true`) where relevant (mom, boss, strict Indian parent, crush, teammate, friend), and escalate the absurdity fast.
+2. **ESCALATING CHAOS (`scenes[1..n-2]`):** Contrast exaggerated inner-monologue panic vs. calm/awkward outer reactions, include second-character interactions (`"second_character": true`) where relevant (mom, boss, strict parent, crush, teammate, friend), and escalate the absurdity fast.
 3. **30-40s TWIST PUNCHLINE (`scenes[-1]`):** Land a sharp, unexpected punchline or twist whose final words loop smoothly back into `scenes[0]`!
 
 STICKMAN ACTION & VISUAL DIRECTION:
@@ -245,25 +245,26 @@ STICKMAN ACTION & VISUAL DIRECTION:
   - camera: one of {sorted(VALID_CAMERAS)}
   - fx: one of {sorted(VALID_FX)}
   - sfx: one of {sorted(VALID_SFX)}
+- `hook_headline` and `banner`: Short 2-4 word punchy uppercase English comic banner (under 22 chars).
 
 VIRAL SHORTS METADATA (STRICT RULES):
-- `title`: Curiosity-driven, relatable title strictly UNDER 46 characters, followed by `#Shorts` (full title under 55 chars total so it never truncates in the Shorts feed!).
-- `description`: Punchy 2-line relatable description inviting comments, mentioning "{CHANNEL_NAME}" (do NOT include hashtags inside `description`; they will be appended cleanly from `hashtags`).
-- `hashtags`: Return 5 to 7 focused tags using the 3-slot Shorts formula:
-  1. Broad Shorts reach (include `#Shorts`, plus `#YouTubeShorts` or `#ViralShorts`)
-  2. Niche animation/comedy (2-3 tags from `#Stickman`, `#StickmanAnimation`, `#ComedyShorts`, `#Relatable`)
-  3. 1-2 specific topic hashtags matching this exact joke (e.g., `#StudentLife`, `#OfficeHumor`, `#Overthinking`, `#ExamStress`, `#IndianParents`, `#ShoppingRegret`)
+- `title`: Curiosity-driven, relatable English title strictly UNDER 46 characters, followed by `#Shorts` (full title under 55 chars total so it never truncates in the Shorts feed!).
+- `description`: Punchy 2-line relatable English description inviting comments, mentioning "{CHANNEL_NAME}" (do NOT include hashtags inside `description`; they will be appended cleanly from `hashtags`).
+- `hashtags`: Return the 3-slot viral hashtag mix + 1-2 topic tags:
+  1. Broad Shorts reach (`#Shorts`, `#YouTubeShorts`, `#ViralShorts`)
+  2. Niche animation/comedy (`#Stickman`, `#StickmanAnimation`, `#ComedyShorts`, `#Relatable`)
+  3. 1-2 specific topic hashtags matching this exact joke (e.g., `#StudentLife`, `#OfficeHumor`, `#Overthinking`, `#ExamStress`, `#ShoppingRegret`)
 
 Return strictly valid JSON matching this schema:
 {{
   "title": "My Brain at 2AM vs Exam Day #Shorts",
   "description": "Why does my brain freeze the second the exam starts?! Subscribe to Daily Stick Comedy for daily laughs.",
-  "hashtags": ["#Shorts", "#YouTubeShorts", "#Stickman", "#StickmanAnimation", "#ComedyShorts", "#Overthinking", "#ExamStress"],
-  "hook_headline": "2-4 WORD HOOK",
+  "hashtags": ["#Shorts", "#YouTubeShorts", "#ViralShorts", "#Stickman", "#StickmanAnimation", "#ComedyShorts", "#Relatable", "#Overthinking", "#ExamStress"],
+  "hook_headline": "MY BRAIN AT 2AM",
   "bgm": "bgm-monkeys-spinning-monkeys",
   "scenes": [
     {{
-      "spoken_segment": "Exact spoken words for this comedic beat.",
+      "spoken_segment": "Exact spoken English words for this comedic beat.",
       "setting": "bedroom",
       "palette": "midnight_blue",
       "pose": "panic",
@@ -344,39 +345,26 @@ def sanitize_plan(plan: dict[str, Any]) -> dict[str, Any]:
 
     full_script = " ".join(spoken_parts).strip()
 
-    # Enforce 3-slot Shorts hashtag formula (5 to 7 focused tags, deduplicated)
-    broad_defaults = ["#Shorts", "#YouTubeShorts", "#ViralShorts"]
-    niche_defaults = ["#Stickman", "#StickmanAnimation", "#ComedyShorts", "#Relatable"]
-    seen_lower: set[str] = set()
-    topic_tags: list[str] = []
-    broad_niche_pool = {t.lower() for t in broad_defaults + niche_defaults}
+    # Enforce 3-slot viral Shorts hashtag mix: broad + niche + 1-2 topic tags
+    base_tags = [
+        "#Shorts", "#YouTubeShorts", "#ViralShorts",
+        "#Stickman", "#StickmanAnimation", "#ComedyShorts", "#Relatable",
+    ]
+    hashtags: list[str] = list(base_tags)
+    used_lower: set[str] = {t.lower() for t in base_tags}
 
+    extra_added = 0
     for raw_tag in plan.get("hashtags") or []:
         cleaned = re.sub(r"[^A-Za-z0-9_]", "", str(raw_tag).lstrip("#"))
         if not cleaned:
             continue
         tag = f"#{cleaned}"
-        if tag.lower() not in seen_lower and tag.lower() not in broad_niche_pool:
-            seen_lower.add(tag.lower())
-            topic_tags.append(tag)
-
-    # Assemble 5-7 focused hashtags: broad (1-2) + niche (3) + topic-specific (1-2)
-    hashtags: list[str] = []
-    used_lower: set[str] = set()
-    for t in ["#Shorts", "#YouTubeShorts", "#Stickman", "#StickmanAnimation", "#ComedyShorts"]:
-        hashtags.append(t)
-        used_lower.add(t.lower())
-
-    for t in topic_tags[:2]:
-        if t.lower() not in used_lower and len(hashtags) < 7:
-            hashtags.append(t)
-            used_lower.add(t.lower())
-
-    # If model gave no extra topic tags, include #Relatable / #ViralShorts up to 6 tags
-    for t in ["#Relatable", "#ViralShorts"]:
-        if t.lower() not in used_lower and len(hashtags) < 6:
-            hashtags.append(t)
-            used_lower.add(t.lower())
+        if tag.lower() not in used_lower:
+            used_lower.add(tag.lower())
+            hashtags.append(tag)
+            extra_added += 1
+            if extra_added >= 2:
+                break
 
     raw_title = str(plan.get("title") or "Daily Stickman Chaos").strip()
     core_title = re.sub(r"\s*#shorts\b", "", raw_title, flags=re.IGNORECASE).strip(" -|:")
@@ -472,7 +460,7 @@ def generate_voiceover_and_words(
     script_text: str,
     audio_path: Path,
 ) -> tuple[float, list[dict[str, Any]]]:
-    print("[2/4] Generating expressive comedy voiceover + word timestamps via ElevenLabs...")
+    print("[2/4] Generating fast, expressive English comedy voiceover + word timestamps via ElevenLabs...")
     client = ElevenLabs(api_key=eleven_key)
 
     words: list[dict[str, Any]] = []
@@ -488,7 +476,7 @@ def generate_voiceover_and_words(
         resp = client.text_to_speech.convert_with_timestamps(
             voice_id=voice_id,
             text=script_text,
-            model_id="eleven_multilingual_v2",
+            model_id="eleven_turbo_v2_5",
             output_format="mp3_44100_128",
             voice_settings=voice_settings,
         )
@@ -498,11 +486,11 @@ def generate_voiceover_and_words(
         words = extract_words_from_char_alignment(alignment)
         print(f"      Saved voiceover ({len(words)} timestamped words) -> {audio_path.name}")
     except Exception as exc:
-        print(f"      convert_with_timestamps fallback ({exc}); trying standard convert...")
+        print(f"      convert_with_timestamps fallback ({exc}); trying eleven_multilingual_v2...")
         stream = client.text_to_speech.convert(
             voice_id=voice_id,
             text=script_text,
-            model_id="eleven_turbo_v2_5",
+            model_id="eleven_multilingual_v2",
             output_format="mp3_44100_128",
             voice_settings=voice_settings,
         )
@@ -614,7 +602,7 @@ def build_subtitles(
         srt_lines.append(f"{idx}\n{fmt_srt_time(cue['start'])} --> {fmt_srt_time(cue['end'])}\n{cue['text']}\n")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
 
-    # Build punchy 2-4 word Shorts ASS chunks with active-word yellow highlight & thick black outline
+    # Build punchy 2-4 word English Shorts ASS chunks with active-word yellow highlight & thick black outline
     chunks: list[list[dict[str, Any]]] = []
     cur: list[dict[str, Any]] = []
     for w in words:
@@ -942,12 +930,20 @@ function drawFX(ctx, fx, cx, cy, t, localT, W, H, pal) {
     ctx.fillText('?!', cx + 80, cy - 465 + Math.cos(t * 6) * 10);
     ctx.restore();
   } else if (fx === 'hearts') {
-    ctx.save();
-    ctx.fillStyle = '#EF4444';
-    ctx.font = '700 54px NotoSans';
-    ctx.fillText('♥', cx - 80, cy - 440 - ((t * 40) % 40));
-    ctx.fillText('♥', cx + 70, cy - 470 - ((t * 55) % 45));
-    ctx.restore();
+    for (const [hx, hy] of [[cx - 80, cy - 455 - ((t * 40) % 40)], [cx + 78, cy - 485 - ((t * 55) % 45)]]) {
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.fillStyle = '#EF4444';
+      ctx.strokeStyle = '#181716';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 8);
+      ctx.bezierCurveTo(-18, -8, -28, 12, 0, 30);
+      ctx.bezierCurveTo(28, 12, 18, -8, 0, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 }
 
@@ -1242,7 +1238,7 @@ def render_stickman_video_via_director(
 
     run_cmd(["node", str(render_mjs)], cwd=SKILL_ROOT)
 
-    print("[4/4] Burning bold high-contrast captions onto 1080x1920 video via FFmpeg...")
+    print("[4/4] Burning bold high-contrast English captions onto 1080x1920 video via FFmpeg...")
     rel_fonts = os.path.relpath(FONTS_DIR, run_dir).replace("\\", "/")
     run_cmd(
         [
@@ -1261,14 +1257,14 @@ def render_stickman_video_via_director(
 
 def build_mock_run_data() -> tuple[dict[str, Any], float, list[dict[str, Any]]]:
     plan = sanitize_plan({
-        "title": "My Brain at 3AM Be Like #Shorts",
-        "description": "Every single night without fail.",
-        "hashtags": ["#Shorts", "#Stickman", "#Comedy", "#Relatable", "#3AM"],
-        "hook_headline": "MY BRAIN AT 3AM",
+        "title": "My Brain at 2AM Be Like #Shorts",
+        "description": "Every single night before an exam!",
+        "hashtags": ["#Shorts", "#Overthinking", "#StudentLife"],
+        "hook_headline": "MY BRAIN AT 2AM",
         "bgm": "bgm-monkeys-spinning-monkeys",
         "scenes": [
             {
-                "spoken_segment": "Why does my brain wait until three a.m. to remember embarrassing moments?",
+                "spoken_segment": "Why does my brain wait until 2 AM to replay every embarrassing moment?",
                 "setting": "bedroom",
                 "palette": "midnight_blue",
                 "pose": "panic",
@@ -1278,10 +1274,10 @@ def build_mock_run_data() -> tuple[dict[str, Any], float, list[dict[str, Any]]]:
                 "camera": "push_in",
                 "fx": "sweat",
                 "sfx": "boing",
-                "banner": "3:00 AM",
+                "banner": "2:00 AM",
             },
             {
-                "spoken_segment": "All day long it is completely silent, then boom, instant regret.",
+                "spoken_segment": "All day long it is totally silent, then boom, instant regret.",
                 "setting": "bedroom",
                 "palette": "chaos_red",
                 "pose": "facepalm",
