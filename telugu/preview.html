@@ -1,0 +1,69 @@
+<!doctype html><html lang="te"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>మూసిన బడి గంట</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101627;color:#fff6dc;font:17px 'Nirmala UI','Noto Sans Telugu',sans-serif}
+main{width:min(890px,95vw);margin:auto;display:flex;align-items:center;justify-content:center;gap:4vw;min-height:100svh;padding:16px}
+canvas{width:min(43vw,49vh);border-radius:22px;box-shadow:0 24px 72px #050817a0}section{width:min(420px,45vw)}
+h1{font-size:clamp(25px,3vw,42px);margin:6px 0}small{color:#ffd873}p{line-height:1.6;color:#b6c5dc}
+button{background:#232e45;color:inherit;border:0;cursor:pointer;font:inherit;padding:10px 15px;border-radius:12px;margin:4px}
+button[aria-pressed=true]{background:#166f6a}#play{background:#ffcc58;color:#231333;font-weight:bold}
+#parts button{width:100%;text-align:left}#status{font-size:14px;min-height:2.5em}
+@media(max-width:680px){main{flex-direction:column;gap:8px}canvas{width:min(88vw,37vh)}section{width:95%}h1{font-size:24px}#parts{display:grid;grid-template-columns:1fr 1fr;gap:4px}#parts button{font-size:14px;margin:0}p{margin:6px 0}}
+</style><main><canvas width="1080" height="1920"></canvas><section>
+<small>పల్లె కథలు</small><h1>మూసిన బడి గంట</h1>
+<p>పదేళ్లుగా మూసి ఉన్న బడిలో అర్ధరాత్రి గంట కొట్టిందెవరు?</p>
+<div id="parts"></div><p><button id="play">▶ చూడండి</button><button id="restart">మళ్లీ మొదలు</button></p>
+<p id="status"></p></section></main><script>
+/* STAGE */
+const series=/* SERIES */
+const $=s=>document.querySelector(s), player=new Audio()
+let version=0,part=0,frame=0,active=false
+function stop(){
+  version++;active=false;cancelAnimationFrame(frame)
+  player.onended=null;player.onerror=null;player.pause()
+  $('#play').textContent='▶ చూడండి'
+}
+const draws=series.map(s=>makeStage($('canvas'),s,'Nirmala UI'))
+function choose(i){
+  stop();part=i
+  document.querySelectorAll('#parts button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  const r=series[i].rows[0]
+  draws[i](r.line,1.8,.45,0,r.caps[0].text)
+  $('#status').textContent=series[i].rows.every(x=>x.track)?'తెలుగు సంభాషణలతో చూడండి.':'ధ్వని లేదు. ముందుగా గొంతులను సిద్ధం చేయండి.'
+}
+series.forEach((s,i)=>{
+  const b=document.createElement('button');b.textContent=s.name
+  b.onclick=()=>choose(i);$('#parts').append(b)
+})
+function play(){
+  stop();active=true;$('#play').textContent='■ ఆపండి'
+  const v=version,rows=series[part].rows
+  function fail(){
+    if(v!==version)return
+    stop();$('#status').textContent='ధ్వని వినిపించడం లేదు. దయచేసి వీడియో ఫైల్‌ని తెరవండి.'
+  }
+  function line(i){
+    if(v!==version)return
+    if(i>=rows.length){stop();return}
+    const r=rows[i]
+    if(!r.track){fail();return}
+    player.onerror=fail
+    player.onended=()=>{cancelAnimationFrame(frame);line(i+1)}
+    player.src=r.track
+    player.play().catch(fail)
+    function tick(){
+      if(v!==version)return
+      const t=player.currentTime,u=Number.isFinite(player.duration)&&player.duration>0?Math.min(.999,t/player.duration):0
+      const cap=r.caps.find(x=>x.end>u)||r.caps.at(-1)
+      draws[part](r.line,t+i*3,u,.46+.44*Math.sin(t*23),cap.text)
+      frame=requestAnimationFrame(tick)
+    }
+    frame=requestAnimationFrame(tick)
+  }
+  line(0)
+}
+$('#play').onclick=()=>active?stop():play()
+$('#restart').onclick=play
+choose(0)
+</script></html>

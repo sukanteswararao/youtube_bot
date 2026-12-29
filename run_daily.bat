@@ -1,4 +1,10 @@
 @echo off
-cd /d "C:\Users\sumat\Documents\youtube_bot"
-call venv\Scripts\activate
-python generate_and_upload_viral_short.py >> automation_log.txt 2>&1
+setlocal
+cd /d "%~dp0"
+if exist "venv\Scripts\python.exe" (
+  "venv\Scripts\python.exe" telugu\bot.py --preview
+) else (
+  py telugu\bot.py --preview
+)
+if errorlevel 1 exit /b 1
+start "" "%~dp0telugu_output\Telugu-Preview.html"

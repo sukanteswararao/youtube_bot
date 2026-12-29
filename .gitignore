@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+client_secrets.json
+token.pickle
+token.json
+telugu_output/
+stickman_output/
+automation_log.txt
+telugu_state.tmp
