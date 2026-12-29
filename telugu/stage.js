@@ -1,7 +1,61 @@
 // Same vector scene for the browser proof and the full-resolution encoder.
+// A story has a stable cast; separate stories get different looks. Costume
+// accents can change between episodes without changing a recurring identity.
+function seeded(text) {
+  let h=2166136261
+  for(const ch of String(text))h=Math.imul(h^ch.codePointAt(0),16777619)>>>0
+  return ()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296}
+}
+function castFor(story) {
+  const choose=(r,a)=>a[Math.floor(r()*a.length)]
+  const key=[story.kind,story.title].join('|')
+  const context=story.cast_context||{}, text=(story.rows||[]).map(r=>(r.line||r)[4]||'').join(' ')
+  const farm=context.farm??(story.rows||[]).some(r=>(r.line||r)[0].startsWith('farm'))
+  const epic=['rama','bharata'].includes(story.kind)
+  const skin=[['#c87b53','#ffce9e'],['#a9603e','#eaae73'],['#915033','#d69160'],['#cf8b63','#ffe0ae'],['#aa6c45','#f6b879']]
+  const cloth=[['#126f82','#e4bd61','#dde8e8'],['#b54345','#fdc66d','#f5e1b5'],['#5b548c','#f2ac76','#e2d5f6'],['#397f4d','#f3cc66','#e6e6b9'],['#b86b2e','#196b70','#fff0cb'],['#41719e','#e4b8ba','#d6e3f3'],['#923e66','#f0c46e','#f1d9ce']]
+  function profile(gender){
+    const r=seeded(key+'|'+gender), wardrobe=seeded(key+'|'+gender+'|wardrobe')
+    const child=gender==='f'?(story.kind==='pilot'||(context.f_child??/చిన్నారి|బాలిక|చిట్టి|పాప/.test(text))):(context.m_child??/బాలుడు|చిన్నబ్బాయి/.test(text))
+    const old=!child&&(gender==='m'?(story.kind==='pilot'||(context.m_elder??/తాత|వృద్ధుడు/.test(text))||(!farm&&!epic&&r()>.64)):(context.f_elder??/అవ్వ|అమ్మమ్మ|వృద్ధురాలు/.test(text)))
+    const sk=choose(r,skin), clothes=cloth[(Math.floor(wardrobe()*cloth.length)+(story.part||1)-1)%cloth.length]
+    const hair=old?choose(r,['#d6c8ad','#a9a19a','#ebe0c4']):choose(r,['#281927','#34251c','#3e2532','#171c27'])
+    const face=choose(r,['round','oval','broad','long'])
+    const faceSize={round:[75,74],oval:[67,78],broad:[79,67],long:[63,83]}[face]
+    return {old,child,skin:sk[0],highlight:sk[1],hair,dress:clothes[0],trim:clothes[1],lower:clothes[2],
+      hairStyle:gender==='f'?choose(r,['braid','bun','pigtails','wave']):choose(r,['side','crop','swept']),
+      headwear:gender==='m'&&!epic?(farm?choose(r,['wrap','scarf','bare']):old?choose(r,['wrap','bare']):'bare'):'bare',
+      face,faceWidth:faceSize[0]+r()*2,faceHeight:faceSize[1]+r()*2,build:child?.83+r()*.12:.86+r()*.24,height:child?.78+r()*.12:.94+r()*.15,
+      outfit:gender==='f'?choose(r,child?['skirt','tunic']:['sari','skirt','tunic']):choose(r,['shawl','kurta','vest']),
+      eyeSize:18+r()*4,
+      glasses:old&&r()>.37,moustache:gender==='m'&&!epic&&(old||farm||r()>.64),eye:choose(r,['#472922','#633b2d','#382727']),
+      id:key+'|'+gender}
+  }
+  return {f:profile('f'),m:profile('m')}
+}
+function motionFor(row,index=0) {
+  const [scene,who,shot,mood,text='']=row
+  const focus=who!=='n'?who:/చిన్నారి|అమ్మాయి|సీత|చిట్టి|కుండ/.test(text)?'f':'m'
+  if(scene==='farmrain')return {action:'rain',focus}
+  if(scene==='farmgreen')return {action:/ధాన్యం|పంట|పంచు/.test(text)?'harvest':'celebrate',focus}
+  if(scene==='farmwork'){
+    if(/నీళ|కుండ/.test(text))return {action:'water',focus:'f'}
+    if(/దున్న|నాటారు|తవ్వ|మట్టి|కాలువ/.test(text))return {action:'sow',focus}
+    if(/విత్తన|పంచ|సహాయం|పండిద్దాం/.test(text))return {action:'share',focus}
+    return {action:'work',focus}
+  }
+  if(scene==='farmdry')return {action:/మూట|దాచుకున్న|తెచ్చాడు/.test(text)?'seed':'survey',focus}
+  if(mood==='shock')return {action:'surprise',focus}
+  if(/నడిచ|పరిగెత్త|వెళ్ళ|వెళ్ల|తిరిగి|వచ్చి/.test(text))return {action:'walk',focus}
+  if(mood==='worry')return {action:'think',focus}
+  if(shot!=='wide'&&shot!=='face')return {action:'look',focus}
+  return {action:who==='n'?(index%3===1?'listen':'observe'):'speak',focus}
+}
 function makeStage(canvas, story, font) {
   const c = canvas.getContext('2d'), S=canvas.width/540, ink='#321c28', gold='#ffce51'
   const {sin,cos,PI}=Math, tau=PI*2
+  const cast=castFor(story), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+  const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
   const save=()=>c.save(), back=()=>c.restore(), at=(x,y)=>c.translate(x,y)
   function paint(fill,line,w=2) {
     if(fill){c.fillStyle=fill;c.fill()}
@@ -45,12 +99,12 @@ function makeStage(canvas, story, font) {
     }
     oval(-8,0,12,16,'#87501e');oval(10,5,11,16,'#bb742f');back()
   }
-  function farmworld(scene,t){
+  function farmworld(scene,t,u,action){
     const rain=scene==='farmrain', dry=scene==='farmdry', work=scene==='farmwork', green=scene==='farmgreen'
     box(0,0,540,960,grad(0,960,rain?'#435a6e':'#7bc8e5',rain?'#a4b3a7':'#ffdda7'))
     if(!rain)oval(435,164,42,42,'#fff5a3')
     for(let j=0;j<5;j++){
-      const x=j*145-20,y=150+(j%2)*38
+      const x=((j*145+t*(rain?8:3))%730)-95,y=150+(j%2)*38
       oval(x,y,60,17,rain?'#637383':'#f7f5da');oval(x-22,y-10,24,18,rain?'#637383':'#f7f5da')
     }
     path([0,365,90,270,188,335,279,254,369,330,461,270,540,350,540,535,0,535],green?'#719b66':'#b9a571')
@@ -58,11 +112,12 @@ function makeStage(canvas, story, font) {
     for(let j=0;j<8;j++){
       const x=-95+j*105
       path([273+(x-273)*.36,410,x,960],null,green?'#447c34':'#b38a61',6)
-      if(green)for(let k=0;k<8;k++){
+      if(green||rain)for(let k=0;k<8;k++){
         const y=470+k*53,x1=273+(x-273)*(y-390)/570
-        path([x1,y+16,x1,y-12],null,'#326b2b',3)
-        q(x1,y,x1-19,y-21,x1-23,y-23,'#6fa63a',5)
-        q(x1,y,x1+18,y-20,x1+21,y-27,'#6fa63a',5)
+        const growth=green?1:.24+.58*ease(u),sway=sin(t*2.8+j*.8+k*.2)*5*growth
+        path([x1,y+16,x1+sway,y-12*growth],null,'#326b2b',2+growth)
+        q(x1,y,x1-19*growth+sway,y-21*growth,x1-23*growth+sway,y-23*growth,'#6fa63a',2+3*growth)
+        q(x1,y,x1+18*growth+sway,y-20*growth,x1+21*growth+sway,y-27*growth,'#6fa63a',2+3*growth)
       }
     }
     path([287,408,316,408,472,697,540,773,540,960,433,960,337,716],green||rain?'#39a9cb':'#9f755a','#7b6548',3)
@@ -75,18 +130,27 @@ function makeStage(canvas, story, font) {
       path([x,y,x+13,y+8,x+20,y-4,x+39,y+16],null,'#986348',2)
     }
     if(work){
-      for(let k=0;k<5;k++)oval(315+k*20,620-k*12,14,8,'#7a5545')
-      path([330,560,388,650],null,'#674832',7)
-      path([381,642,408,648,407,666,385,669],'#a9b1ad','#4e5051',2)
+      for(let k=0;k<7;k++){
+        oval(80+k*62,640+(k%2)*30,20,9,'#79513d')
+        oval(80+k*62,637+(k%2)*30,12,4,'#a97650')
+      }
+      if(action==='sow'||action==='work')for(let k=0;k<14;k++){
+        const p=(t*.8+k*.17)%1,x=85+(k*61)%350+(k%2?1:-1)*p*18,y=680-26*sin(p*PI)
+        oval(x,y,2.8*(1-p)+.8,2.1,'#b17c46a0')
+      }
     }
     palm(46,410,.54,t,false);palm(494,419,.52,t,false)
     if(rain)for(let k=0;k<80;k++){
       const x=(k*47+t*28)%560,y=(k*67+t*420)%750
       path([x,y,x-4,y+19],null,'#d2ecf0b0',2)
     }
+    if(rain)for(let k=0;k<18;k++){
+      const p=(t*1.65+k*.19)%1,x=20+(k*101)%520,y=585+(k*67)%330
+      c.globalAlpha=.65*(1-p);oval(x,y,3+p*12,1+p*4,null,'#c7e8e5');c.globalAlpha=1
+    }
   }
-  function world(scene,t){
-    if(scene.startsWith('farm'))return farmworld(scene,t)
+  function world(scene,t,u,action){
+    if(scene.startsWith('farm'))return farmworld(scene,t,u,action)
     const night=scene==='night', forest=scene==='forest', palace=scene==='palace'
     box(-60,-60,660,1100,grad(0,520,night?'#0d1645':'#51bbe4',night?'#546ba0':'#ffebba'))
     if(night)for(let i=1;i<65;i++)oval((i*173)%550,50+(i*i*53)%245,1.1,1.1,'#ffffffb0')
@@ -148,77 +212,163 @@ function makeStage(canvas, story, font) {
       oval(x,y,6,6,'#ffee7325');oval(x,y,2,2,'#fff899')
     }
   }
-  function person(f,x,y,k,dir,t,active,level,mood,epic) {
-    save();at(x,y);c.scale(dir*k,k)
-    const old=!f&&!epic, skin=f?'#c77547':'#ac5935', hair=old?'#e2d3b3':'#281927'
-    const dress=f?'#0f9288':epic?'#df6a24':'#f3e1b4', trim=f?'#cb3545':epic?'#156a71':'#a33833'
-    const breath=sin(t*3+(f?1:3)), gesture=active?sin(t*5)*.25+.66:.07
-    oval(0,0,89,13,'#3b15334d')
+  function person(f,x,y,k,dir,t,active,level,mood,epic,action,u) {
+    const style=cast[f?'f':'m'],old=style.old,skin=style.skin,hair=style.hair
+    const dress=style.dress,trim=style.trim
+    const breath=sin(t*2.7+(f?1:3)), beat=sin(t*5.2+(f?1.8:0))
+    const walking=action==='walk', working=['sow','plant','work'].includes(action)
+    const happy=['celebrate','harvest'].includes(action), holding=['water','seed','share'].includes(action)
+    const gesture=active?.35+.38*(.5+.5*beat)*clamp(level+.35):.05+.03*breath
+    const reach=working?.5+.5*sin(t*3.8+(f?2:0)):0
+    const bump=walking?-Math.abs(sin(t*5.6))*8:working?6+reach*8:happy?-Math.max(0,beat)*4:breath*1.4
+    const tilt=working?(f?.075:.055)+reach*.035:action==='survey'||action==='think'?.035:walking?.065:active?.025*beat:0
+    save();at(x,y);c.scale(dir*k*style.build,k*style.height)
+    oval(0,0,89+(working?10:0),13,'#3b15334d')
     for(let j of [-1,1]){
-      box(20*j-10,-48,20,46,skin,ink,8)
-      oval(j*23,-5,22,9,skin,ink);oval(j*23,-2,23,7,'#632f28',ink)
+      const stride=walking?sin(t*5.6+j*PI/2)*18:working?j*6:0
+      const footLift=walking?Math.max(0,sin(t*5.6+j*PI/2))*13:0
+      const X=23*j+stride
+      for(const [color,w] of [[ink,24],[skin,19]])path([j*20,-49,j*26+stride*.45,-25-footLift*.4,X,-6-footLift],null,color,w)
+      oval(X,-5-footLift,22,9,skin,ink);oval(X,-2-footLift,23,7,'#632f28',ink)
     }
-    at(0,breath*1.6)
-    if(f)for(let i=0;i<6;i++)oval(-55-i,-185+i*17,17-i,18,hair,ink)
+    at(0,bump);c.rotate(tilt)
+    if(f&&style.hairStyle==='braid')for(let i=0;i<7;i++)oval(-55-i+4*sin(t*2+i*.5),-185+i*16,17-i,17,hair,ink)
+    if(f&&style.hairStyle==='pigtails')for(let side of [-1,1])for(let i=0;i<5;i++){
+      const x=side*(58+i)+4*sin(t*2+i*.5),y=-181+i*15
+      oval(x,y,13-i,15,hair,ink);if(i===4){oval(x-5,y-8,7,4,trim,ink,-.4);oval(x+5,y-8,7,4,trim,ink,.4)}
+    }
+    if(f&&style.hairStyle==='wave')for(let i=0;i<4;i++)oval(-54+6*sin(t*2+i*.9),-179+i*21,25-i*2,23,hair,ink)
     function arm(side){
       const a=side===1?gesture:-.2
       let ex=side*69,ey=-114-17*a,hx=side*(63+39*a),hy=-77-95*a
+      if(walking){hx=side*(66+13*beat*side);hy=-70+24*beat*side}
+      if(working){ex=side*68;ey=-105+reach*10;hx=side*(f?73:91);hy=-58-37*(1-reach)}
+      if(action==='plant'){hx=side*(60+10*reach);hy=-38-18*(1-reach)}
+      if(holding){ex=side*65;ey=-111;hx=side*37;hy=-104+5*beat}
+      if(action==='share'&&side===1){hx=88+10*beat;hy=-108-12*beat}
+      if(action==='receive'&&side===1){hx=83+5*beat;hy=-103+6*beat}
+      if(action==='surprise'){hx=side*92;hy=-184+6*beat}
+      if(action==='celebrate'){hx=side*(83+12*beat);hy=-170-24*beat}
+      if(action==='rain'){hx=side*79;hy=-114-18*Math.abs(beat)}
+      if(action==='think'&&side===1){hx=46;hy=-182+3*beat}
       for(let [color,w] of [[ink,23],[skin,18]])path([side*42,-153,ex,ey,hx,hy],null,color,w)
       q(side*39,-155,side*52,-152,side*60,-135,dress,27)
       oval(hx,hy,13,14,skin,ink);oval(hx-7,hy-8,6,8,skin)
       if(f)q(hx-10,hy-13,hx,hy-8,hx+8,hy-14,gold,4)
+      return {x:hx,y:hy}
     }
     arm(-1)
-    path([-36,-125,37,-125,55,-32,3,-24,-55,-32],f?'#087774':'#fff0c7',ink,3)
-    for(let j=-2;j<=2;j++)q(j*13,-104,j*15,-53,j*20,-35,f?'#13615c':'#e9c695',2)
-    q(-53,-40,0,-27,52,-40,f?gold:trim,5)
+    if(style.outfit==='tunic'||style.outfit==='kurta'){
+      for(let j of [-1,1])box(j*19-18,-119,36,82,style.lower,ink,9)
+      path([-39,-126,39,-126,45,-58,5,-46,-45,-58],dress,ink,3)
+      q(-43,-61,0,-47,43,-61,trim,5)
+    }else{
+      const hem=style.outfit==='skirt'?61:style.outfit==='sari'?56:50
+      path([-36,-125,37,-125,hem,-32,3,-24,-hem,-32],style.lower,ink,3)
+      for(let j=-2;j<=2;j++)q(j*13,-104,j*15,-53,j*(hem/3),-35,trim,1.7)
+      q(-hem+3,-40,0,-27,hem-3,-40,trim,5)
+    }
     box(-47,-171,94,91,dress,ink,24)
-    path([-36,-166,44,-96,51,-66,26,-73,-50,-139],trim,ink)
-    q(-42,-144,2,-109,45,-81,gold,4);arm(1)
-    at(0,-227+breath*2);c.rotate((active?.036*sin(t*5):.018*breath)+(mood==='worry'?-.08:0))
-    if(f)oval(-59,-42,41,44,hair,ink)
+    if(style.outfit==='sari'||style.outfit==='shawl'){
+      path([-36,-166,44,-96,51,-66,26,-73,-50,-139],trim,ink)
+      q(-42,-144,2,-109,45,-81,gold,3)
+    }else if(style.outfit==='vest'){
+      path([-45,-160,-12,-170,-8,-87,-45,-87],trim,ink,2)
+      path([45,-160,12,-170,8,-87,45,-87],trim,ink,2)
+      for(let j=0;j<4;j++)oval(0,-148+j*16,3.2,3.2,gold)
+    }else if(style.outfit==='skirt'){
+      q(-23,-168,0,-145,23,-168,trim,7);box(-45,-91,90,12,trim,ink,4)
+    }else{
+      q(-20,-166,0,-151,20,-166,trim,6);path([0,-151,0,-88],null,trim,3)
+      for(let j=0;j<3;j++)oval(5,-141+j*16,3,3,gold)
+    }
+    const hand=arm(1)
+    if(action==='sow'||action==='work'){
+      const a=-.32+.52*sin(t*3.8),hx=hand.x,hy=hand.y
+      save();at(hx,hy);c.rotate(a);path([0,-67,0,79],null,'#6d482f',8)
+      path([-31,72,27,72,20,98,-23,96],'#969f9c','#38454b',3);back()
+      oval(hx,hy,11,13,skin,ink)
+    }
+    if(action==='seed'||action==='share'){
+      const bx=action==='share'?hand.x-8:0,by=-99+4*beat
+      path([bx-13,by-31,bx+13,by-31,bx+9,by-17,bx-9,by-17],'#d7a15e',ink,2)
+      oval(bx,by+2,28,31,'#bf864e',ink);q(bx-20,by-6,bx,by-17,bx+20,by-6,'#795636',3)
+      for(let i=0;i<6;i++)oval(bx-15+(i*11)%30,by+3+(i%2)*10,3,5,'#f5da8a',null,i*.7)
+    }
+    if(action==='water'){
+      oval(0,-97,31,28,'#b96a45',ink);box(-17,-133,34,13,'#d58451',ink,4);oval(0,-133,19,6,'#402d35',ink)
+      q(-25,-99,0,-84,25,-99,'#f1c288',4);q(-20,-80,0,-69,20,-80,'#7c4638',3)
+    }
+    if(action==='harvest'){
+      save();at(hand.x-15,hand.y-28);c.rotate(.22+beat*.06)
+      for(let i=-2;i<=2;i++){
+        path([i*5,33,i*12,-46],null,'#a78327',3)
+        for(let p=0;p<5;p++){oval(i*12-4,-42+p*8,5,3,'#e8bd47',ink,-.6);oval(i*12+3,-37+p*8,5,3,'#dbaa38',ink,.6)}
+      }box(-16,8,32,6,'#a94b38',ink,2);back()
+    }
+    at(0,-227+breath*2);c.rotate((active?.032*sin(t*4.5):.018*breath)+(mood==='worry'?-.08:0)+(working?.04*reach:0))
+    if(f){
+      if(style.hairStyle==='bun')oval(-53,-62,32,34,hair,ink)
+      else if(style.hairStyle==='wave')oval(-59,-40,36,50,hair,ink)
+      else oval(-59,-42,31,39,hair,ink)
+    }
     for(let j of [-1,1]){
       oval(j*72,9,14,20,skin,ink)
       if(f||epic)oval(j*76,27,7,10,gold,ink)
     }
-    oval(0,0,76,73,grad(-57,125,f?'#ffbf7d':'#eda363',skin),ink)
-    if(old){
-      oval(-5,-62,82,36,'#ffe7b1',ink,-.06)
-      oval(0,-72,81,25,'#fff1c8',ink,.14)
-      oval(-4,-72,80,19,'#ffcd72',ink,-.18)
-      q(-62,-59,-1,-64,52,-88,'#fff1b7',6)
-      box(-81,-61,17,79,'#ffe6a8',ink,6)
+    oval(0,0,style.faceWidth,style.faceHeight,grad(-57,125,style.highlight,skin),ink)
+    if(style.headwear==='wrap'){
+      oval(-5,-62,82,36,style.lower,ink,-.06)
+      oval(0,-72,81,25,style.trim,ink,.14)
+      oval(-4,-72,80,19,style.lower,ink,-.18)
+      q(-62,-59,-1,-64,52,-88,style.trim,5)
+      box(-81,-61,17,79,style.lower,ink,6)
+    }else if(style.headwear==='scarf'){
+      oval(-5,-53,75,40,hair,ink);box(-72,-69,144,23,trim,ink,7)
+      path([-71,-49,-102,-16,-94,-66,-75,-72],trim,ink,3)
+      q(-61,-59,0,-68,58,-58,style.lower,3)
     }else{
       oval(-5,-55,74,35,hair,ink)
-      oval(-36,-43,53,26,hair,null,-.48);oval(45,-47,44,26,hair,null,.7)
-      q(-67,-61,-43,-79,-14,-74,'#503045',5)
-      oval(11,-21,4,5,'#bb1831')
+      if(style.hairStyle==='crop'){
+        for(let i=0;i<9;i++)oval(-60+i*13,-56-9*sin(i*.45),12,17,hair,ink)
+      }else if(style.hairStyle==='swept')oval(-27,-50,62,28,hair,null,-.32)
+      else if(style.hairStyle==='bun'){
+        oval(-55,-79,30,31,hair,ink);oval(-37,-47,46,24,hair,null,-.55);oval(37,-47,44,24,hair,null,.55)
+      }else if(style.hairStyle==='pigtails'){
+        oval(-35,-49,44,27,hair,null,-.55);oval(35,-49,44,27,hair,null,.55);q(-2,-76,-5,-60,0,-44,style.highlight,2)
+      }else if(style.hairStyle==='wave'){
+        for(let i=0;i<5;i++)oval(-47+i*24,-52-10*sin(i*.8),25,24,hair,null,.17)
+      }
+      else{oval(-36,-43,53,26,hair,null,-.48);oval(45,-47,44,26,hair,null,.7)}
+      q(-67,-61,-43,-79,-14,-74,old?'#fff3d1':'#503045',4)
+      if(f)oval(11,-21,4,5,'#bb1831')
       if(epic){
         path([-66,-45,-73,-97,-32,-78,0,-130,35,-79,72,-99,63,-46],gold,ink,3)
         box(-68,-61,136,16,'#f7a529',ink,6);oval(5,-74,13,16,trim,ink)
       }
     }
     for(let j of [-1,1]){
-      const X=10+j*30,Y=6, blink=(t+(f?1.05:2.4))%3.7<.12
+      const X=10+j*(style.face==='broad'?32:28),Y=style.face==='long'?3:6, blink=(t+(f?1.05:2.4))%3.7<.12
       if(!blink){
-        oval(X,Y,21,mood==='shock'?26:22,'#fff8e9',ink)
-        oval(X+5,Y+1,14,17,'#67322a',ink);oval(X+6,Y+1,10,14,ink)
+        oval(X,Y,style.eyeSize,mood==='shock'?25:style.eyeSize+2,'#fff8e9',ink)
+        const gaze=active?4:working?1.5:action==='think'?-2:5
+        oval(X+gaze,Y+1,14,17,style.eye,ink);oval(X+gaze+1,Y+1,10,14,ink)
         oval(X+3,Y-6,5,5,'white');oval(X+10,Y+7,2,2,'white')
-        if(old)oval(X,Y,24,25,null,ink)
+        if(style.glasses)oval(X,Y,24,25,null,ink)
       }else q(X-17,Y,X,Y+5,X+17,Y,ink,4)
       const tilt=mood==='worry'?j*8:mood==='shock'?-4:0
       q(X-16,-19-tilt,X,-31-(mood==='shock'?6:0),X+15,-19+tilt,ink,4)
       oval(j*49,31,11,5,'#d5483d55')
     }
-    if(old)q(4,5,10,0,16,5,ink,3)
+    if(style.glasses)q(4,5,10,0,16,5,ink,3)
     q(10,16,23,22,10,24,'#973d2b',2)
-    const open=active?Math.min(14,level*15):0
+    const open=active?Math.min(14,clamp(Number(level)||0)*15):0
     if(open>1){
       oval(12,46,10+open*.39,open,'#4a1426',ink)
       if(open>5)oval(12,46+open*.52,8,open*.32,'#ff8677')
     }else if(mood==='shock')oval(12,46,5,7,ink)
     else q(-3,45,12,mood==='worry'?35:58,27,45,ink,3)
-    if(old)for(let j of [-1,1])oval(11+j*15,33,19,6,'#f6e6cd',ink,j*.19)
+    if(style.moustache)for(let j of [-1,1])oval(11+j*15,33,19,6,old?hair:'#352329',ink,j*.19)
     back()
   }
   function prop(id,t){
@@ -249,23 +399,48 @@ function makeStage(canvas, story, font) {
     }
     back()
   }
-  return function draw(row,time,u,level,caption){
+  return function draw(row,time,u,level,caption,rowIndex=0){
     c.setTransform(S,0,0,S,0,0);c.lineCap='round';c.lineJoin='round'
     const [scene,who,shot,emotion]=row, face=shot==='face', insert=!['wide','face'].includes(shot)
-    const epic=['rama','bharata'].includes(story.kind)
-    save();at(270,452);c.scale(1+.045*u,1+.045*u);at(-270+3*sin(time),-452)
-    world(scene,time)
+    const epic=['rama','bharata'].includes(story.kind), plan=motionFor(row,rowIndex)
+    const action=plan.action, progressing=ease(u), focus=plan.focus
+    // A gentle planned camera move instead of the same zoom for every line.
+    const zoom=1.03+(face?.025:action==='survey'?.075:.035)*progressing
+    const pan=(face?0:focus==='f'?1:-1)*(action==='survey'?11:7)*(progressing-.5)
+    box(0,0,540,960,'#31495b')
+    save();at(270,452);c.scale(zoom,zoom);at(-270+pan,-452+2*sin(time*.85))
+    world(scene,time,u,action)
     for(let f of [true,false]){
-      const active=who===(f?'f':'m')
-      if(face&&who!=='n'&&!active)continue
-      const solo=face&&active
-      person(f,solo?260:(f?139:386),solo?825:709,solo?1.85:f?1.06:1.13,f?1:-1,time,active,level,active||who==='n'?emotion:'calm',epic)
+      const gender=f?'f':'m',active=who===gender,featured=focus===gender
+      if(face&&!featured)continue
+      const solo=face&&featured
+      let pose=action
+      if(['seed','water','share','walk','think','surprise'].includes(action)&&!featured)pose=action==='share'?'receive':'listen'
+      if(action==='sow'&&f)pose='plant'
+      if(action==='speak'&&!active)pose='listen'
+      const walk=pose==='walk'?(progressing-.5)*38*(f?1:-1):0
+      const step=['work','sow','plant'].includes(pose)?(f?-15:15):0
+      person(f,(solo?267:(f?140:390))+walk+step,solo?810:708,solo?(cast[gender].child?1.92:1.70):f?1.04:1.12,
+        f?1:-1,time+(f?.14:0),active,level,active||who==='n'?emotion:(action==='surprise'?'shock':'calm'),epic,pose,u)
+    }
+    // Foreground action accents are contextual, short and never cover the text.
+    if(scene==='farmrain')for(let j=0;j<38;j++){
+      const x=(j*73+time*33)%560,y=132+(j*103+time*480)%650
+      path([x,y,x-8,y+23],null,'#d8f5fc83',1.6)
+    }
+    if(action==='sow'&&!face)for(let j=0;j<10;j++){
+      const p=(time*.68+j*.12)%1,x=220+(j%2?1:-1)*(p*36+j*3),y=625+55*p-28*sin(p*PI)
+      oval(x,y,2.8,4.4,'#d4a652',null,p*4)
     }
     if(insert){
       const opacity=Math.min(1,time<1?1:u*10,(1-u)*9)
       c.globalAlpha=opacity;box(-30,-30,600,1020,'#120e2885');prop(shot,time);c.globalAlpha=1
     }
     back()
+    const previous=story.rows?.[rowIndex-1]?.line?.[0]
+    if((rowIndex===0||previous&&previous!==scene)&&u<.075){
+      c.globalAlpha=.26*(1-ease(u/.075));box(0,0,540,960,'#17283d');c.globalAlpha=1
+    }
     box(0,0,540,156,grad(0,156,'#080c31af','#080c3100'))
     box(88,58,350,54,'#121a35e8',null,19)
     label(story.title,263,89,28,'#fff0bc',318)
@@ -277,4 +452,8 @@ function makeStage(canvas, story, font) {
 
   }
 }
-if(typeof module!=='undefined')module.exports=makeStage
+if(typeof module!=='undefined'){
+  module.exports=makeStage
+  module.exports.castFor=castFor
+  module.exports.motionFor=motionFor
+}

@@ -43,8 +43,15 @@ def timeline(story, index):
     # Spoken invitation only. Keep all numbering off screen, including captions.
     end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(5 if story['kind']=='special' else index)]
     rows.append(dict(line=end, caps=[dict(text='',end=1)], frames=6*FPS, outro=True))
+    lines=[line for p in story['parts'] for line in p['lines']]
+    combined=' '.join(line[-1] for line in lines)
+    cast_context=dict(farm=any(line[0].startswith('farm') for line in lines),
+        f_child=any(word in combined for word in ('చిన్నారి','బాలిక','చిట్టి','పాప')),
+        m_child=any(word in combined for word in ('బాలుడు','చిన్నబ్బాయి')),
+        m_elder=any(word in combined for word in ('తాత','వృద్ధుడు')),
+        f_elder=any(word in combined for word in ('అవ్వ','అమ్మమ్మ','వృద్ధురాలు')))
     return dict(title=story['title'], kind=story['kind'], part=index+1,
-                name=part['title'], fps=FPS, rows=rows)
+                name=part['title'], fps=FPS, rows=rows, cast_context=cast_context)
 
 
 def preview(voices=False):

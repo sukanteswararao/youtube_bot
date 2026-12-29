@@ -56,7 +56,7 @@ function play(){
       if(v!==version)return
       const t=player.currentTime,u=Number.isFinite(player.duration)&&player.duration>0?Math.min(.999,t/player.duration):0
       const cap=r.caps.find(x=>x.end>u)||r.caps.at(-1)
-      draws[part](r.line,t+i*3,u,.46+.44*Math.sin(t*23),cap.text)
+      draws[part](r.line,t+i*3,u,.46+.44*Math.sin(t*23),cap.text,i)
       frame=requestAnimationFrame(tick)
     }
     frame=requestAnimationFrame(tick)

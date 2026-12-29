@@ -61,6 +61,7 @@ jobs:
       - name: ముందస్తు పరీక్షలు
         run: |
           python -m unittest discover -s telugu -p 'test_*.py'
+          node --test telugu/test_stage.cjs
           python telugu/bot.py --preview
           node telugu/render.cjs telugu_output/part-1.json telugu_output/check.png 1
       - name: నమూనా
