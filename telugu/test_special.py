@@ -1,4 +1,6 @@
 import os
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,6 +71,17 @@ class CustomStories(unittest.TestCase):
         self.assertIn('\n\n', info['description'])
         self.assertIn('#TeluguStories', info['description'])
         self.assertIn('#Shorts', info['description'])
+
+    def test_farmer_example_is_valid_and_preview_only(self):
+        story = stories.validate(json.loads((stories.HERE/'examples'/'village_farmer.json').read_text(encoding='utf8')))
+        self.assertEqual(story['kind'], 'special')
+        self.assertIn('farmgreen', [r[0] for r in story['parts'][0]['lines']])
+        with patch.object(sys, 'argv', ['bot.py', '--render-example', 'village_farmer']), \
+             patch('bot.render') as render, patch('bot.read_state') as state, patch('bot.publish') as publish:
+            bot.main()
+            render.assert_called_once_with(story, 0)
+            state.assert_not_called()
+            publish.assert_not_called()
 
 
 if __name__ == '__main__':

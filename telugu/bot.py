@@ -170,11 +170,15 @@ def main():
     mode=parser.add_mutually_exclusive_group(required=True)
     for key in ['preview','render','publish']:
         mode.add_argument('--'+key,action='store_true')
+    mode.add_argument('--render-example', choices=('village_farmer',), help='Render a bundled original story without publishing or changing the queue')
     mode.add_argument('--record-external',metavar='YOUTUBE_VIDEO_ID')
     parser.add_argument('--special-only',action='store_true')
     args=parser.parse_args()
     if args.preview:
         return preview(voices=os.environ.get('GITHUB_ACTIONS')!='true')
+    if args.render_example:
+        story=validate(json.loads((HERE/'examples'/f'{args.render_example}.json').read_text(encoding='utf8')))
+        return render(story,0)
     state=read_state()
     if args.render:
         special=special_source(state)
