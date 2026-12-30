@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -84,6 +85,22 @@ def next_kind(state):
     return kind
 
 
+def generate_story_json(client, prompt, config):
+    """Retry temporary provider failures; do not retry auth or quota failures."""
+    from google.genai import errors
+    primary=os.getenv('STORY_MODEL') or 'gemini-flash-latest'
+    fallback='gemini-3.5-flash-lite'
+    models=(primary, fallback, primary, fallback) if primary!=fallback else (primary,)*4
+    for attempt,model in enumerate(models):
+        try:
+            return client.models.generate_content(model=model,contents=prompt,config=config)
+        except errors.APIError as err:
+            if getattr(err,'code',None) not in (500,502,503,504) or attempt==len(models)-1:
+                raise
+            print(f'Story provider temporarily unavailable; retrying in {5*(2**attempt)} seconds.')
+            time.sleep(5*(2**attempt))
+
+
 def create(state):
     kind = next_kind(state)
     if kind=='pilot':
@@ -128,9 +145,7 @@ Use distinct Telugu titles of at most 28 characters. First four values of each r
 if that exact prop appears in this line. Alternate angles. No references to your formatting."""
     with genai.Client(api_key=os.environ['GEMINI_API_KEY']) as client:
         for attempt in range(3):
-            result = client.models.generate_content(
-                model=os.getenv('STORY_MODEL') or 'gemini-flash-latest', contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type='application/json'))
+            result = generate_story_json(client,prompt,types.GenerateContentConfig(response_mime_type='application/json'))
             try:
                 data = json.loads(result.text)
                 s = dict(title=data['title'], kind=kind, parts=data['parts'], source=source)
@@ -214,8 +229,7 @@ Output only JSON {"title":"short Telugu title under 28 characters","parts":[{"ti
 Source follows as a JSON string. """+json.dumps(text,ensure_ascii=False)
     with genai.Client(api_key=os.environ['GEMINI_API_KEY']) as client:
         for attempt in range(3):
-            response=client.models.generate_content(model=os.getenv('STORY_MODEL') or 'gemini-flash-latest',
-                contents=prompt,config=types.GenerateContentConfig(response_mime_type='application/json'))
+            response=generate_story_json(client,prompt,types.GenerateContentConfig(response_mime_type='application/json'))
             try:
                 data=json.loads(response.text)
                 actual=len(data['parts'])
