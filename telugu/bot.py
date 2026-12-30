@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 
 from media import preview, render
 from social import Reels, audience
-from stories import HERE, create, validate, metadata, special_story, special_source
+from stories import HERE, create, validate, metadata, special_story, special_source, standalone
 
 ROOT = HERE.parent
 STATE = ROOT/'telugu_state.json'
@@ -27,13 +27,18 @@ def read_state():
     state=json.loads(STATE.read_text(encoding='utf8'))
     if state['index'] not in range(6) or (state['index'] and not state['current']):
         raise ValueError('Invalid story progress')
-    custom=state.get('custom_current')
-    if custom:
+    active=[item for item in [state.get('custom_current'),*state.get('custom_paused',[])] if item]
+    if len({item['key'] for item in active})!=len(active):
+        raise ValueError('Duplicate active custom story')
+    for custom in active:
         story=validate(custom['story'])
         if not re.fullmatch(r'[a-f0-9]{64}',custom['key']) or custom['index'] not in range(len(story['parts'])):
             raise ValueError('Invalid custom story progress')
         if custom['key'] in state.get('specials',[]):
             raise ValueError('Completed custom story is still active')
+    filler=state.get('filler_current')
+    if filler and (validate(filler['story'])['kind']!='special' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',filler['key'])):
+        raise ValueError('Invalid standalone story progress')
     return state
 
 
@@ -89,22 +94,33 @@ def upload(service, media, snippet):
     return response['id']
 
 
-def complete(state, story, i, day, video, media_id, special_key=None):
+def complete(state, story, i, day, video, media_id, special_key=None, filler_key=None):
     if special_key:
         custom=state.get('custom_current')
         if not custom or custom['key']!=special_key or custom['index']!=i:
             raise RuntimeError('Custom story receipt does not match the active episode')
+    if filler_key and (not state.get('filler_current') or state['filler_current']['key']!=filler_key):
+        raise RuntimeError('Standalone receipt does not match the active story')
+    receipt_key=f'filler:{filler_key}' if filler_key else (f'custom:{special_key}:{i}' if special_key else f"serial:{state['series']}:{i}")
+    if any(r['key']==receipt_key for r in state.get('receipts',[])):
+        raise RuntimeError('Duplicate publication receipt')
     state['recent']=(state.get('recent',[])+[dict(youtube=video,instagram=media_id)])[-6:]
     state.setdefault('receipts',[]).append(dict(day=day,youtube=video,instagram=media_id,
-        key=f"custom:{special_key}:{i}" if special_key else f"serial:{state['series']}:{i}"))
+        key=receipt_key))
     state.update(pending=None,last_day=day,last_video=video,last_reel=media_id)
-    if special_key:
+    if filler_key:
+        state.setdefault('filler_titles',[]).append(story['title'])
+        state['filler_current']=None
+    elif special_key:
         if i+1<len(story['parts']):
             custom['index']=i+1
+            custom['last_part_day']=day
         else:
             state.setdefault('specials',[]).append(special_key)
-            state['custom_current']=None
+            paused=state.get('custom_paused',[])
+            state['custom_current']=paused.pop() if paused else None
     else:
+        state['regular_last_part_day']=day
         state['index']=(i+1)%6
         if i==5:
             state['titles'].append(story['title'])
@@ -154,7 +170,15 @@ def recover_youtube_only(state):
         not re.fullmatch(r'[A-Za-z0-9_-]{11}',video) or pending.get('instagram') or pending.get('container')):
         raise RuntimeError('Unconfirmed or multi-platform upload. Reconcile manually before retrying.')
     special_key=pending.get('special')
-    if special_key:
+    filler_key=pending.get('filler')
+    if filler_key:
+        filler=state.get('filler_current')
+        if not filler or filler['key']!=filler_key:
+            raise RuntimeError('Pending receipt does not match the standalone story')
+        story=validate(filler['story'])
+        i=0
+        key=f'filler:{filler_key}'
+    elif special_key:
         custom=state.get('custom_current')
         if not custom or custom['key']!=special_key:
             raise RuntimeError('Pending receipt does not match the custom story')
@@ -167,7 +191,9 @@ def recover_youtube_only(state):
         key=f"serial:{state['series']}:{i}"
     if (pending.get('key')!=key or pending.get('part')!=i+1 or
         pending.get('title')!=metadata(story,i)['title'] or
-        (state['last_day'] and pending['day']<=state['last_day'])):
+        any(r['key']==key for r in state.get('receipts',[])) or
+        (state['last_day'] and (pending['day']<state['last_day'] or
+         (pending['day']==state['last_day'] and not (special_key and i==0 and pending.get('extra')))))):
         raise RuntimeError('Pending receipt does not match the expected next episode')
     service=youtube()
     mine=service.channels().list(part='id',mine=True).execute()['items'][0]['id']
@@ -180,57 +206,84 @@ def recover_youtube_only(state):
     if (snippet['channelId']!=mine or snippet['title']!=pending['title'] or
         item['status']['privacyStatus']!='public' or day!=pending['day']):
         raise RuntimeError('Saved YouTube receipt did not match; no upload attempted')
-    complete(state,story,i,day,video,None,special_key)
+    complete(state,story,i,day,video,None,special_key,filler_key)
     print('Recovered verified public YouTube receipt',video,'without uploading again.')
+
+
+def part_due(day, previous, count):
+    """Short series daily; long series every second day."""
+    if not previous:
+        return True
+    gap=2 if count>=6 else 1
+    return (datetime.fromisoformat(day)-datetime.fromisoformat(previous)).days>=gap
 
 
 def publish(state, day, special_only=False):
     if state['pending']:
         recover_youtube_only(state)
-    if state['last_day'] and day<=state['last_day']:
-        print('Already published today; any new custom story remains queued for the next day.')
-        return
     custom=state.get('custom_current')
-    # Keep a series consecutive. A new submission waits until the normal
-    # serial finishes; an active custom serial also finishes before another.
-    regular_active=bool(state['index'])
-    special=None if custom or regular_active else special_source(state)
-    if special_only and not custom and not special:
-        if regular_active:
-            print('Current serial is in progress. New stories wait until its final episode.')
-            return
+    # Migrate dates from a legacy ledger before a new custom or filler can
+    # change last_day. Previous episodes must retain their original cadence.
+    if state['index'] and 'regular_last_part_day' not in state:
+        state['regular_last_part_day']=next((r['day'] for r in reversed(state.get('receipts',[]))
+            if r['key']==f"serial:{state['series']}:{state['index']-1}"),state['last_day'])
+    if custom and custom['index'] and 'last_part_day' not in custom:
+        custom['last_part_day']=next((r['day'] for r in reversed(state.get('receipts',[]))
+            if r['key']==f"custom:{custom['key']}:{custom['index']-1}"),state['last_day'])
+    # A committed new submission can get an immediate first episode, even on
+    # a day already published. Existing serials are frozen and resumed later.
+    special=special_source(state) if special_only or not custom else None
+    if special_only and not special:
         print('No new custom story queued.')
+        return
+    if state['last_day'] and day<state['last_day']:
+        raise RuntimeError('Cannot publish out of calendar order')
+    extra=bool(state['last_day']==day and special_only and special)
+    if state['last_day']==day and not extra:
+        print('Already published today; no second scheduled or manual daily upload.')
         return
     mode=os.getenv('POST_TARGETS','youtube,instagram')
     if mode not in ('youtube','youtube,instagram'):
         raise ValueError('Invalid POST_TARGETS')
     reels=Reels() if mode=='youtube,instagram' else None
     service=youtube()
-    if custom or special:
-        if not custom:
-            # Freeze the whole story in the ledger, so later days cannot
-            # regenerate a different plot or character cast.
-            custom=dict(key=special[0],story=special_story(special[1]),index=0)
-            state['custom_current']=custom
-            checkpoint(state)
+    if special:
+        fresh=dict(key=special[0],story=special_story(special[1]),index=0)
+        if custom:
+            state.setdefault('custom_paused',[]).append(custom)
+        custom=fresh
+        state['custom_current']=fresh
+        checkpoint(state)
+    special_key=filler_key=None
+    if custom and part_due(day,custom.get('last_part_day') or (state['last_day'] if custom['index'] else None),len(custom['story']['parts'])):
         story=validate(custom['story'])
         i=custom['index']
         special_key=custom['key']
+    elif custom or (state['index'] and not part_due(day,state.get('regular_last_part_day',state['last_day']),len(state['current']['parts']))):
+        # Fill the gap with a separate complete original story, not a repeat
+        # or an early episode. Save its script before any publication.
+        filler=state.get('filler_current')
+        if not filler:
+            filler=dict(key=day,story=standalone(state,day))
+            state['filler_current']=filler
+            checkpoint(state)
+        story=validate(filler['story'])
+        i=0
+        filler_key=filler['key']
     else:
         if not state['current']:
             state['current']=create(dict(state,themes=audience(state,reels)))
             checkpoint(state)
         story=validate(state['current'],state['titles'])
         i=state['index']
-        special_key=None
     info=metadata(story,i)
     movie=render(story,i)
     # Process privately, then reserve both public operations.
     container=reels.prepare(movie,info) if reels else None
+    key=f'filler:{filler_key}' if filler_key else (f'custom:{special_key}:{i}' if special_key else f"serial:{state['series']}:{i}")
     state['pending']=dict(day=day,part=i+1,title=info['title'],container=container,
                           youtube=None,instagram=None,targets=mode.split(','),
-                          key=f"custom:{special_key}:{i}" if special_key else f"serial:{state['series']}:{i}",
-                          special=special_key)
+                          key=key,special=special_key,filler=filler_key,extra=extra)
     checkpoint(state)
     video=upload(service,movie,info)
     state['pending']['youtube']=video
@@ -238,7 +291,7 @@ def publish(state, day, special_only=False):
     media_id=reels.publish(container) if reels else None
     state['pending']['instagram']=media_id
     checkpoint(state)
-    complete(state,story,i,day,video,media_id,special_key)
+    complete(state,story,i,day,video,media_id,special_key,filler_key)
 
 
 def main():
@@ -249,8 +302,11 @@ def main():
     mode.add_argument('--render-example', choices=('village_farmer','title_theme'), help='Render a bundled original story or title/theme brief without publishing or changing the queue')
     mode.add_argument('--record-external',metavar='YOUTUBE_VIDEO_ID')
     mode.add_argument('--verify-youtube',action='store_true',help='Check the authorized channel without uploading')
+    mode.add_argument('--verify-instagram',action='store_true',help='Check the authorized professional Instagram account without publishing')
     parser.add_argument('--special-only',action='store_true')
     args=parser.parse_args()
+    if (args.preview or args.render or args.render_example) and os.getenv('GITHUB_ACTIONS')!='true':
+        raise RuntimeError('Cloud-only media generation: open the GitHub Actions workflow instead.')
     if args.preview:
         return preview(voices=os.environ.get('GITHUB_ACTIONS')!='true')
     if args.render_example:
@@ -277,6 +333,15 @@ def main():
     if args.verify_youtube:
         youtube()
         print('YouTube authorization verified for @dailystick22. No upload attempted.')
+        return
+    if args.verify_instagram:
+        reels=Reels()
+        quota=reels.api('GET',reels.user+'/content_publishing_limit',params={'fields':'quota_usage,config'})
+        if not quota.get('data'):
+            raise RuntimeError('Instagram publishing quota could not be verified')
+        print('Instagram @sumath.gsa authorization and publishing quota verified. No upload attempted.')
+        for item in quota['data']:
+            print('Publishing quota usage:',item.get('quota_usage'),'Limit:',item.get('config',{}).get('quota_total'))
         return
     if args.record_external:
         return record_external(state,args.record_external)

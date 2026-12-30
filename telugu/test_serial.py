@@ -44,13 +44,18 @@ class Serial(unittest.TestCase):
         with self.assertRaises(ValueError):
             stories.validate(self.story)
 
-    def test_six_days(self):
-        for i in range(6):
-            day=f'2026-12-{i+1:02d}'
-            bot.publish(self.state,day)
-            bot.publish(self.state,day)
-            self.assertEqual(self.upload.call_count,i+1)
-            self.assertEqual(self.render.call_args.args[1],i)
+    def test_six_parts_with_independent_shorts_on_gap_days(self):
+        filler=dict(kind='special',title=self.story['title'],parts=self.story['parts'][:1])
+        with patch('bot.standalone',return_value=filler):
+            for i in range(11):
+                day=f'2026-12-{i+1:02d}'
+                bot.publish(self.state,day)
+                bot.publish(self.state,day)
+                self.assertEqual(self.upload.call_count,i+1)
+                self.assertEqual(self.render.call_args.args[1],i//2 if i%2==0 else 0)
+        self.assertEqual(len(self.state['filler_titles']),5)
+        self.assertEqual([r['key'] for r in self.state['receipts'] if r['key'].startswith('serial:')],
+                         [f'serial:0:{i}' for i in range(6)])
         self.assertIsNone(self.state['current'])
         self.assertEqual(stories.next_kind(self.state),'rama')
         self.assertEqual(self.state['titles'],[self.story['title']])

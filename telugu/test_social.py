@@ -20,7 +20,10 @@ class Distribution(unittest.TestCase):
             self.assertTrue(rows[-1]['outro'])
             self.assertEqual(rows[-1]['caps'][0]['text'],'')
             self.assertIn('కామెంట్',rows[-1]['line'][-1])
-            self.assertEqual('రేపు' in rows[-1]['line'][-1],index<5)
+            self.assertNotIn('రేపు',rows[-1]['line'][-1])
+            self.assertIn('సబ్‌స్క్రైబ్',rows[-1]['line'][-1])
+            self.assertIn('ఫాలో',rows[-1]['line'][-1])
+            self.assertEqual('భాగం' in rows[-1]['line'][-1],index<5)
 
     def test_topic_privacy(self):
         self.assertEqual(themes(['రైతు కథ చెప్పండి','farmer','family','post raw text now']),['వ్యవసాయం','కుటుంబ బంధాలు'])

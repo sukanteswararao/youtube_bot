@@ -28,11 +28,13 @@ def captions(text):
     return [dict(text=s,end=sum(weights[:i+1])/sum(weights)) for i,s in enumerate(chunks)]
 
 
-def closing(index):
-    if index == 5:
-        return 'ఈ కథలో మీకు బాగా నచ్చిన పాత్ర ఎవరు? కామెంట్‌లో చెప్పండి!'
-    ordinal = ('రెండో', 'మూడో', 'నాలుగో', 'అయిదో', 'ఆరో')[index]
-    return f'{ordinal} భాగం చూడాలనుకుంటున్నారా? {ordinal} భాగం కావాలని కామెంట్ చేయండి. రేపు పెడతాను!'
+def closing(index, count):
+    if index == count-1:
+        return 'ఈ కథ మీకు ఎలా అనిపించింది? కామెంట్ చేయండి. మరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
+    ordinal = ('రెండో','మూడో','నాలుగో','ఐదో','ఆరో','ఏడో','ఎనిమిదో','తొమ్మిదో','పదో',
+               'పదకొండో','పన్నెండో','పదమూడో','పద్నాలుగో','పదిహేనో','పదహారో',
+               'పదిహేడో','పద్దెనిమిదో','పంతొమ్మిదో','ఇరవయ్యో')[index]
+    return f'{ordinal} భాగం కావాలంటే కామెంట్ చేయండి! మరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
 
 
 def timeline(story, index):
@@ -41,7 +43,7 @@ def timeline(story, index):
                  frames=round(max(2.4,len(line[-1].split())*.49)*FPS))
             for line in part['lines']]
     # Spoken invitation only. Keep all numbering off screen, including captions.
-    end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(5 if index==len(story['parts'])-1 else index)]
+    end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(index,len(story['parts']))]
     rows.append(dict(line=end, caps=[dict(text='',end=1)], frames=6*FPS, outro=True))
     lines=[line for p in story['parts'] for line in p['lines']]
     combined=' '.join(line[-1] for line in lines)
@@ -222,7 +224,8 @@ def render(story, index, recorded=None, output='short.mp4'):
         audio(ep,folder,recorded)
         config.write_text(json.dumps(ep),encoding='utf8')
         env={k:v for k,v in os.environ.items() if k not in
-             ('GEMINI_API_KEY','ELEVEN_API_KEY','TOKEN_PICKLE_BASE64','YOUTUBE_TOKEN_JSON')}
+             ('GEMINI_API_KEY','ELEVEN_API_KEY','TOKEN_PICKLE_BASE64','YOUTUBE_TOKEN_JSON',
+              'IG_ACCESS_TOKEN','YOUTUBE_DATA_API_KEY')}
         with sp.Popen(['node',str(HERE/'render.cjs'),str(config)],stdout=sp.PIPE,env=env) as proc:
             try:
                 sp.run(['ffmpeg','-v','error','-f','image2pipe','-framerate',str(FPS),

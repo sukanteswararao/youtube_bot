@@ -8,17 +8,17 @@
 ```text
 Title: The lost village well
 Theme: A farmer and a clever child work together to help their drought-stricken village find water.
-Parts: 6
+Parts: 8
 ```
 
-`Parts` is optional (default 6, allowed 1–6). The bot writes the complete original Telugu story and saves the connected episodes before rendering. Each episode gets its own voiceover, animation, captions, title, description and relevant hashtags. The final episode resolves the story.
+`Parts` is optional (`auto` chooses a suitable count; explicit counts 1–20, including 6, 7 and 8). The bot writes the complete original Telugu story and saves the connected episodes before rendering. Each episode gets its own voiceover, animation, captions, title, description and relevant hashtags. The final episode resolves the story.
 
-3. Click **Commit changes**, commit to `main`. For another story create `002-my-story.txt` (then `003-my-story.txt`, etc.) in this same folder. Alternatively paste a complete story without the Title/Theme fields to adapt it as one Short. Keep each file to 12,000 characters or less. Do not paste passwords, API keys, or private details into GitHub.
+3. Click **Commit changes**, commit to `main`. For another story create `002-my-story.txt` (then `003-my-story.txt`, etc.) in this same folder. Alternatively paste a complete story without the Title/Theme fields to adapt it into as many connected Shorts as the story needs (up to 20 per submission). Keep each file to 12,000 characters or less. Do not paste passwords, API keys, or private details into GitHub.
 
 ## Daily sequence and publishing
 
-Once direct publishing is enabled, editing a text file triggers the workflow. One Short per IST calendar day; an active serial finishes before a new one starts. The bot resumes an in-progress custom story from the saved episode, not a newly generated plot. A queued custom story starts before the next new automatic serial. Submissions are processed in filename order, with content hashes preventing repeat uploads of identical text. If a video was published today, the queued submission waits. Keep previous files until all their episodes finish; editing a submission changes its content hash.
+Once direct publishing is enabled, a committed new text submission triggers immediate cloud generation and publishing of its first episode, even if a regular Short has already been published that day. Only a new content hash can create this extra upload. An existing story pauses safely and resumes from its saved episode. Regular daily runs never duplicate a day's upload. Series of six or more episodes publish a new episode every two days, with independent original Shorts on the intervening days; shorter series publish daily. All nonfinal episodes include a spoken Telugu CTA for the next part, subscription and following. Final episodes invite comments and subscription/following.
 
-The daily workflow is scheduled for 19:00 IST. Generation and platform processing may delay public visibility. Publishing requires a fresh YouTube authorization and `DIRECT_PUBLISH_ENABLED=true`; see [setup](../README.md). To preview without publishing, run the workflow manually with all publish/verify switches unchecked and the receipt field blank. Keep submissions original or ones you have permission to adapt. The generated short may condense a long story.
+The daily workflow is scheduled for 19:00 IST (experimental until sufficient audience activity data is available). Generation and platform processing may delay public visibility. Publishing requires a fresh YouTube authorization and `DIRECT_PUBLISH_ENABLED=true`; see [setup](../README.md). To preview without publishing, run the workflow manually with all publish/verify switches unchecked and the receipt field blank. Keep submissions original or ones you have permission to adapt. The generated short may condense a long story.
 
 To exercise title/theme generation without submitting or publishing anything, run the workflow with only `preview_theme` checked. It generates a bundled three-episode story and renders episode one; the `Telugu-Short` artifact includes the generated script and preview MP4. This does not change `telugu_state.json`.
