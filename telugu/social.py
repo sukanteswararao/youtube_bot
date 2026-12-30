@@ -3,6 +3,7 @@ import os
 import re
 import time
 from collections import Counter
+from urllib.parse import urlsplit
 
 INSTAGRAM = 'telugukathadeepam'
 GRAPH = 'https://graph.facebook.com/v26.0'
@@ -26,7 +27,29 @@ def request(method, url, **options):
     try:
         res=requests.request(method,url,allow_redirects=False,timeout=(12,180),**options)
         if res.status_code//100!=2:
-            raise RuntimeError(f'Social API returned HTTP {res.status_code}')
+            # Report only structured, redacted diagnostic fields; never log tokens or URLs.
+            try:
+                details=res.json()
+            except ValueError:
+                details={}
+            fields=[]
+            if isinstance(details,dict):
+                for d in (details,details.get('error'),details.get('debug_info')):
+                    if not isinstance(d,dict):
+                        continue
+                    for key in ('code','error_subcode','type','message'):
+                        value=d.get(key)
+                        if isinstance(value,(str,int)):
+                            safe=str(value)
+                            for name in ('IG_ACCESS_TOKEN','YOUTUBE_DATA_API_KEY'):
+                                secret=os.getenv(name)
+                                if secret:
+                                    safe=safe.replace(secret,'[redacted]')
+                            safe=re.sub(r'https?://[^\s]+','[redacted URL]',safe)
+                            safe=re.sub(r'[A-Za-z0-9_.~+/=-]{25,}','[redacted]',safe)
+                            fields.append(key+'='+safe.replace('\n',' ')[:160])
+            detail='; '.join(fields)
+            raise RuntimeError(f'Social API returned HTTP {res.status_code}'+(' ('+detail+')' if detail else ''))
         payload=res.json()
     except (requests.RequestException,ValueError):
         raise RuntimeError('Social API transport or response failed') from None
@@ -72,11 +95,19 @@ class Reels:
     def prepare(self,movie,info):
         data=dict(media_type='REELS',upload_type='resumable',share_to_feed='true',
                   caption=instagram_caption(info))
-        container=numeric(self.api('POST',self.user+'/media',data=data)['id'])
+        created=self.api('POST',self.user+'/media',data=data)
+        container=numeric(created['id'])
+        upload_url=created.get('uri') or UPLOAD+'/'+container
+        parsed=urlsplit(upload_url)
+        if (parsed.scheme!='https' or parsed.netloc!='rupload.facebook.com'
+                or not parsed.path.startswith('/ig-api-upload/') or parsed.fragment):
+            raise RuntimeError('Unexpected Instagram upload endpoint')
+        print('Instagram upload endpoint: '+('Meta-provided' if created.get('uri') else 'standard fallback'))
+        size=str(movie.stat().st_size)
         headers={'Authorization':'OAuth '+self.token,'offset':'0',
-                 'file_size':str(movie.stat().st_size),'Content-Type':'application/octet-stream'}
+                 'file_size':size,'Content-Length':size,'Content-Type':'application/octet-stream'}
         with movie.open('rb') as stream:
-            result=request('POST',UPLOAD+'/'+container,headers=headers,data=stream)
+            result=request('POST',upload_url,headers=headers,data=stream)
         if not result.get('success'):
             raise RuntimeError('Instagram did not acknowledge the upload')
         for _ in range(15):
