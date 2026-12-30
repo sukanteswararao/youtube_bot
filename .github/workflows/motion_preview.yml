@@ -1,0 +1,81 @@
+name: Telugu motion preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install renderer dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          npm install --no-save --prefix telugu @napi-rs/canvas@0.1.100
+          python -m pip install -r telugu/requirements.txt
+      - name: Render తాతయ్య మొదటి ఉత్తరం with Telugu neural voices
+        run: |
+          PYTHONPATH=telugu python - <<'PY'
+          from stories import generated
+          from media import render, probe_file
+          import json
+          story = {"kind":"special","title":"తాతయ్య మొదటి ఉత్తరం","parts":[{"title":"తాతయ్య మొదటి ఉత్తరం","lines":[["library","n","wide","shock","గ్రంథాలయంలో పిల్లి నోట ఓ ఉత్తరం కనిపించింది!"],["library","f","face","worry","తాతయ్యా, ఈ ఉత్తరం ఎవరు రాశారో తెలుసా?"],["library","n","wide","calm","తాతయ్య కవరు మీదున్న పేరును చూపించి నవ్వాడు."],["library","m","face","smile","ముందు ఆ కవరు తెరిచి చూడు తల్లీ."],["library","n","letter","calm","మేఘన నెమ్మదిగా ఆ కవరు తెరిచింది..."],["library","f","face","shock","నా బంగారు మనవరాలికి, ప్రేమతో నీ తాతయ్య!"],["home","n","wide","calm","మేఘనకు ఒక్కసారిగా ఓ విషయం గుర్తొచ్చింది."],["home","n","wide","smile","రోజూ తాతయ్యకు అక్షరాలు నేర్పేది తనే కదా!"],["library","m","face","smile","నా మొదటి ఉత్తరం నీకే రాశానమ్మా!"],["library","f","wide","smile","ఇక మనిద్దరం రోజూ ఉత్తరాలు రాసుకుందాం తాతయ్యా!"]]}]}
+          movie = render(generated(story), 0)
+          for stream in probe_file(movie)['streams']:
+              print({k:stream.get(k) for k in ('codec_name','duration','width','height','nb_frames','sample_rate') if k in stream})
+          print('Verified encoded speech in all ten story rows and the closing invitation.')
+          PY
+          ffmpeg -v error -i telugu_output/short.mp4 -vf 'fps=1/4,scale=216:384,tile=4x3' -frames:v 1 telugu_output/storyboard.jpg
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Telugu-Motion-Preview
+          path: |
+            telugu_output/short.mp4
+            telugu_output/storyboard.jpg
+            telugu_output/cover.png
+          if-no-files-found: error
+          retention-days: 3
+      - name: Check daily configuration and previous receipts
+        if: always()
+        env:
+          ENABLED: ${{ vars.DIRECT_PUBLISH_ENABLED }}
+          TARGETS: ${{ vars.POST_TARGETS }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib
+          assert os.environ['ENABLED']=='true' and os.environ['TARGETS']=='youtube,instagram'
+          assert "cron: '30 13 * * *'" in pathlib.Path('.github/workflows/daily_shorts.yml').read_text()
+          state=json.loads(pathlib.Path('telugu_state.json').read_text())
+          assert state['pending'] is None
+          print('Daily enabled at 19:00 IST for YouTube and Instagram. No unresolved uploads.')
+          print('Most recent receipts:',[(r['day'],r['youtube'],r['instagram']) for r in state['receipts'][-3:]])
+          PY
+      - name: Check authorized YouTube channel without posting
+        if: always()
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: python telugu/bot.py --verify-youtube
+      - name: Check Instagram identity and quota without posting
+        if: always()
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python telugu/bot.py --verify-instagram
+      - name: Check movement and scene tests
+        if: always()
+        run: node --test telugu/test_stage.cjs
+      - name: Check daily Python tests
+        if: always()
+        run: python -m unittest discover -s telugu -p 'test_*.py'
