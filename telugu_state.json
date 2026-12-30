@@ -1,6 +1,6 @@
 {
   "series": 0,
-  "index": 1,
+  "index": 2,
   "titles": [],
   "sources": [],
   "current": {
@@ -333,25 +333,17 @@
       }
     ]
   },
-  "last_day": "2026-12-29",
-  "last_video": "H2SwJVZunV8",
-  "pending": {
-    "day": "2026-12-30",
-    "part": 2,
-    "title": "అవ్వ ఇచ్చిన తాళంచెవి ఏ తలుపుది?",
-    "container": null,
-    "youtube": "8v9GCxDRMcY",
-    "instagram": null,
-    "targets": [
-      "youtube"
-    ],
-    "key": "serial:0:1",
-    "special": null
-  },
+  "last_day": "2026-12-30",
+  "last_video": "8v9GCxDRMcY",
+  "pending": null,
   "custom_current": null,
   "recent": [
     {
       "youtube": "H2SwJVZunV8",
+      "instagram": null
+    },
+    {
+      "youtube": "8v9GCxDRMcY",
       "instagram": null
     }
   ],
@@ -361,6 +353,12 @@
       "youtube": "H2SwJVZunV8",
       "instagram": null,
       "key": "serial:0:0"
+    },
+    {
+      "day": "2026-12-30",
+      "youtube": "8v9GCxDRMcY",
+      "instagram": null,
+      "key": "serial:0:1"
     }
   ],
   "last_reel": null
