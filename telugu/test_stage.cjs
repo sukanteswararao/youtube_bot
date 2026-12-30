@@ -41,3 +41,26 @@ test('all farmer moments and dialogue render in wide and close-up frames',()=>{
   }
   for(const shot of ['bell','lamp','book','letter','key'])assert.doesNotThrow(()=>draw(['night','f',shot,'shock','తెలుగు కథ'],3,.5,.6,'తెలుగు కథ',0))
 })
+
+test('story-specific action planner adds real gestures and memories',()=>{
+  const cases=[
+    ['classroom','f','wide','calm','పుస్తకం చదివింది','read'],
+    ['city','n','wide','shock','పరిగెత్తి వచ్చింది','run'],
+    ['home','m','wide','smile','పిల్లికి నీళ్లు ఇచ్చాడు','cat'],
+    ['history','n','wide','calm','గతంలో ఇలా జరిగింది','memory'],
+    ['space','n','face','calm','అటువైపు చూసింది','point'],
+    ['market','f','wide','calm','అందించింది','give'],
+    ['home','f','wide','calm','తలుపు తెరిచింది','reach'],
+    ['river','n','wide','calm','కూర్చుంది','kneel'],
+  ]
+  for(const [i,r] of cases.entries())assert.equal(motionFor(r.slice(0,5),i).action,r[5])
+})
+test('new city, historical, interior and nature scenes animate safely',()=>{
+  const noop=()=>{}, gradient={addColorStop:noop}
+  const ctx=new Proxy({createLinearGradient:()=>gradient,measureText:s=>({width:s.length*12})},{get:(obj,key)=>obj[key]??noop})
+  const locations=['home','classroom','library','workshop','lab','city','street','station','stadium','river','coast','mountain','history','temple','space']
+  const text=['పిల్లి దగ్గరకు పరుగున వచ్చింది','చదివింది','పరిగెత్తి వచ్చింది','అందించాడు','తలుపు తెరిచింది','గతంలో ఇలా జరిగింది','అటువైపు చూపించాడు','కూర్చుంది']
+  const rows=locations.map((scene,i)=>[scene,i%2?'f':'n',i%3?'wide':'face','calm',text[i%text.length]])
+  const draw=makeStage({width:1080,getContext:()=>ctx},{title:'కొత్త కథ',kind:'special',part:1,rows:rows.map(line=>({line}))},'Noto Sans Telugu')
+  for(const [i,r] of rows.entries())for(const u of [0,.25,.66,.99])assert.doesNotThrow(()=>draw(r,i*5+u*4,u,.7,'తెలుగు కథ',i))
+})
