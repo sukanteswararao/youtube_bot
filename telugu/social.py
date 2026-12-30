@@ -4,7 +4,7 @@ import re
 import time
 from collections import Counter
 
-INSTAGRAM = 'sumath.gsa'
+INSTAGRAM = 'telugukathadeepam'
 GRAPH = 'https://graph.facebook.com/v26.0'
 UPLOAD = 'https://rupload.facebook.com/ig-api-upload/v26.0'
 THEMES = {
@@ -41,6 +41,20 @@ def numeric(value):
     return str(value)
 
 
+def instagram_caption(info):
+    lines=info['description'].splitlines()
+    body='\n'.join(line for line in lines if not line.strip().startswith('#')).strip()
+    story_tags=re.findall(r'#[^\s#]+', info['description'])
+    excluded={'#shorts','#telugushorts','#youtubeshorts','#telugustories','#తెలుగుకథలు'}
+    tags=['#TeluguKathaDeepam','#TeluguReels','#TeluguStories']
+    for tag in story_tags:
+        if tag.casefold() not in excluded and tag not in tags and len(tag)>1:
+            tags.append(tag)
+        if len(tags)==5:
+            break
+    return f"{info['title']}\n\n{body}\n\nమరిన్ని కథల కోసం ఫాలో చేయండి! మీ అభిప్రాయాన్ని కామెంట్ చేయండి.\n\n{' '.join(tags)}"
+
+
 class Reels:
     def __init__(self):
         self.user=numeric(os.environ['IG_USER_ID'])
@@ -57,7 +71,7 @@ class Reels:
 
     def prepare(self,movie,info):
         data=dict(media_type='REELS',upload_type='resumable',share_to_feed='true',
-                  caption=info['title']+'\n\n'+info['description'])
+                  caption=instagram_caption(info))
         container=numeric(self.api('POST',self.user+'/media',data=data)['id'])
         headers={'Authorization':'OAuth '+self.token,'offset':'0',
                  'file_size':str(movie.stat().st_size),'Content-Type':'application/octet-stream'}
