@@ -51,6 +51,56 @@ class CustomStories(unittest.TestCase):
             bot.publish(state, '2026-12-30', special_only=True)
             self.assertEqual(upload.call_count, 1)
 
+    def test_title_theme_brief(self):
+        self.assertEqual(stories.parse_submission('Title: The lost well\nTheme: A village finds water.')['parts'], 6)
+        self.assertEqual(stories.parse_submission('Title: A well\nTheme: A farmer\nhelps a village.\nParts: 3'),
+                         dict(title='A well', theme='A farmer helps a village.', parts=3))
+        self.assertIsNone(stories.parse_submission('A complete story written in prose.'))
+        for brief in ('Title: Alone', 'Theme: Alone', 'Title: A\nTheme: B\nParts: 7', 'Title: A\nTitle: B\nTheme: C'):
+            with self.subTest(brief=brief), self.assertRaises(ValueError):
+                stories.parse_submission(brief)
+
+    def test_custom_serial_is_frozen_and_advances_once_per_day(self):
+        (self.inbox / '001.txt').write_text('Title: A school\nTheme: Mystery\nParts: 3', encoding='utf8')
+        pilot = stories.pilot()
+        special = stories.validate(dict(kind='special_serial', title=pilot['title'], parts=pilot['parts'][:3]))
+        state = bot.initial()
+        with patch.object(stories, 'HERE', self.root), patch.dict(os.environ, POST_TARGETS='youtube', SPECIAL_STORY=''), \
+             patch('bot.special_story', return_value=special) as generate, patch('bot.youtube'), patch('bot.render') as render, \
+             patch('bot.checkpoint'), patch('bot.upload', side_effect=['video1','video2','video3']) as upload:
+            bot.publish(state, '2026-12-29', special_only=True)
+            key=state['custom_current']['key']
+            self.assertEqual(state['custom_current']['index'], 1)
+            self.assertNotIn(key, state.get('specials', []))
+            bot.publish(state, '2026-12-29')
+            self.assertEqual(upload.call_count, 1)
+            bot.publish(state, '2026-12-30')
+            self.assertEqual(state['custom_current']['index'], 2)
+            bot.publish(state, '2026-12-31')
+            self.assertIsNone(state['custom_current'])
+            self.assertEqual(state['specials'], [key])
+            self.assertEqual(state['index'], 0)
+            self.assertEqual([call.args[1] for call in render.call_args_list], [0, 1, 2])
+            self.assertEqual([r['key'] for r in state['receipts']], [f'custom:{key}:{i}' for i in range(3)])
+            bot.publish(state, '2027-01-01', special_only=True)
+            self.assertEqual(upload.call_count, 3)
+            generate.assert_called_once()
+
+    def test_new_brief_does_not_interrupt_existing_serial(self):
+        (self.inbox / '001.txt').write_text('Title: A well\nTheme: Water\nParts: 2', encoding='utf8')
+        (self.root / 'promos.json').write_bytes((stories.HERE / 'promos.json').read_bytes())
+        state=bot.initial()
+        state.update(current=stories.pilot(), index=1, last_day='2026-12-29')
+        with patch.object(stories, 'HERE', self.root), patch.dict(os.environ, POST_TARGETS='youtube', SPECIAL_STORY=''), \
+             patch('bot.special_story') as generate, patch('bot.youtube'), patch('bot.render') as render, \
+             patch('bot.checkpoint'), patch('bot.upload', return_value='video2') as upload:
+            bot.publish(state, '2026-12-30', special_only=True)
+            upload.assert_not_called()
+            bot.publish(state, '2026-12-30')
+            self.assertEqual(render.call_args.args[1], 1)
+            self.assertEqual(state['index'], 2)
+            generate.assert_not_called()
+
     def test_import_external_receipt_without_upload(self):
         state = bot.initial()
         title = stories.metadata(stories.pilot(), 0)['title']

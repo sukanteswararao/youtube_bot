@@ -41,7 +41,7 @@ def timeline(story, index):
                  frames=round(max(2.4,len(line[-1].split())*.49)*FPS))
             for line in part['lines']]
     # Spoken invitation only. Keep all numbering off screen, including captions.
-    end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(5 if story['kind']=='special' else index)]
+    end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(5 if index==len(story['parts'])-1 else index)]
     rows.append(dict(line=end, caps=[dict(text='',end=1)], frames=6*FPS, outro=True))
     lines=[line for p in story['parts'] for line in p['lines']]
     combined=' '.join(line[-1] for line in lines)
