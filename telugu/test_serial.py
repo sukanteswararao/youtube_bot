@@ -1,6 +1,9 @@
 import unittest
 from copy import deepcopy
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import subprocess
 import bot
 import media
 import stories
@@ -107,3 +110,39 @@ class Serial(unittest.TestCase):
         for i,kind in [(1,'rama'),(4,'bharata'),(5,'song'),(8,'village')]:
             self.state['series']=i
             self.assertEqual(kind,stories.next_kind(self.state))
+
+
+class ReceiptRecovery(unittest.TestCase):
+    def test_checkpoint_unchanged_is_not_a_failed_commit(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/'telugu_state.json'
+            with patch.object(bot,'STATE',path), patch.object(bot,'ROOT',path.parent), \
+                 patch('bot.subprocess.run',side_effect=[Mock(),subprocess.CompletedProcess([],0)]) as run:
+                bot.checkpoint(bot.initial())
+                self.assertEqual(run.call_count,2)
+                self.assertTrue(path.exists())
+
+    def test_recover_public_receipt_without_duplicate(self):
+        story=stories.pilot()
+        state=bot.initial()
+        day='2026-12-30'
+        title=stories.metadata(story,1)['title']
+        state.update(current=story,index=1,last_day='2026-12-29',pending=dict(day=day,part=2,
+            title=title,container=None,youtube='abcdefghijk',instagram=None,targets=['youtube'],key='serial:0:1',special=None))
+        service=Mock()
+        service.channels.return_value.list.return_value.execute.return_value={'items':[{'id':'channel'}]}
+        item={'snippet':{'channelId':'channel','title':title,'publishedAt':'2026-12-30T07:46:45Z'},
+              'status':{'privacyStatus':'public'}}
+        service.videos.return_value.list.return_value.execute.return_value={'items':[item]}
+        with patch('bot.youtube',return_value=service), patch('bot.checkpoint'), patch('bot.upload') as upload:
+            item['status']['privacyStatus']='private'
+            with self.assertRaises(RuntimeError):
+                bot.publish(state,day)
+            self.assertIsNotNone(state['pending'])
+            item['status']['privacyStatus']='public'
+            bot.publish(state,day)
+            self.assertEqual(state['index'],2)
+            self.assertEqual(state['last_day'],day)
+            self.assertEqual(state['last_video'],'abcdefghijk')
+            self.assertIsNone(state['pending'])
+            upload.assert_not_called()

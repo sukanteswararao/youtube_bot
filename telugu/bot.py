@@ -41,7 +41,13 @@ def checkpoint(state):
     temp = STATE.with_suffix('.tmp')
     temp.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     temp.replace(STATE)
-    for args in [['add','--',STATE.name],['commit','-m','Telugu serial progress [skip ci]','--',STATE.name],
+    subprocess.run(['git','add','--',STATE.name],cwd=ROOT,check=True)
+    diff=subprocess.run(['git','diff','--cached','--quiet','--',STATE.name],cwd=ROOT)
+    if diff.returncode==0:
+        return  # Already durably saved; git commit would fail on a no-op.
+    if diff.returncode!=1:
+        diff.check_returncode()
+    for args in [['commit','-m','Telugu serial progress [skip ci]','--',STATE.name],
                  ['push','origin','HEAD:refs/heads/main']]:
         subprocess.run(['git',*args],cwd=ROOT,check=True)
 
@@ -140,9 +146,47 @@ def record_external(state, video_id):
     complete(state,story,i,day,video_id,None)
 
 
+def recover_youtube_only(state):
+    """Finalize a saved, verified YouTube receipt without posting again."""
+    pending=state['pending']
+    video=pending.get('youtube')
+    if (pending.get('targets')!=['youtube'] or not isinstance(video,str) or
+        not re.fullmatch(r'[A-Za-z0-9_-]{11}',video) or pending.get('instagram') or pending.get('container')):
+        raise RuntimeError('Unconfirmed or multi-platform upload. Reconcile manually before retrying.')
+    special_key=pending.get('special')
+    if special_key:
+        custom=state.get('custom_current')
+        if not custom or custom['key']!=special_key:
+            raise RuntimeError('Pending receipt does not match the custom story')
+        story=validate(custom['story'])
+        i=custom['index']
+        key=f'custom:{special_key}:{i}'
+    else:
+        story=validate(state['current'],state['titles'])
+        i=state['index']
+        key=f"serial:{state['series']}:{i}"
+    if (pending.get('key')!=key or pending.get('part')!=i+1 or
+        pending.get('title')!=metadata(story,i)['title'] or
+        (state['last_day'] and pending['day']<=state['last_day'])):
+        raise RuntimeError('Pending receipt does not match the expected next episode')
+    service=youtube()
+    mine=service.channels().list(part='id',mine=True).execute()['items'][0]['id']
+    items=service.videos().list(part='snippet,status',id=video).execute().get('items',[])
+    if len(items)!=1:
+        raise RuntimeError('Saved YouTube receipt not found; no upload attempted')
+    item=items[0]
+    snippet=item['snippet']
+    day=datetime.fromisoformat(snippet['publishedAt'].replace('Z','+00:00')).astimezone(IST).date().isoformat()
+    if (snippet['channelId']!=mine or snippet['title']!=pending['title'] or
+        item['status']['privacyStatus']!='public' or day!=pending['day']):
+        raise RuntimeError('Saved YouTube receipt did not match; no upload attempted')
+    complete(state,story,i,day,video,None,special_key)
+    print('Recovered verified public YouTube receipt',video,'without uploading again.')
+
+
 def publish(state, day, special_only=False):
     if state['pending']:
-        raise RuntimeError('Unconfirmed upload. Check both YouTube Studio and Instagram before resolving the reservation.')
+        recover_youtube_only(state)
     if state['last_day'] and day<=state['last_day']:
         print('Already published today; any new custom story remains queued for the next day.')
         return
