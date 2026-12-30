@@ -25,6 +25,10 @@ on:
         description: 'Verify YouTube authorization without uploading'
         type: boolean
         default: false
+      preview_theme:
+        description: 'Generate a 3-episode Telugu story from a bundled Title and Theme and render episode 1 (never publishes)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -68,6 +72,11 @@ jobs:
           node --test telugu/test_stage.cjs
           python telugu/bot.py --preview
           node telugu/render.cjs telugu_output/part-1.json telugu_output/check.png 1
+      - name: Reject conflicting manual inputs
+        if: github.event_name == 'workflow_dispatch' && ((inputs.publish && (inputs.record_youtube_id != '' || inputs.preview_farmer || inputs.preview_theme || inputs.verify_youtube)) || (inputs.preview_farmer && (inputs.preview_theme || inputs.verify_youtube || inputs.record_youtube_id != '')) || (inputs.preview_theme && (inputs.verify_youtube || inputs.record_youtube_id != '')) || (inputs.verify_youtube && inputs.record_youtube_id != ''))
+        run: |
+          echo 'Choose only one action: preview, publish, verify authorization, or import a receipt. No upload attempted.'
+          exit 1
       - name: నమూనా
         if: github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.verify_youtube && inputs.record_youtube_id == ''
         env:
@@ -83,11 +92,13 @@ jobs:
         run: |
           if [ '${{ inputs.preview_farmer }}' = 'true' ]; then
             python telugu/bot.py --render-example village_farmer
+          elif [ '${{ inputs.preview_theme }}' = 'true' ]; then
+            python telugu/bot.py --render-example title_theme
           else
             python telugu/bot.py --render
           fi
       - name: రోజుకు ఒక భాగం
-        if: (github.event_name == 'schedule' || github.event_name == 'push' || (inputs.publish && inputs.record_youtube_id == '' && !inputs.preview_farmer && !inputs.verify_youtube)) && vars.DIRECT_PUBLISH_ENABLED == 'true'
+        if: (github.event_name == 'schedule' || github.event_name == 'push' || (inputs.publish && inputs.record_youtube_id == '' && !inputs.preview_farmer && !inputs.preview_theme && !inputs.verify_youtube)) && vars.DIRECT_PUBLISH_ENABLED == 'true'
         env:
           SPECIAL_STORY: ${{ secrets.SPECIAL_STORY }}
           POST_TARGETS: ${{ vars.POST_TARGETS || 'youtube' }}
@@ -109,24 +120,19 @@ jobs:
             python telugu/bot.py --publish
           fi
       - name: Record an existing public pilot episode without uploading it
-        if: github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.preview_farmer && !inputs.verify_youtube && inputs.record_youtube_id != ''
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.preview_farmer && !inputs.preview_theme && !inputs.verify_youtube && inputs.record_youtube_id != ''
         env:
           RECORD_YOUTUBE_ID: ${{ inputs.record_youtube_id }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: python telugu/bot.py --record-external "$RECORD_YOUTUBE_ID"
       - name: Verify authorization for the intended YouTube channel
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_youtube && !inputs.publish && !inputs.preview_farmer && inputs.record_youtube_id == ''
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_youtube && !inputs.publish && !inputs.preview_farmer && !inputs.preview_theme && inputs.record_youtube_id == ''
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: python telugu/bot.py --verify-youtube
       - name: Publishing disabled until existing queue is reconciled
         if: (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) && vars.DIRECT_PUBLISH_ENABLED != 'true'
         run: echo 'No upload attempted. Import confirmed earlier uploads, reconcile scheduled posts, and enable DIRECT_PUBLISH_ENABLED.'
-      - name: Reject conflicting manual inputs
-        if: github.event_name == 'workflow_dispatch' && ((inputs.publish && inputs.record_youtube_id != '') || (inputs.preview_farmer && (inputs.publish || inputs.record_youtube_id != '')) || (inputs.verify_youtube && (inputs.publish || inputs.preview_farmer || inputs.record_youtube_id != '')))
-        run: |
-          echo 'Choose only one action: preview, publish, verify authorization, or import a receipt. No upload attempted.'
-          exit 1
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('telugu_output/short.mp4') != ''
         with:
@@ -134,4 +140,5 @@ jobs:
           path: |
             telugu_output/short.mp4
             telugu_output/cover.png
+            telugu_output/generated-story.json
           retention-days: 7

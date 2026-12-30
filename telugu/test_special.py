@@ -133,6 +133,19 @@ class CustomStories(unittest.TestCase):
             state.assert_not_called()
             publish.assert_not_called()
 
+    def test_title_theme_example_is_generation_and_preview_only(self):
+        pilot=stories.pilot()
+        generated=stories.validate(dict(kind='special_serial',title=pilot['title'],parts=pilot['parts'][:3]))
+        with patch.object(sys,'argv',['bot.py','--render-example','title_theme']), patch('bot.ROOT',self.root), \
+             patch('bot.special_story',return_value=generated) as generate, patch('bot.render') as render, \
+             patch('bot.read_state') as read, patch('bot.publish') as publish:
+            bot.main()
+            self.assertEqual(stories.parse_submission(generate.call_args.args[0])['parts'],3)
+            self.assertEqual(json.loads((self.root/'telugu_output'/'generated-story.json').read_text(encoding='utf8')),generated)
+            render.assert_called_once_with(generated,0)
+            read.assert_not_called()
+            publish.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

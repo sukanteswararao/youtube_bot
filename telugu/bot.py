@@ -202,7 +202,7 @@ def main():
     mode=parser.add_mutually_exclusive_group(required=True)
     for key in ['preview','render','publish']:
         mode.add_argument('--'+key,action='store_true')
-    mode.add_argument('--render-example', choices=('village_farmer',), help='Render a bundled original story without publishing or changing the queue')
+    mode.add_argument('--render-example', choices=('village_farmer','title_theme'), help='Render a bundled original story or title/theme brief without publishing or changing the queue')
     mode.add_argument('--record-external',metavar='YOUTUBE_VIDEO_ID')
     mode.add_argument('--verify-youtube',action='store_true',help='Check the authorized channel without uploading')
     parser.add_argument('--special-only',action='store_true')
@@ -210,7 +210,14 @@ def main():
     if args.preview:
         return preview(voices=os.environ.get('GITHUB_ACTIONS')!='true')
     if args.render_example:
-        story=validate(json.loads((HERE/'examples'/f'{args.render_example}.json').read_text(encoding='utf8')))
+        if args.render_example=='title_theme':
+            story=special_story((HERE/'examples'/'title_theme.txt').read_text(encoding='utf8'))
+            output=ROOT/'telugu_output'
+            output.mkdir(exist_ok=True)
+            (output/'generated-story.json').write_text(json.dumps(story,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+            print('Generated and validated',len(story['parts']),'connected Telugu episodes from title and theme.')
+        else:
+            story=validate(json.loads((HERE/'examples'/f'{args.render_example}.json').read_text(encoding='utf8')))
         return render(story,0)
     state=read_state()
     if args.render:
