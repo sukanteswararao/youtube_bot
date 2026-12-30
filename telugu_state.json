@@ -335,7 +335,19 @@
   },
   "last_day": "2026-12-29",
   "last_video": "H2SwJVZunV8",
-  "pending": null,
+  "pending": {
+    "day": "2026-12-30",
+    "part": 2,
+    "title": "అవ్వ ఇచ్చిన తాళంచెవి ఏ తలుపుది?",
+    "container": null,
+    "youtube": null,
+    "instagram": null,
+    "targets": [
+      "youtube"
+    ],
+    "key": "serial:0:1",
+    "special": null
+  },
   "custom_current": null,
   "recent": [
     {
