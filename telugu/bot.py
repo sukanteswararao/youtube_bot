@@ -339,7 +339,7 @@ def main():
         quota=reels.api('GET',reels.user+'/content_publishing_limit',params={'fields':'quota_usage,config'})
         if not quota.get('data'):
             raise RuntimeError('Instagram publishing quota could not be verified')
-        print('Instagram @sumath.gsa authorization and publishing quota verified. No upload attempted.')
+        print('Instagram @telugukathadeepam authorization and publishing quota verified. No upload attempted.')
         for item in quota['data']:
             print('Publishing quota usage:',item.get('quota_usage'),'Limit:',item.get('config',{}).get('quota_total'))
         return
