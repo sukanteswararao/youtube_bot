@@ -333,24 +333,9 @@
       }
     ]
   },
-  "last_day": "2026-12-30",
-  "last_video": "YVqYx3cumo0",
-  "pending": {
-    "day": "2026-12-31",
-    "part": 1,
-    "title": "సిటీ బస్సులో అద్భుతం",
-    "container": "17888044272535451",
-    "youtube": "RBazOPxcm8M",
-    "instagram": "18125525491962203",
-    "targets": [
-      "youtube",
-      "instagram"
-    ],
-    "key": "filler:2026-12-31",
-    "special": null,
-    "filler": "2026-12-31",
-    "extra": false
-  },
+  "last_day": "2026-12-31",
+  "last_video": "RBazOPxcm8M",
+  "pending": null,
   "custom_current": null,
   "recent": [
     {
@@ -364,6 +349,10 @@
     {
       "youtube": "YVqYx3cumo0",
       "instagram": "18010279674009695"
+    },
+    {
+      "youtube": "RBazOPxcm8M",
+      "instagram": "18125525491962203"
     }
   ],
   "receipts": [
@@ -384,82 +373,21 @@
       "youtube": "YVqYx3cumo0",
       "instagram": "18010279674009695",
       "key": "custom:278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff:0"
+    },
+    {
+      "day": "2026-12-31",
+      "youtube": "RBazOPxcm8M",
+      "instagram": "18125525491962203",
+      "key": "filler:2026-12-31"
     }
   ],
-  "last_reel": "18010279674009695",
+  "last_reel": "18125525491962203",
   "regular_last_part_day": "2026-12-30",
   "specials": [
     "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff"
   ],
-  "filler_current": {
-    "key": "2026-12-31",
-    "story": {
-      "kind": "special",
-      "topic": "city",
-      "title": "సిటీ బస్సులో అద్భుతం",
-      "parts": [
-        {
-          "title": "సిటీ బస్సులో అద్భుతం",
-          "lines": [
-            [
-              "city",
-              "f",
-              "wide",
-              "calm",
-              "రద్దీగా ఉన్న నగరంలో సిటీ బస్సు ఎక్కింది, శైలజ."
-            ],
-            [
-              "city",
-              "f",
-              "face",
-              "worry",
-              "సీటు కోసం చుట్టూ ఆత్రంగా చూస్తూ నిలబడింది."
-            ],
-            [
-              "city",
-              "m",
-              "face",
-              "smile",
-              "ఒక పెద్దాయన నవ్వుతూ తన సీటు ఇచ్చాడు."
-            ],
-            [
-              "city",
-              "f",
-              "face",
-              "calm",
-              "ఆయనకు ధన్యవాదాలు చెప్పి శైలజ అక్కడ కూర్చుంది."
-            ],
-            [
-              "city",
-              "n",
-              "book",
-              "shock",
-              "పక్కన సీటు సందులో పాత డైరీ కనిపించింది..."
-            ],
-            [
-              "city",
-              "f",
-              "book",
-              "calm",
-              "మెల్లగా ఆ చిన్న పుస్తకం తెరిచి చూసింది."
-            ],
-            [
-              "city",
-              "n",
-              "letter",
-              "shock",
-              "అందులో అందమైన రంగుల చిత్రాలు దాగి ఉన్నాయి."
-            ],
-            [
-              "street",
-              "f",
-              "face",
-              "smile",
-              "చిరునామా చూసి ఆ కళాకారుడికి పుస్తకం ఇచ్చేసింది."
-            ]
-          ]
-        }
-      ]
-    }
-  }
+  "filler_current": null,
+  "filler_titles": [
+    "సిటీ బస్సులో అద్భుతం"
+  ]
 }
