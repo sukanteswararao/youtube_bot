@@ -194,5 +194,27 @@ class CustomStories(unittest.TestCase):
             publish.assert_not_called()
 
 
+    def test_factual_fallback_uses_verified_source_and_native_telugu(self):
+        first=stories.safe_fact_card({'sources':[],'filler_titles':[]})
+        self.assertEqual(first['kind'],'factual')
+        self.assertIn(first['source'],stories.metadata(first,0)['description'])
+        self.assertTrue(all(5<=len(row[4].split())<=8 for row in first['parts'][0]['lines']))
+        self.assertTrue(all(row[1]=='n' for row in first['parts'][0]['lines']))
+        second=stories.safe_fact_card({'sources':[first['source']],'filler_titles':[]})
+        self.assertNotEqual(first['source'],second['source'])
+        self.assertFalse(stories.trusted_source('https://example.com/unknown'))
+
+    def test_new_scripts_require_native_spoken_words_and_short_clauses(self):
+        with self.assertRaises(ValueError):
+            stories.check_text('అంకె ౨',32)
+        with self.assertRaises(ValueError):
+            stories.check_text('Telugu కథ',32)
+        first=stories.safe_fact_card({'sources':[]})
+        first['parts'][0]['lines'][0][-1]='చిన్న మాట.'
+        with self.assertRaises(ValueError):
+            stories.generated(first)
+        self.assertGreaterEqual(len(set(stories.DAILY_ROTATION)),15)
+
+
 if __name__ == '__main__':
     unittest.main()
