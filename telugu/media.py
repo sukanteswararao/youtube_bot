@@ -3,6 +3,8 @@ import asyncio
 import json
 import math
 import os
+import re
+import unicodedata
 from pathlib import Path
 import shutil
 import subprocess as sp
@@ -30,11 +32,11 @@ def captions(text):
 
 def closing(index, count):
     if index == count-1:
-        return 'ఈ కథ మీకు ఎలా అనిపించింది? కామెంట్ చేయండి. మరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
+        return 'ఈ కథపై మీ అభిప్రాయం కామెంట్ చేయండి.\nమరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
     ordinal = ('రెండో','మూడో','నాలుగో','ఐదో','ఆరో','ఏడో','ఎనిమిదో','తొమ్మిదో','పదో',
                'పదకొండో','పన్నెండో','పదమూడో','పద్నాలుగో','పదిహేనో','పదహారో',
                'పదిహేడో','పద్దెనిమిదో','పంతొమ్మిదో','ఇరవయ్యో')[index]
-    return f'{ordinal} భాగం కావాలంటే కామెంట్ చేయండి! మరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
+    return f'{ordinal} భాగం కావాలంటే కామెంట్ చేయండి!\nమరిన్ని కథల కోసం సబ్‌స్క్రైబ్ చేసి ఫాలో అవ్వండి!'
 
 
 def timeline(story, index):
@@ -86,7 +88,14 @@ def preview(voices=False):
 
 
 def speech(row, path):
-    speaker, text = row[1], row[-1]
+    speaker, text = row[1], unicodedata.normalize('NFC',row[-1]).strip()
+    # Never strip marks, vowel length, conjuncts or aspiration; only normalize
+    # whitespace and suspense punctuation. Reject accidental Romanized speech.
+    if not re.fullmatch(r'[ఁ-౿\s\u200c\u200d.,!?…“”‘’\-–—]+',text) or re.search(r'[0-9౦-౯]',text):
+        raise ValueError('Narration must use native Telugu letters and spoken numbers')
+    text=text.replace('…','...')
+    if not text.endswith(('.', '?', '!')):
+        text+='.'
     key = os.getenv('ELEVEN_API_KEY')
     if key and os.getenv('TELUGU_VOICE_ENGINE')=='elevenlabs':
         import requests
@@ -105,12 +114,12 @@ def speech(row, path):
         print('Voice service unavailable. Using Telugu neural speech.')
     import edge_tts
     name = 'te-IN-ShrutiNeural' if speaker=='f' else 'te-IN-MohanNeural'
-    pitch = {'f':'+3Hz','m':'-11Hz','n':'+1Hz'}[speaker]
+    pitch = {'f':'+2Hz','m':'-4Hz','n':'+1Hz'}[speaker]
     import time
     for attempt in range(3):
         try:
             talk = edge_tts.Communicate(text, name, pitch=pitch,
-                rate={'m':'-9%','f':'-6%','n':'-5%'}[speaker])
+                rate={'m':'-4%','f':'-3%','n':'-2%'}[speaker])
             asyncio.run(talk.save(str(path)))
             if path.stat().st_size < 2400:
                 raise ValueError('No usable voice track')
