@@ -45,6 +45,16 @@ function motionFor(row,index=0) {
     return {action:'work',focus}
   }
   if(scene==='farmdry')return {action:/మూట|దాచుకున్న|తెచ్చాడు/.test(text)?'seed':'survey',focus}
+  // Action beats are chosen from spoken Telugu, not from a fixed looping pose.
+  if(/పిల్లి|పిల్లిని|పిల్లికి/.test(text))return {action:'cat',focus}
+  if(/ముందు రోజు|గతంలో|మునుపు|గుర్తొచ్చి|జ్ఞాపకం|ఏళ్ల క్రితం/.test(text))return {action:'memory',focus}
+  if(/చదివి|చదివాడు|చదివింది|పుస్తకం|రాసి|రాశాడు|రాసింది/.test(text))return {action:'read',focus}
+  if(/చూపించి|చూపాడు|చూపింది|వేలు|అటువైపు|ఎదురుగా/.test(text))return {action:'point',focus}
+  if(/ఇచ్చాడు|ఇచ్చింది|అందించి|అందించాడు|అందించింది|తీసుకుంది|అందుకున్న/.test(text))return {action:'give',focus}
+  if(/పరిగెత్త|దూసుకె|పరుగున/.test(text))return {action:'run',focus}
+  if(/తెరిచి|తెరిచాడు|తెరిచింది|ఎత్తి|పట్టుకుని|ఎత్తుకున్న/.test(text))return {action:'reach',focus}
+  if(/కూర్చు|వంగి|మోకాళ్ల|నమస్కరి/.test(text))return {action:'kneel',focus}
+  if(/చేతులు కలిపి|చప్పట్లు|ఆనందంతో|నవ్వుతూ|సంతోషంగా/.test(text))return {action:'celebrate',focus}
   if(mood==='shock')return {action:'surprise',focus}
   if(/నడిచ|పరిగెత్త|వెళ్ళ|వెళ్ల|తిరిగి|వచ్చి/.test(text))return {action:'walk',focus}
   if(mood==='worry')return {action:'think',focus}
@@ -149,8 +159,43 @@ function makeStage(canvas, story, font) {
       c.globalAlpha=.65*(1-p);oval(x,y,3+p*12,1+p*4,null,'#c7e8e5');c.globalAlpha=1
     }
   }
+  // Each setting has its own silhouettes, depth and animated environmental detail.
+  function location(scene,t,u){
+    const indoors=['home','classroom','library','workshop','lab'].includes(scene)
+    box(-100,-100,740,1160,grad(0,960,indoors?'#afa2ac':scene==='space'?'#0b1642':'#55a5d1',indoors?'#ebc997':scene==='space'?'#313151':'#fbe1aa'))
+    if(indoors){
+      box(-100,530,740,530,grad(530,530,'#bc906e','#66535a'))
+      for(let i=-4;i<8;i++)path([270+(i-1)*28,530,i*130,1060],null,'#8b665d',2)
+      box(55,155,148,230,'#513d42',ink,9);box(65,165,128,210,grad(165,210,'#82cae7','#fff5bf'));path([129,166,129,375],null,'#79574c',7);path([65,268,193,268],null,'#79574c',7)
+      path([69,377,193,377,440,710,231,710],'#ffe9a32b');
+      if(scene==='library'){for(let k=0;k<3;k++){box(237,150+k*115,250,108,'#523444',ink,5);for(let j=0;j<12;j++)box(246+j*19,171+k*115+((j*7)%19),13,78-((j*7)%19),['#efad58','#76a28f','#ac5269','#597ba0'][j%4],ink,2)}}
+      if(scene==='classroom'){box(220,176,260,175,'#15564e','#e2bc79',8);for(let j=0;j<4;j++)path([241,216+j*26,410-j*20,216+j*26],null,'#ffffff8c',3);box(228,460,238,30,'#895f43',ink,5);for(let x of [250,445])box(x,488,12,83,'#523b38')}
+      if(scene==='workshop'||scene==='lab'){box(226,405,270,32,'#77594d',ink,5);for(let x of [250,475])box(x,437,12,118,'#493b49');for(let j=0;j<6;j++){const x=250+j*41;box(x,355,17,49,['#74bbc2','#efa45f','#9dc395'][j%3],ink,3);oval(x+8,352,10,6,'#edf1d5',ink)}for(let j=0;j<4;j++)oval(260+j*52,250,22,22,'#e3bd81','#774d45')}
+      if(scene==='home'){box(238,240,223,205,'#a05d55',ink,10);box(256,258,187,165,'#f2d6a5',ink,6);box(260,468,220,20,'#795644',ink,4);oval(368,462,39,12,'#d7a068',ink);for(let j=0;j<4;j++)oval(285+j*45,302,16,24,'#b36d64',ink)}
+    }else if(scene==='space'){
+      for(let j=0;j<90;j++)oval((j*173)%620-40,((j*137)%735),1.3+.8*sin(t+j),1.3,'#eef5ff')
+      oval(398,254,96,96,grad(160,190,'#9dd9ed','#27536e'));for(let j=0;j<5;j++)q(320,224+j*28,401,168+j*35,476,242+j*28,'#6aa9b855',9)
+      path([-90,640,12,590,122,645,242,574,361,622,565,556,650,665,650,1050,-90,1050],'#778095');for(let j=0;j<20;j++)oval(j*83%610-25,681+j*49%330,22,6,'#444a67')
+    }else{
+      const city=['city','street','station','stadium'].includes(scene)
+      if(city){for(let j=0;j<9;j++){const x=-75+j*78,h=126+((j*71)%220);box(x,510-h,65,h,['#6a899a','#75848d','#ae9a93'][j%3],ink,3);for(let a=0;a<4;a++)for(let b=0;b<2;b++)box(x+10+b*25,527-h+a*32,13,17,'#f0d5a8')}
+        box(-100,532,740,520,grad(532,520,'#a0a1a2','#d3bb9e'));path([-80,660,630,660],null,'#f5e0af',5);
+        if(scene==='stadium'){oval(270,472,258,113,'#6c9a54','#d6e3b5');oval(270,472,186,70,null,'#f4f1d5');for(let j=0;j<30;j++)oval(j*75%540,410+14*sin(j),5,8,['#e87952','#e2bc5d','#6688ae'][j%3])}
+        else{for(let j=0;j<6;j++){const x=((j*150+t*45)%800)-120;box(x,565+j%2*34,95,27,['#ae514e','#e39e59','#497b8a'][j%3],ink,8);for(let d of [18,77])oval(x+d,592+j%2*34,9,9,'#3a3039',ink)}}
+      }else{
+        const mountain=scene==='mountain'||scene==='history', water=['river','coast'].includes(scene)
+        path([-100,510,65,300,162,412,270,mountain?160:315,385,405,511,285,640,510,640,700,-100,700],mountain?'#73879a':'#6ba08c')
+        if(mountain)path([190,285,270,160,340,294,290,268,267,286,248,260],'#f2f4ec')
+        box(-100,512,740,550,grad(512,550,water?'#8cc0b5':'#b6c98c',water?'#dcd09a':'#836e55'))
+        if(water){path([-100,533,150,520,328,566,640,527,640,718,322,646,120,665,-100,620],'#55a6bd');for(let j=0;j<15;j++){let x=(j*103+t*18)%700-60,y=553+(j*47)%80;q(x,y,x+15,y+6*sin(t*3+j),x+48,y,'#dfebdabb',2)}}
+        if(scene==='temple'||scene==='history'){for(let j=0;j<5;j++){let w=245-j*34,y=410-j*46;box(270-w/2,y,w,44,'#c89c68',ink,4);for(let k=0;k<4;k++)oval(270-w/2+(k+1)*w/5,y+22,10,14,'#967053',ink)}box(237,422,66,103,'#674e44',ink,5)}
+        else{palm(73,523,.72,t,false);palm(484,523,.64,t,false)}
+      }
+    }
+  }
   function world(scene,t,u,action){
     if(scene.startsWith('farm'))return farmworld(scene,t,u,action)
+    if(['home','classroom','library','workshop','lab','city','street','station','stadium','river','coast','mountain','history','temple','space'].includes(scene))return location(scene,t,u)
     const night=scene==='night', forest=scene==='forest', palace=scene==='palace'
     box(-60,-60,660,1100,grad(0,520,night?'#0d1645':'#51bbe4',night?'#546ba0':'#ffebba'))
     if(night)for(let i=1;i<65;i++)oval((i*173)%550,50+(i*i*53)%245,1.1,1.1,'#ffffffb0')
@@ -216,17 +261,19 @@ function makeStage(canvas, story, font) {
     const style=cast[f?'f':'m'],old=style.old,skin=style.skin,hair=style.hair
     const dress=style.dress,trim=style.trim
     const breath=sin(t*2.7+(f?1:3)), beat=sin(t*5.2+(f?1.8:0))
-    const walking=action==='walk', working=['sow','plant','work'].includes(action)
+    const running=action==='run', walking=action==='walk'||running, working=['sow','plant','work'].includes(action)
     const happy=['celebrate','harvest'].includes(action), holding=['water','seed','share'].includes(action)
-    const gesture=active?.35+.38*(.5+.5*beat)*clamp(level+.35):.05+.03*breath
+    const cadence=running?8.4:5.6, phase=sin(t*cadence), emphasis=Math.pow(Math.max(0,sin(t*3.7+u*PI)),1.5)
+    const gesture=active?.18+.74*emphasis*clamp(level+.32):.08+.07*breath
+    const crouching=['kneel','cat'].includes(action)
     const reach=working?.5+.5*sin(t*3.8+(f?2:0)):0
-    const bump=walking?-Math.abs(sin(t*5.6))*8:working?6+reach*8:happy?-Math.max(0,beat)*4:breath*1.4
-    const tilt=working?(f?.075:.055)+reach*.035:action==='survey'||action==='think'?.035:walking?.065:active?.025*beat:0
+    const bump=walking?-Math.abs(phase)*(running?15:9):working?6+reach*8:crouching?23+5*beat:happy?-Math.max(0,beat)*8:breath*2
+    const tilt=working?(f?.075:.055)+reach*.035:crouching?.12:action==='survey'||action==='think'?.045:walking?(running?.14:.07):active?.055*beat:0
     save();at(x,y);c.scale(dir*k*style.build,k*style.height)
     oval(0,0,89+(working?10:0),13,'#3b15334d')
     for(let j of [-1,1]){
-      const stride=walking?sin(t*5.6+j*PI/2)*18:working?j*6:0
-      const footLift=walking?Math.max(0,sin(t*5.6+j*PI/2))*13:0
+      const stride=walking?sin(t*cadence+j*PI/2)*(running?30:19):working?j*6:0
+      const footLift=walking?Math.max(0,sin(t*cadence+j*PI/2))*(running?23:14):0
       const X=23*j+stride
       for(const [color,w] of [[ink,24],[skin,19]])path([j*20,-49,j*26+stride*.45,-25-footLift*.4,X,-6-footLift],null,color,w)
       oval(X,-5-footLift,22,9,skin,ink);oval(X,-2-footLift,23,7,'#632f28',ink)
@@ -250,10 +297,19 @@ function makeStage(canvas, story, font) {
       if(action==='surprise'){hx=side*92;hy=-184+6*beat}
       if(action==='celebrate'){hx=side*(83+12*beat);hy=-170-24*beat}
       if(action==='rain'){hx=side*79;hy=-114-18*Math.abs(beat)}
-      if(action==='think'&&side===1){hx=46;hy=-182+3*beat}
+      if(action==='think'&&side===1){hx=46;hy=-182+6*beat}
+      if(action==='point'&&side===1){ex=77;ey=-137;hx=116+11*beat;hy=-161+15*beat}
+      if(action==='give'||action==='receive'){ex=side*70;ey=-117;hx=side*(59+33*emphasis);hy=-113+14*beat}
+      if(action==='reach'){ex=side*71;ey=-141;hx=side*(83+19*beat);hy=-150-24*emphasis}
+      if(action==='read'){ex=side*66;ey=-105;hx=side*40;hy=-119+3*beat}
+      if(action==='cat'||action==='kneel'){ex=side*68;ey=-90;hx=side*(82+9*beat);hy=-30+10*beat}
+      // Finger and thumb silhouettes follow the wrist, with a distinct index for pointing.
       for(let [color,w] of [[ink,23],[skin,18]])path([side*42,-153,ex,ey,hx,hy],null,color,w)
       q(side*39,-155,side*52,-152,side*60,-135,dress,27)
-      oval(hx,hy,13,14,skin,ink);oval(hx-7,hy-8,6,8,skin)
+      const angle=Math.atan2(hy-ey,hx-ex)-PI/2
+      save();at(hx,hy);c.rotate(angle);oval(0,0,12,12,skin,ink)
+      for(let j=0;j<4;j++){const length=(action==='point'&&side===1&&j===1)?18:7+3*emphasis;oval(-7+j*4,8+length*.32,3.1,length/2+3,skin,ink)}
+      oval(10,1,4.5,7,skin,ink,-.5);back()
       if(f)q(hx-10,hy-13,hx,hy-8,hx+8,hy-14,gold,4)
       return {x:hx,y:hy}
     }
@@ -306,7 +362,8 @@ function makeStage(canvas, story, font) {
         for(let p=0;p<5;p++){oval(i*12-4,-42+p*8,5,3,'#e8bd47',ink,-.6);oval(i*12+3,-37+p*8,5,3,'#dbaa38',ink,.6)}
       }box(-16,8,32,6,'#a94b38',ink,2);back()
     }
-    at(0,-227+breath*2);c.rotate((active?.032*sin(t*4.5):.018*breath)+(mood==='worry'?-.08:0)+(working?.04*reach:0))
+    if(action==='read'){save();at(0,-117);c.rotate(.06*beat);path([-49,-17,-3,-25,48,-16,41,20,0,13,-42,20],'#f8e2aa',ink,2);path([0,-23,0,13],null,'#886c55',2);for(let j=0;j<3;j++){q(-40,-11+j*8,-20,-13+j*8,-6,-8+j*8,'#9c7962',1.4);q(6,-8+j*8,22,-13+j*8,39,-11+j*8,'#9c7962',1.4)}back()}
+    at(0,-227+breath*2);c.rotate((active?.05*sin(t*4.5):.035*breath)+(mood==='worry'?-.08:0)+(working?.04*reach:0)+(action==='read'||crouching?.13:0))
     if(f){
       if(style.hairStyle==='bun')oval(-53,-62,32,34,hair,ink)
       else if(style.hairStyle==='wave')oval(-59,-40,36,50,hair,ink)
@@ -351,8 +408,9 @@ function makeStage(canvas, story, font) {
       const X=10+j*(style.face==='broad'?32:28),Y=style.face==='long'?3:6, blink=(t+(f?1.05:2.4))%3.7<.12
       if(!blink){
         oval(X,Y,style.eyeSize,mood==='shock'?25:style.eyeSize+2,'#fff8e9',ink)
-        const gaze=active?4:working?1.5:action==='think'?-2:5
-        oval(X+gaze,Y+1,14,17,style.eye,ink);oval(X+gaze+1,Y+1,10,14,ink)
+        const gaze=clamp((active?3:working?1:action==='think'?-3:5)+3*sin(t*1.8+u*3),-6,7)
+        const down=action==='read'||crouching?6:working?3:action==='point'?-3:1
+        oval(X+gaze,Y+down,12,14,style.eye,ink);oval(X+gaze+1,Y+down,8,10,ink)
         oval(X+3,Y-6,5,5,'white');oval(X+10,Y+7,2,2,'white')
         if(style.glasses)oval(X,Y,24,25,null,ink)
       }else q(X-17,Y,X,Y+5,X+17,Y,ink,4)
@@ -399,14 +457,22 @@ function makeStage(canvas, story, font) {
     }
     back()
   }
+  function cat(t,u){
+    const x=280+105*(u-.5), y=701-4*Math.abs(sin(t*6)), k=.63
+    save();at(x,y);c.scale(k,k);oval(0,0,59,9,'#372b384a');q(29,-21,72,-66+18*sin(t*4),62,-84+12*sin(t*5),'#b06b42',12)
+    oval(0,-26,39,24,'#dd9862',ink);for(let j of [-1,1]){const a=sin(t*6+j)*10;path([j*22,-17,j*25+a,-3],null,'#a8613d',8);oval(j*25+a,-2,10,4,'#e5b98b',ink)}
+    oval(-31,-41,22,19,'#edb17b',ink);path([-48,-50,-49,-72,-29,-55],'#dd9862',ink);path([-27,-55,-13,-72,-13,-47],'#dd9862',ink);oval(-38,-44,3,5,ink);oval(-21,-44,3,5,ink);oval(-29,-35,4,3,'#703f44');for(let j of [-1,1])for(let n=0;n<2;n++)path([-30+j*6,-34+n*4,-30+j*24,-36+n*7],null,'#764d40',1.5);back()
+  }
   return function draw(row,time,u,level,caption,rowIndex=0){
     c.setTransform(S,0,0,S,0,0);c.lineCap='round';c.lineJoin='round'
     const [scene,who,shot,emotion]=row, face=shot==='face', insert=!['wide','face'].includes(shot)
     const epic=['rama','bharata'].includes(story.kind), plan=motionFor(row,rowIndex)
     const action=plan.action, progressing=ease(u), focus=plan.focus
     // A gentle planned camera move instead of the same zoom for every line.
-    const zoom=1.03+(face?.025:action==='survey'?.075:.035)*progressing
-    const pan=(face?0:focus==='f'?1:-1)*(action==='survey'?11:7)*(progressing-.5)
+    const dramatic=['surprise','point','think','memory','reach'].includes(action)
+    const zoom=1.015+(face?.085:dramatic?.125:action==='survey'?.095:.055)*progressing
+    const pan=(face?0:focus==='f'?1:-1)*(dramatic?30:action==='walk'||action==='run'?36:16)*(progressing-.5)
+    const memory=action==='memory'
     box(0,0,540,960,'#31495b')
     save();at(270,452);c.scale(zoom,zoom);at(-270+pan,-452+2*sin(time*.85))
     world(scene,time,u,action)
@@ -415,14 +481,18 @@ function makeStage(canvas, story, font) {
       if(face&&!featured)continue
       const solo=face&&featured
       let pose=action
-      if(['seed','water','share','walk','think','surprise'].includes(action)&&!featured)pose=action==='share'?'receive':'listen'
+      if(['seed','water','share','walk','run','think','surprise','point','give','reach','read','kneel','cat','memory'].includes(action)&&!featured)pose=action==='share'||action==='give'?'receive':'listen'
       if(action==='sow'&&f)pose='plant'
       if(action==='speak'&&!active)pose='listen'
-      const walk=pose==='walk'?(progressing-.5)*38*(f?1:-1):0
+      const walk=['walk','run'].includes(pose)?(progressing-.5)*(pose==='run'?120:78)*(f?1:-1):0
       const step=['work','sow','plant'].includes(pose)?(f?-15:15):0
-      person(f,(solo?267:(f?140:390))+walk+step,solo?810:708,solo?(cast[gender].child?1.92:1.70):f?1.04:1.12,
+      const layout=solo?267:(featured?(f?158:376):(f?113:421))
+      const depth=featured?1.075:.91
+      person(f,layout+walk+step,solo?810:featured?708:671,solo?(cast[gender].child?1.92:1.70):(f?1.04:1.12)*depth,
         f?1:-1,time+(f?.14:0),active,level,active||who==='n'?emotion:(action==='surprise'?'shock':'calm'),epic,pose,u)
     }
+    if(action==='cat'&&!face)cat(time,u)
+    if(memory){c.globalAlpha=.20+.12*(1-progressing);box(-50,-50,640,1060,'#f6cf83');c.globalAlpha=1;for(let j=0;j<5;j++){const y=((time*84+j*181)%940);path([-30,y,570,y],null,'#fff0c22b',2)}}
     // Foreground action accents are contextual, short and never cover the text.
     if(scene==='farmrain')for(let j=0;j<38;j++){
       const x=(j*73+time*33)%560,y=132+(j*103+time*480)%650
@@ -438,8 +508,8 @@ function makeStage(canvas, story, font) {
     }
     back()
     const previous=story.rows?.[rowIndex-1]?.line?.[0]
-    if((rowIndex===0||previous&&previous!==scene)&&u<.075){
-      c.globalAlpha=.26*(1-ease(u/.075));box(0,0,540,960,'#17283d');c.globalAlpha=1
+    if((rowIndex===0||previous&&previous!==scene)&&u<.12){
+      c.globalAlpha=.48*(1-ease(u/.12));box(0,0,540,960,memory?'#ead09a':'#17283d');c.globalAlpha=1
     }
     box(0,0,540,156,grad(0,156,'#080c31af','#080c3100'))
     box(88,58,350,54,'#121a35e8',null,19)
