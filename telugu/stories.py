@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROTATION = ('pilot','mystery','hero','rama','family','science','farmer','real','sport','culture','bharata','nature','comedy','history_fiction','village','song','real')
+ROTATION = ('pilot','rama','hero','real','bharata','song','farmer','mystery','village','culture','sport','nature','comedy','history_fiction','science','family','real')
 TOPICS = {
     'mystery': ('రహస్య కథ','a clever detective puzzle in an unexpected place; no crime instructions'),
     'hero': ('స్ఫూర్తిదాయక కథ','an ordinary fictional person shows courage, integrity, teamwork or ingenuity without invented claims about real people'),
@@ -117,7 +117,7 @@ def generated(s,past=()):
 def next_kind(state):
     i = state['series']
     kind = ROTATION[i%len(ROTATION)] if i else 'pilot'
-    if (i and kind=='pilot') or (kind=='real' and len(state['sources'])>=len(FACTS)):
+    if (i and kind=='pilot') or (kind=='real' and all(f[1] in state['sources'] for f in FACTS)):
         return 'village'
     return kind
 
