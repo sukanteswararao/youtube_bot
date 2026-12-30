@@ -335,7 +335,22 @@
   },
   "last_day": "2026-12-30",
   "last_video": "YVqYx3cumo0",
-  "pending": null,
+  "pending": {
+    "day": "2026-12-31",
+    "part": 1,
+    "title": "సిటీ బస్సులో అద్భుతం",
+    "container": "17888044272535451",
+    "youtube": null,
+    "instagram": null,
+    "targets": [
+      "youtube",
+      "instagram"
+    ],
+    "key": "filler:2026-12-31",
+    "special": null,
+    "filler": "2026-12-31",
+    "extra": false
+  },
   "custom_current": null,
   "recent": [
     {
