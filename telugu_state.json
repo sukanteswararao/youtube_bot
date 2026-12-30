@@ -335,7 +335,22 @@
   },
   "last_day": "2026-12-30",
   "last_video": "8v9GCxDRMcY",
-  "pending": null,
+  "pending": {
+    "day": "2026-12-30",
+    "part": 1,
+    "title": "మట్టిదీపం వెలిగించిన ఆశ",
+    "container": "17887993176535451",
+    "youtube": null,
+    "instagram": null,
+    "targets": [
+      "youtube",
+      "instagram"
+    ],
+    "key": "custom:278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff:0",
+    "special": "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff",
+    "filler": null,
+    "extra": true
+  },
   "custom_current": {
     "key": "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff",
     "story": {
