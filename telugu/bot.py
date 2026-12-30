@@ -233,12 +233,16 @@ def publish(state, day, special_only=False):
     # A committed new submission can get an immediate first episode, even on
     # a day already published. Existing serials are frozen and resumed later.
     special=special_source(state) if special_only or not custom else None
-    if special_only and not special:
+    # Retry a saved first episode after a pre-publication failure. The receipt
+    # guard prevents duplicate uploads when today's scheduled Short exists.
+    retry_custom=bool(special_only and not special and custom and custom['index']==0
+        and not any(r['key']==f"custom:{custom['key']}:0" for r in state.get('receipts',[])))
+    if special_only and not special and not retry_custom:
         print('No new custom story queued.')
         return
     if state['last_day'] and day<state['last_day']:
         raise RuntimeError('Cannot publish out of calendar order')
-    extra=bool(state['last_day']==day and special_only and special)
+    extra=bool(state['last_day']==day and special_only and (special or retry_custom))
     if state['last_day']==day and not extra:
         print('Already published today; no second scheduled or manual daily upload.')
         return
