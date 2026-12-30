@@ -334,87 +334,9 @@
     ]
   },
   "last_day": "2026-12-30",
-  "last_video": "8v9GCxDRMcY",
-  "pending": {
-    "day": "2026-12-30",
-    "part": 1,
-    "title": "మట్టిదీపం వెలిగించిన ఆశ",
-    "container": "17887993176535451",
-    "youtube": "YVqYx3cumo0",
-    "instagram": "18010279674009695",
-    "targets": [
-      "youtube",
-      "instagram"
-    ],
-    "key": "custom:278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff:0",
-    "special": "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff",
-    "filler": null,
-    "extra": true
-  },
-  "custom_current": {
-    "key": "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff",
-    "story": {
-      "kind": "special",
-      "title": "మట్టిదీపం వెలిగించిన ఆశ",
-      "parts": [
-        {
-          "title": "వెలుగుల దారి",
-          "lines": [
-            [
-              "night",
-              "n",
-              "wide",
-              "calm",
-              "సంధ్యా సమయం దాటినా లక్ష్మి వద్ద ఒక్క ప్రమిద మిగిలిపోయింది."
-            ],
-            [
-              "night",
-              "m",
-              "face",
-              "worry",
-              "చీకటిలో దారి కనిపించక ఆ వృద్ధుడు కంగారుగా తడబడుతూ అడుగులు వేశాడు."
-            ],
-            [
-              "night",
-              "f",
-              "lamp",
-              "smile",
-              "తాతా చింతించకండి ఈ మట్టి దీపం మీ దారికి వెలుగునిస్తుంది."
-            ],
-            [
-              "night",
-              "m",
-              "face",
-              "smile",
-              "నీ మంచి మనసు నా మనసులోని భయాన్ని పూర్తిగా పోగొట్టింది అమ్మా."
-            ],
-            [
-              "village",
-              "n",
-              "wide",
-              "calm",
-              "మరుసటి ఉదయం ఊరి పండుగ వేళ వృద్ధుడు అందరినీ పిలిచాడు."
-            ],
-            [
-              "village",
-              "m",
-              "face",
-              "smile",
-              "లక్ష్మి చేసిన దీపాలు మన ఊరిని ఎంతో అందంగా వెలిగిస్తాయి."
-            ],
-            [
-              "village",
-              "f",
-              "face",
-              "smile",
-              "గ్రామస్థులందరూ దీపాలు కొనడంతో లక్ష్మి కుటుంబంలో ఎంతో ఆనందం వెల్లివిరిసింది."
-            ]
-          ]
-        }
-      ]
-    },
-    "index": 0
-  },
+  "last_video": "YVqYx3cumo0",
+  "pending": null,
+  "custom_current": null,
   "recent": [
     {
       "youtube": "H2SwJVZunV8",
@@ -423,6 +345,10 @@
     {
       "youtube": "8v9GCxDRMcY",
       "instagram": null
+    },
+    {
+      "youtube": "YVqYx3cumo0",
+      "instagram": "18010279674009695"
     }
   ],
   "receipts": [
@@ -437,8 +363,17 @@
       "youtube": "8v9GCxDRMcY",
       "instagram": null,
       "key": "serial:0:1"
+    },
+    {
+      "day": "2026-12-30",
+      "youtube": "YVqYx3cumo0",
+      "instagram": "18010279674009695",
+      "key": "custom:278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff:0"
     }
   ],
-  "last_reel": null,
-  "regular_last_part_day": "2026-12-30"
+  "last_reel": "18010279674009695",
+  "regular_last_part_day": "2026-12-30",
+  "specials": [
+    "278497a6be76c0a4583a0bcacc5f4763f27510ac119d7cc8735a0cd5cdd110ff"
+  ]
 }
