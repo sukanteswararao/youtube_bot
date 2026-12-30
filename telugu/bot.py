@@ -37,7 +37,7 @@ def read_state():
         if custom['key'] in state.get('specials',[]):
             raise ValueError('Completed custom story is still active')
     filler=state.get('filler_current')
-    if filler and (validate(filler['story'])['kind']!='special' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',filler['key'])):
+    if filler and (validate(filler['story'])['kind'] not in ('special','factual') or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',filler['key'])):
         raise ValueError('Invalid standalone story progress')
     return state
 
@@ -110,6 +110,8 @@ def complete(state, story, i, day, video, media_id, special_key=None, filler_key
     state.update(pending=None,last_day=day,last_video=video,last_reel=media_id)
     if filler_key:
         state.setdefault('filler_titles',[]).append(story['title'])
+        if story['kind']=='factual' and story['source'] not in state.setdefault('sources',[]):
+            state['sources'].append(story['source'])
         state['filler_current']=None
     elif special_key:
         if i+1<len(story['parts']):
@@ -218,6 +220,23 @@ def part_due(day, previous, count):
     return (datetime.fromisoformat(day)-datetime.fromisoformat(previous)).days>=gap
 
 
+def audience_interests(state,reels,service):
+    # Use coarse categories from the official India popularity chart; never
+    # download, transcribe or copy other creators' videos. Chart is not Shorts-only.
+    topics=audience(state,reels)
+    labels={'1':'సినిమా తరహా కథనం','15':'జంతువులు','17':'క్రీడలు','19':'ప్రయాణం','22':'రోజువారీ జీవితం',
+            '23':'హాస్యం','24':'వినోదం','26':'సృజనాత్మకత','27':'విద్య','28':'విజ్ఞానం','29':'సామాజిక సేవ'}
+    try:
+        from collections import Counter
+        result=service.videos().list(part='snippet',chart='mostPopular',regionCode='IN',maxResults=25).execute()
+        counts=Counter(labels.get(str(item.get('snippet',{}).get('categoryId'))) for item in result.get('items',[]))
+        topics += [label for label,_ in counts.most_common() if label][:2]
+        print('Regional YouTube topic categories checked; no third-party clips copied.')
+    except Exception:
+        print('Regional chart unavailable; continuing planned topic rotation.')
+    return list(dict.fromkeys(topics))[:4]
+
+
 def publish(state, day, special_only=False):
     if state['pending']:
         recover_youtube_only(state)
@@ -268,7 +287,7 @@ def publish(state, day, special_only=False):
         # or an early episode. Save its script before any publication.
         filler=state.get('filler_current')
         if not filler:
-            filler=dict(key=day,story=standalone(state,day))
+            filler=dict(key=day,story=standalone(dict(state,themes=audience_interests(state,reels,service)),day))
             state['filler_current']=filler
             checkpoint(state)
         story=validate(filler['story'])
@@ -276,7 +295,7 @@ def publish(state, day, special_only=False):
         filler_key=filler['key']
     else:
         if not state['current']:
-            state['current']=create(dict(state,themes=audience(state,reels)))
+            state['current']=create(dict(state,themes=audience_interests(state,reels,service)))
             checkpoint(state)
         story=validate(state['current'],state['titles'])
         i=state['index']
