@@ -2,7 +2,7 @@ name: తెలుగు కథలు
 
 on:
   schedule:
-    - cron: '30 13 * * *'  # 19:00 IST
+    - cron: '0 1 * * *'  # 06:30 IST. Alternate regular dates from 2026-12-31.
   push:
     branches: [main]
     paths:
