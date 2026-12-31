@@ -1,0 +1,67 @@
+name: Egg Short - 31 Dec 2026 evening
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: telugu-egg-20261231
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.DIRECT_PUBLISH_ENABLED == 'true' && vars.POST_TARGETS == 'youtube,instagram'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    env:
+      DIRECT_PUBLISH_ENABLED: ${{ vars.DIRECT_PUBLISH_ENABLED }}
+      POST_TARGETS: ${{ vars.POST_TARGETS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check date and duplicate protection
+        run: |
+          test ! -e telugu/egg_20261231.json
+          test "$(date -u +%F)" = 2026-12-31
+          test "$(date -u +%H%M)" -lt 1255
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install media tools and run channel checks
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          npm install --no-save --package-lock=false --prefix telugu @napi-rs/canvas@0.1.100
+          python -m pip install -r telugu/requirements.txt
+          python -m unittest discover -s telugu -p 'test_*.py'
+          node --test telugu/test_stage.cjs
+      - name: Render and verify nine spoken Telugu lines
+        run: python telugu/egg_publish.py render
+      - name: Prepare Instagram and schedule YouTube for 18.30 IST
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python telugu/egg_publish.py schedule
+      - name: Hold until one minute before the evening release
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import time
+          remaining=(datetime(2026,12,31,12,59,tzinfo=timezone.utc)-datetime.now(timezone.utc)).total_seconds()
+          if remaining>20700:
+              raise ValueError('Outside the approved time window')
+          time.sleep(max(0,remaining))
+          PY
+      - name: Publish the prepared Instagram Reel at 18.30 IST
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python telugu/egg_publish.py release
+
