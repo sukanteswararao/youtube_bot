@@ -89,7 +89,7 @@ jobs:
           SPECIAL_STORY: ${{ secrets.SPECIAL_STORY }}
           POST_TARGETS: ${{ vars.POST_TARGETS || 'youtube' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TELUGU_VOICE_ENGINE: ${{ vars.TELUGU_VOICE_ENGINE }}
+          TELUGU_VOICE_ENGINE: auto
           VOICE_F: ${{ vars.VOICE_F }}
           VOICE_M: ${{ vars.VOICE_M }}
           VOICE_N: ${{ vars.VOICE_N }}
@@ -114,7 +114,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
-          TELUGU_VOICE_ENGINE: ${{ vars.TELUGU_VOICE_ENGINE }}
+          TELUGU_VOICE_ENGINE: auto
           VOICE_F: ${{ vars.VOICE_F }}
           VOICE_M: ${{ vars.VOICE_M }}
           VOICE_N: ${{ vars.VOICE_N }}
@@ -145,7 +145,7 @@ jobs:
       - name: Publishing disabled until existing queue is reconciled
         if: (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish) && vars.DIRECT_PUBLISH_ENABLED != 'true'
         run: echo 'No upload attempted. Import confirmed earlier uploads, reconcile scheduled posts, and enable DIRECT_PUBLISH_ENABLED.'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.verify_youtube && !inputs.verify_instagram && inputs.record_youtube_id == '' && hashFiles('telugu_output/short.mp4') != ''
         with:
           name: Telugu-Short

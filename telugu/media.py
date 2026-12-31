@@ -45,11 +45,12 @@ def timeline(story, index):
     lines=[line for p in story['parts'] for line in p['lines']]
     combined=' '.join(line[-1] for line in lines)
     cast_context=dict(farm=any(line[0].startswith('farm') for line in lines),
-        f_child=any(word in combined for word in ('చిన్నారి','బాలిక','చిట్టి','పాప')),
+        f_child=any(word in combined for word in ('చిన్నారి','బాలిక','చిట్టి','పాప','మనవరాలి')),
         m_child=any(word in combined for word in ('బాలుడు','చిన్నబ్బాయి')),
         m_elder=any(word in combined for word in ('తాత','వృద్ధుడు')),
         f_elder=any(word in combined for word in ('అవ్వ','అమ్మమ్మ','వృద్ధురాలు')))
-    return check_scene(dict(title=story['title'], kind=story['kind'], part=index+1,
+    from direction import style_for
+    return check_scene(dict(style=style_for(story['title']),title=story['title'], kind=story['kind'], part=index+1,
                 name=part['title'], fps=FPS, rows=rows, cast_context=cast_context))
 
 
@@ -82,7 +83,7 @@ def preview(voices=False):
         (OUT/f"part-{ep['part']}.json").write_text(json.dumps(ep),encoding='utf8')
 
 
-def speech(row, path):
+def narration(row):
     speaker, text = row[1], unicodedata.normalize('NFC',row[-1]).strip()
     # Never strip marks, vowel length, conjuncts or aspiration; only normalize
     # whitespace and suspense punctuation. Reject accidental Romanized speech.
@@ -91,6 +92,11 @@ def speech(row, path):
     text=text.replace('…','...')
     if not text.endswith(('.', '?', '!')):
         text+='.'
+    return speaker, text
+
+
+def speech(row, path):
+    speaker, text = narration(row)
     engine = os.getenv('TELUGU_VOICE_ENGINE')
     if engine in ('sarvam', 'elevenlabs'):
         from voice_providers import synthesize
@@ -146,34 +152,32 @@ def chant(samples, i, part):
 
 def audio(ep, directory, recorded=None):
     import numpy as np
+    from voice_mix import VoiceMix, decode
+    mix = (VoiceMix(ep["rows"]) if recorded is None
+           and os.getenv("TELUGU_VOICE_ENGINE") == "auto" else None)
     pieces=[]
     for i,r in enumerate(ep['rows']):
         mp3=directory/f'{i}.mp3'
-        if recorded is None:
-            speech(r['line'],mp3)
-        else:
-            mp3=recorded/f'{i}.mp3'
-        raw=sp.check_output(['ffmpeg','-v','error','-i',str(mp3),'-ac','1','-ar',str(RATE),
-                             '-f','f32le','pipe:1'])
-        samples=np.frombuffer(raw,dtype='<f4').astype(float)
-        if len(samples)<RATE*.4 or np.max(np.abs(samples))<.01:
-            raise ValueError('Missing or silent Telugu speech')
-        # Keep consonants and pauses. Remove only quiet padding from the service.
-        audible=np.flatnonzero(np.abs(samples)>.004)
-        samples=samples[max(0,audible[0]-1920):audible[-1]+3600]
-        if np.count_nonzero(np.abs(samples)>.006)<RATE*.12:
-            raise ValueError('Insufficient speech')
+        samples = mix.choose(*narration(r['line'])) if mix else None
+        if samples is None:
+            if recorded is None:
+                speech(r['line'],mp3)
+            else:
+                mp3=recorded/f'{i}.mp3'
+            samples=decode(mp3.read_bytes())
         if ep['kind']=='song' and not r.get('outro'):
             samples=chant(samples,i,ep['part'])
         samples *= min(6, .12 / max(.0001,np.sqrt(np.mean(samples**2))))
-        frames=math.ceil(len(samples)/STEP)+4
+        gap = (4 if not mix or ep['kind']=='song' or '…' in r['line'][-1] or '...' in r['line'][-1]
+               or r.get('outro') else 2)
+        frames=math.ceil(len(samples)/STEP)+gap
         samples=np.pad(samples,(0,frames*STEP-len(samples)))
         rms=np.sqrt(np.mean(samples.reshape(-1,STEP)**2,axis=1))
         r.update(frames=frames,levels=np.minimum(1,rms*5).round(3).tolist())
         # Place caption changes at a nearby speech pause.
         previous=0
         for k,cap in enumerate(r['caps'][:-1]):
-            center=int(cap['end']*(frames-4))
+            center=int(cap['end']*(frames-gap))
             lo=max(previous+1,center-5)
             hi=min(frames-(len(r['caps'])-k-1)+1, max(lo+1,center+6))
             previous=lo+int(np.argmin(rms[lo:hi]))
@@ -227,13 +231,13 @@ def render(story, index, recorded=None, output='short.mp4'):
         check_scene(ep)
         config.write_text(json.dumps(ep),encoding='utf8')
         env={k:v for k,v in os.environ.items() if k not in
-             ('GEMINI_API_KEY','ELEVEN_API_KEY','TOKEN_PICKLE_BASE64','YOUTUBE_TOKEN_JSON',
+             ('SARVAM_API_KEY','GEMINI_API_KEY','ELEVEN_API_KEY','TOKEN_PICKLE_BASE64','YOUTUBE_TOKEN_JSON',
               'IG_ACCESS_TOKEN','YOUTUBE_DATA_API_KEY')}
         with sp.Popen(['node',str(HERE/'render.cjs'),str(config)],stdout=sp.PIPE,env=env) as proc:
             try:
                 sp.run(['ffmpeg','-v','error','-f','image2pipe','-framerate',str(FPS),
                         '-vcodec','mjpeg','-i','pipe:0','-i',str(folder/'voice.wav'),
-                        '-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',
+                        '-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p',
                         '-af','loudnorm=I=-16:TP=-1.5:LRA=9','-c:a','aac','-ar','48000',
                         '-b:a','160k','-movflags','+faststart',str(video)],
                        stdin=proc.stdout,check=True,timeout=1200,env=env)

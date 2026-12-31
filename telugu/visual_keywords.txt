@@ -1,0 +1,10 @@
+# తెలుగు కథా దీపం | Visual keywords
+# Put words below [*] for all stories. Separate with commas or use one per line.
+# Supported light choices: golden hour / బంగారు వెలుగు, moonlight / వెన్నెల, soft light / మృదువైన వెలుగు
+# Camera: slow push / నెమ్మదిగా జూమ్, wide / వైడ్
+# Details: fireflies / మిణుగురు పురుగులు, petals / పూలరేకులు, mist / పొగమంచు
+# Other global phrases guide new AI scripts only. Do not put secrets or stories here.
+# To apply a supported effect to one story, add [exact Telugu title] and keywords below it.
+# Editing this file does not publish a Short.
+[*]
+slow push

@@ -70,9 +70,9 @@ def youtube():
     service=build('youtube','v3',credentials=creds,cache_discovery=False)
     # Verify that the OAuth token belongs to the user's requested channel.
     mine=service.channels().list(part='id',mine=True).execute().get('items',[])
-    expected=service.channels().list(part='id',forHandle='@dailystick22').execute().get('items',[])
-    if len(mine)!=1 or len(expected)!=1 or mine[0]['id']!=expected[0]['id']:
-        raise RuntimeError('YouTube authorization is not for @dailystick22')
+    # Stable Studio identity survives future changes to the public handle.
+    if len(mine)!=1 or mine[0]['id']!='UCgT5yWxr8vuWoQLSJkF2zEw':
+        raise RuntimeError('YouTube authorization is not for @telugukathadeepam')
     return service
 
 
@@ -366,7 +366,7 @@ def main():
         raise RuntimeError('Use the main branch Actions workflow for publishing')
     if args.verify_youtube:
         youtube()
-        print('YouTube authorization verified for @dailystick22. No upload attempted.')
+        print('YouTube authorization verified for @telugukathadeepam. No upload attempted.')
         return
     if args.verify_instagram:
         reels=Reels()

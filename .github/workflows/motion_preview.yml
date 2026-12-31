@@ -25,7 +25,14 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core
           npm install --no-save --prefix telugu @napi-rs/canvas@0.1.100
           python -m pip install -r telugu/requirements.txt
-      - name: Render తాతయ్య మొదటి ఉత్తరం with Telugu neural voices
+      - name: Render తాతయ్య మొదటి ఉత్తరం with the production voice mix
+        env:
+          TELUGU_VOICE_ENGINE: auto
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          VOICE_N: ${{ vars.VOICE_N }}
+          VOICE_M: ${{ vars.VOICE_M }}
+          VOICE_F: ${{ vars.VOICE_F }}
         run: |
           PYTHONPATH=telugu python - <<'PY'
           from stories import generated
@@ -37,7 +44,7 @@ jobs:
               print({k:stream.get(k) for k in ('codec_name','duration','width','height','nb_frames','sample_rate') if k in stream})
           print('Verified encoded speech in all ten story rows and the closing invitation.')
           PY
-          ffmpeg -v error -i telugu_output/short.mp4 -vf 'fps=1/4,scale=216:384,tile=4x3' -frames:v 1 telugu_output/storyboard.jpg
+          ffmpeg -v error -i telugu_output/short.mp4 -vf 'fps=1/3,scale=270:480,tile=4x4' -frames:v 1 telugu_output/storyboard.jpg
       - uses: actions/upload-artifact@v6
         with:
           name: Telugu-Motion-Preview
@@ -56,10 +63,10 @@ jobs:
           python - <<'PY'
           import os,json,pathlib
           assert os.environ['ENABLED']=='true' and os.environ['TARGETS']=='youtube,instagram'
-          assert "cron: '30 13 * * *'" in pathlib.Path('.github/workflows/daily_shorts.yml').read_text()
+          assert "cron: '0 13 * * *'" in pathlib.Path('.github/workflows/daily_shorts.yml').read_text()
           state=json.loads(pathlib.Path('telugu_state.json').read_text())
           assert state['pending'] is None
-          print('Daily enabled at 19:00 IST for YouTube and Instagram. No unresolved uploads.')
+          print('Alternate days enabled at 18:30 IST for YouTube and Instagram. No unresolved uploads.')
           print('Most recent receipts:',[(r['day'],r['youtube'],r['instagram']) for r in state['receipts'][-3:]])
           PY
       - name: Check authorized YouTube channel without posting

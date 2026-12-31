@@ -46,7 +46,8 @@ MAX_CUSTOM_PARTS = 20  # Bound one generated script for reliable validation/rend
 
 
 from channel_rules import DIRECTOR
-DIRECTING_RULES += "\n" + DIRECTOR
+from direction import art_notes
+DIRECTING_RULES += "\n" + DIRECTOR + art_notes()
 
 
 def pilot():
