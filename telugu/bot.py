@@ -106,7 +106,8 @@ def complete(state, story, i, day, video, media_id, special_key=None, filler_key
         raise RuntimeError('Duplicate publication receipt')
     state['recent']=(state.get('recent',[])+[dict(youtube=video,instagram=media_id)])[-6:]
     state.setdefault('receipts',[]).append(dict(day=day,youtube=video,instagram=media_id,
-        key=receipt_key))
+        key=receipt_key,extra=bool((state.get('pending') or {}).get('extra'))))
+    state['last_regular_day']=state.get('last_regular_day',state['last_day']) if state['receipts'][-1]['extra'] else day
     state.update(pending=None,last_day=day,last_video=video,last_reel=media_id)
     if filler_key:
         state.setdefault('filler_titles',[]).append(story['title'])
@@ -195,7 +196,7 @@ def recover_youtube_only(state):
         pending.get('title')!=metadata(story,i)['title'] or
         any(r['key']==key for r in state.get('receipts',[])) or
         (state['last_day'] and (pending['day']<state['last_day'] or
-         (pending['day']==state['last_day'] and not (special_key and i==0 and pending.get('extra')))))):
+         (pending['day']==state['last_day'] and regular_posted(state,pending['day']) and not (special_key and i==0 and pending.get('extra')))))):
         raise RuntimeError('Pending receipt does not match the expected next episode')
     service=youtube()
     mine=service.channels().list(part='id',mine=True).execute()['items'][0]['id']
@@ -212,11 +213,11 @@ def recover_youtube_only(state):
     print('Recovered verified public YouTube receipt',video,'without uploading again.')
 
 
-def part_due(day, previous, count):
-    """Short series daily; long series every second day."""
+def part_due(day, previous, count, regular_slot=False):
+    """Keep two days between parts, including after an immediate first part."""
     if not previous:
         return True
-    gap=2 if count>=6 else 1
+    gap=2 if regular_slot or count>=6 else 1
     return (datetime.fromisoformat(day)-datetime.fromisoformat(previous)).days>=gap
 
 
@@ -237,7 +238,16 @@ def audience_interests(state,reels,service):
     return list(dict.fromkeys(topics))[:4]
 
 
-def publish(state, day, special_only=False):
+def regular_posted(state, day):
+    return state.get('last_regular_day',state['last_day'])==day
+
+
+def regular_date(day):
+    # Count IST calendar days across month and year boundaries.
+    return (datetime.fromisoformat(day)-datetime(2026,12,31)).days % 2 == 0
+
+
+def publish(state, day, special_only=False, regular_slot=False):
     if state['pending']:
         recover_youtube_only(state)
     custom=state.get('custom_current')
@@ -261,8 +271,8 @@ def publish(state, day, special_only=False):
         return
     if state['last_day'] and day<state['last_day']:
         raise RuntimeError('Cannot publish out of calendar order')
-    extra=bool(state['last_day']==day and special_only and (special or retry_custom))
-    if state['last_day']==day and not extra:
+    extra=bool(special_only and (special or retry_custom))
+    if not extra and (regular_posted(state,day) or (not regular_slot and state['last_day']==day)):
         print('Already published today; no second scheduled or manual daily upload.')
         return
     mode=os.getenv('POST_TARGETS','youtube,instagram')
@@ -278,7 +288,7 @@ def publish(state, day, special_only=False):
         state['custom_current']=fresh
         checkpoint(state)
     special_key=filler_key=None
-    if custom and part_due(day,custom.get('last_part_day') or (state['last_day'] if custom['index'] else None),len(custom['story']['parts'])):
+    if custom and part_due(day,custom.get('last_part_day') or (state['last_day'] if custom['index'] else None),len(custom['story']['parts']),regular_slot):
         story=validate(custom['story'])
         i=custom['index']
         special_key=custom['key']
@@ -368,7 +378,12 @@ def main():
         return
     if args.record_external:
         return record_external(state,args.record_external)
-    publish(state,datetime.now(IST).date().isoformat(),special_only=args.special_only)
+    now=datetime.now(IST)
+    day=now.date().isoformat()
+    if not args.special_only and (not regular_date(day) or (now.hour,now.minute)<(6,30)):
+        print('Outside the publishing window. Regular uploads run every other day at 06:30 IST.')
+        return
+    publish(state,day,special_only=args.special_only,regular_slot=not args.special_only)
 
 
 if __name__=='__main__':
