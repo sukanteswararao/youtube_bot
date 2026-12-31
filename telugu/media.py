@@ -64,7 +64,7 @@ def preview(voices=False):
         for j,row in enumerate(ep['rows']):
             clip=cache/f'{j}.mp3'
             stamp=cache/f'{j}.sig'
-            sig=hashlib.sha256(json.dumps(row['line']).encode()).hexdigest()
+            sig=hashlib.sha256(json.dumps([row['line'], os.getenv('TELUGU_VOICE_ENGINE'), os.getenv('VOICE_'+row['line'][1].upper())]).encode()).hexdigest()
             valid=clip.is_file() and stamp.is_file() and stamp.read_text()==sig and clip.stat().st_size>2400
             if voices and not valid:
                 cache.mkdir(parents=True,exist_ok=True)
@@ -91,22 +91,17 @@ def speech(row, path):
     text=text.replace('…','...')
     if not text.endswith(('.', '?', '!')):
         text+='.'
-    key = os.getenv('ELEVEN_API_KEY')
-    if key and os.getenv('TELUGU_VOICE_ENGINE')=='elevenlabs':
+    engine = os.getenv('TELUGU_VOICE_ENGINE')
+    if engine in ('sarvam', 'elevenlabs'):
+        from voice_providers import synthesize
         import requests
-        defaults = dict(f='EXAVITQu4vr4xnSDxMaL',m='pNInz6obpgDQGcFmaJgB',n='JBFqnCBsd6RMkjVDRZzb')
-        voice = os.getenv('VOICE_'+speaker.upper()) or defaults[speaker]
         try:
-            response = requests.post('https://api.elevenlabs.io/v1/text-to-speech/'+voice,
-                headers={'xi-api-key':key,'Accept':'audio/mpeg'},timeout=75,
-                json=dict(text=text,model_id='eleven_v3',language_code='te'))
-            response.raise_for_status()
-            if response.content and 'audio' in response.headers.get('Content-Type',''):
-                path.write_bytes(response.content)
-                return
-        except requests.RequestException:
-            pass
-        print('Voice service unavailable. Using Telugu neural speech.')
+            track = synthesize(engine, speaker, text)
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, RuntimeError):
+            print(f'{engine} unavailable. Using Telugu neural speech.')
+        else:
+            path.write_bytes(track)
+            return
     import edge_tts
     name = 'te-IN-ShrutiNeural' if speaker=='f' else 'te-IN-MohanNeural'
     pitch = {'f':'+2Hz','m':'-4Hz','n':'+1Hz'}[speaker]

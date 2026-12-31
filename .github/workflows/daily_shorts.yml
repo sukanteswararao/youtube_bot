@@ -84,6 +84,7 @@ jobs:
       - name: నమూనా
         if: github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.verify_youtube && !inputs.verify_instagram && inputs.record_youtube_id == ''
         env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
           SPECIAL_STORY: ${{ secrets.SPECIAL_STORY }}
           POST_TARGETS: ${{ vars.POST_TARGETS || 'youtube' }}
@@ -107,6 +108,7 @@ jobs:
           SPECIAL_STORY: ${{ secrets.SPECIAL_STORY }}
           POST_TARGETS: ${{ vars.POST_TARGETS || 'youtube' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
