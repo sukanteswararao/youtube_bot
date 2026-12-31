@@ -1,10 +1,325 @@
-# తెలుగు కథా దీపం | Visual keywords
+# Visual keywords
 # Put words below [*] for all stories. Separate with commas or use one per line.
-# Supported light choices: golden hour / బంగారు వెలుగు, moonlight / వెన్నెల, soft light / మృదువైన వెలుగు
-# Camera: slow push / నెమ్మదిగా జూమ్, wide / వైడ్
-# Details: fireflies / మిణుగురు పురుగులు, petals / పూలరేకులు, mist / పొగమంచు
+# Supported light choices: golden hour, moonlight, soft light
+# Camera: slow push, wide
+# Details: fireflies, petals, mist
 # Other global phrases guide new AI scripts only. Do not put secrets or stories here.
 # To apply a supported effect to one story, add [exact Telugu title] and keywords below it.
 # Editing this file does not publish a Short.
 [*]
 slow push
+
+[చెరువు కట్ట కాపాడిన పాతకాలపు రైతు]
+golden hour, wide, mist
+
+[వర్షపు నీటిని ఇంకించిన తాతయ్య గుంటలు]
+golden hour, wide
+
+[ఎద్దుల నాగలితో బంగారం పండించిన ఊరు]
+golden hour, slow push
+
+[విత్తనాల మార్పిడితో గ్రామాన్ని నిలబెట్టిన రైతులు]
+soft light, wide
+
+[వేప పిండితో చీడపీడలను తరిమిన పాత పద్ధతి]
+golden hour, mist
+
+[చెట్టు నీడన విశ్రాంతి తీసుకున్న హాలికులు]
+soft light, wide
+
+[పంట మార్పిడితో నేల సారం పెంచిన కథ]
+golden hour, wide
+
+[కుండలలో విత్తనాలు దాచిన బామ్మ తెలివి]
+soft light, slow push
+
+[వాగు నీటిని మళ్లించి పంట పండించిన ఐక్యత]
+golden hour, wide, mist
+
+[పక్షులకు గింజలు వదిలేసిన కరుణామయ రైతు]
+golden hour, petals
+
+[కోతల పండుగ నాడు ఊరంతా కలిసిన రాత్రి]
+moonlight, fireflies
+
+[పశువుల ఎరువుతో భూమిని బతికించిన రైతు]
+golden hour, wide
+
+[మట్టి గోడల ధాన్యాగారం రహస్యం]
+soft light, slow push
+
+[కాలువ గట్టున తాటి చెట్లు నాటిన పెద్దాయన]
+golden hour, wide
+
+[వర్షం రాకముందే విత్తనం వేసిన అనుభవం]
+soft light, mist
+
+[గట్టు మీద పూల మొక్కలతో తేనెటీగలను పిలిచిన రైతు]
+golden hour, petals
+
+[నక్షత్రాలను చూసి వాతావరణం చెప్పిన రైతు]
+moonlight, wide
+
+[చిరుధాన్యాలతో కరువును జయించిన పల్లె]
+golden hour, wide
+
+[బావి తవ్వి పది ఎకరాలకు నీళ్లిచ్చిన కుటుంబం]
+golden hour, mist
+
+[ఆకుపచ్చ ఎరువుతో నేలకు ప్రాణం పోసిన పద్ధతి]
+soft light, wide
+
+[వెదురు గొట్టాలతో బిందు సేద్యం చేసిన పాత తరం]
+golden hour, slow push
+
+[రాత్రిపూట పొలానికి కాపలా కాసిన రైతు దీపం]
+moonlight, fireflies
+
+[సంతలో నమ్మకంతో ధాన్యం అమ్మిన రైతు పేరు]
+soft light, wide
+
+[మట్టి వాసనతో వర్షాన్ని పసిగట్టిన బాల్యం]
+soft light, mist
+
+[కొండ వాలులో మెట్ల వ్యవసాయం చేసిన గిరిజన రైతులు]
+golden hour, wide, mist
+
+[డ్రోన్ సాయంతో పంటను కాపాడుతున్న యువ రైతు]
+golden hour, wide
+
+[మొబైల్ యాప్‌తో నేల తేమను కొలిచే కొత్త సాగు]
+soft light, slow push
+
+[సౌర విద్యుత్ పంపుతో రాత్రి కష్టాలు తగ్గిన పొలం]
+golden hour, wide
+
+[సేంద్రియ కూరగాయలతో నగరంలో పేరు తెచ్చుకున్న రైతు]
+soft light, petals
+
+[మల్చింగ్ షీట్‌తో నీటిని ఆదా చేసిన ఆధునిక సాగు]
+golden hour, wide
+
+[పాలీహౌస్‌లో పూలు పండిస్తున్న మహిళా రైతు]
+soft light, petals
+
+[నీరు లేకుండా హైడ్రోపోనిక్స్‌లో పండిన ఆకుకూరలు]
+soft light, slow push
+
+[పంట వ్యర్థాలను కాల్చకుండా ఎరువుగా మార్చిన గ్రామం]
+golden hour, mist
+
+[నేరుగా వినియోగదారులకు బియ్యం అమ్ముతున్న రైతు బృందం]
+soft light, wide
+
+[వర్షపు నీటి నిల్వ ట్యాంకుతో వేసవిని గెలిచిన తోట]
+golden hour, wide
+
+[తేనెపెట్టెలతో ఆదాయం పెంచుకున్న మామిడి రైతు]
+golden hour, petals
+
+[మిశ్రమ పంటలతో నష్టాన్ని తప్పించుకున్న రైతు]
+golden hour, wide
+
+[వానపాముల ఎరువు తయారు చేస్తున్న కాలేజీ విద్యార్థి]
+soft light, slow push
+
+[మట్టి పరీక్ష రిపోర్టుతో దిగుబడి పెంచిన పొలం]
+golden hour, wide
+
+[చేపల చెరువు గట్టుపై కూరగాయల సాగు]
+golden hour, mist
+
+[సీతమ్మను నాగలి చాలులో కనుగొన్న జనక మహారాజు]
+golden hour, petals, wide
+
+[శ్రీరాముని పాద స్పర్శతో శాపవిమోచనం పొందిన అహల్య]
+soft light, petals
+
+[శబరి ప్రేమతో అందించిన పండ్ల కథ]
+golden hour, petals
+
+[ఉడుత భక్తితో వారధి నిర్మాణంలో చేసిన సాయం]
+golden hour, mist
+
+[సంజీవని పర్వతాన్ని ఎత్తుకొచ్చిన హనుమంతుడు]
+moonlight, mist, wide
+
+[లక్ష్మణ రేఖ వెనుక ఉన్న జాగ్రత్త సందేశం]
+soft light, slow push
+
+[భరతుని పాదుకల పాలనలోని త్యాగం]
+soft light, wide
+
+[జటాయువు ధర్మం కోసం చేసిన చివరి పోరాటం]
+golden hour, mist
+
+[కుచేలుని పిడికిలి అటుకులకు శ్రీకృష్ణుని స్నేహం]
+soft light, petals
+
+[గోవర్ధన గిరిని చిటికెన వేలితో ఎత్తిన కృష్ణుడు]
+moonlight, mist, wide
+
+[కాళియ మర్దనంతో యమునా నదిని శుద్ధి చేసిన కథ]
+moonlight, mist
+
+[అర్జునుని ఏకాగ్రతను పరీక్షించిన గురువు ద్రోణుడు]
+golden hour, slow push
+
+[కర్ణుని దానగుణాన్ని పరీక్షించిన ఇంద్రుడు]
+golden hour, mist
+
+[ధర్మరాజు సత్యవాక్యం నిలిచిన క్షణం]
+soft light, wide
+
+[ఏకలవ్యుని గురుభక్తి వెనుక ఉన్న పట్టుదల]
+soft light, slow push
+
+[అభిమన్యుని పద్మవ్యూహ ధైర్యం]
+golden hour, mist
+
+[భీముని బలం మరియు బకాసురుని కథ]
+moonlight, wide
+
+[విదురుని నీతి వాక్యాలలోని జీవన సత్యం]
+soft light, slow push
+
+[సముద్ర మథనంలో హాలాహలం మింగిన శివుడు]
+moonlight, mist, wide
+
+[భగీరథుని తపస్సుతో భూమికి దిగిన గంగానది]
+golden hour, mist, wide
+
+[మార్కండేయుని భక్తికి దిగివచ్చిన పరమశివుడు]
+moonlight, petals
+
+[ప్రహ్లాదుని నమ్మకాన్ని నిలబెట్టిన నరసింహ స్వామి]
+golden hour, mist
+
+[ధ్రువ నక్షత్రంగా నిలిచిన చిన్నారి పట్టుదల]
+moonlight, fireflies
+
+[వామన అవతారంలో మూడు అడుగుల రహస్యం]
+golden hour, wide
+
+[గజేంద్ర మోక్షంలో భక్తుని పిలుపుకు అందిన సాయం]
+moonlight, petals, mist
+
+[సావిత్రి పట్టుదలతో తిరిగి పొందిన సత్యవంతుని ప్రాణం]
+soft light, petals
+
+[నచికేతుడు యమధర్మరాజును అడిగిన మూడు వరాలు]
+moonlight, slow push
+
+[రంతిదేవుని ఆకలి వేళ చూపిన దయాగుణం]
+soft light, mist
+
+[శిబి చక్రవర్తి పావురం కోసం చేసిన త్యాగం]
+golden hour, petals
+
+[వినాయకునికి తల్లిదండ్రులే ప్రపంచమని నిరూపించిన ప్రదక్షిణ]
+soft light, petals
+
+[రాత్రి ఆకాశంలో మినుగురు పురుగుల వెలుగు రహస్యం]
+moonlight, fireflies
+
+[ఒక్క విత్తనం మహావృక్షంగా మారిన ప్రయాణం]
+golden hour, slow push
+
+[చీమల క్రమశిక్షణ నేర్పే పెద్ద పాఠం]
+soft light, slow push
+
+[ఎండిన చెరువు మళ్లీ నిండిన తొలకరి రాత్రి]
+moonlight, mist, fireflies
+
+[పాత పుస్తకంలో దొరికిన తాతయ్య డైరీ]
+soft light, slow push
+
+[చివరి బస్సు మిస్సయిన రాత్రి దొరికిన మంచి స్నేహం]
+moonlight, mist
+
+[వంద రూపాయల నోటుతో మొదలైన నిజాయితీ పరీక్ష]
+soft light, slow push
+
+[మౌనంగా ఉండి గెలిచిన తెలివైన మంత్రి]
+soft light, wide
+
+[పగిలిన కుండతో నీళ్లు మోసిన తోటమాలి కథ]
+golden hour, petals
+
+[రెండు తోడేళ్ల మధ్య మనసులో జరిగే పోరాటం]
+moonlight, mist
+
+[నిజమైన ధనవంతుడు ఎవరో చెప్పిన సాధువు]
+soft light, slow push
+
+[కోపాన్ని తగ్గించుకోవడానికి మేకులు కొట్టిన బాలుడు]
+soft light, wide
+
+[ఖాళీ కుర్చీ విలువ తెలిసిన వ్యాపారి]
+soft light, slow push
+
+[చిన్న దీపం చీకటి గదిని మార్చిన క్షణం]
+moonlight, fireflies
+
+[సమయం విలువ చెప్పిన పాత గడియారం]
+soft light, slow push
+
+[అమ్మ చేతి గోరుముద్దలలో దాగిన జ్ఞాపకం]
+soft light, slow push
+
+[నాన్న పాత సైకిల్ నేర్పిన జీవిత పాఠం]
+golden hour, wide
+
+[పల్లెటూరి బడి గంటతో మొదలైన కల]
+golden hour, wide
+
+[రైలు కిటికీలోంచి కనిపించిన పచ్చని పొలాలు]
+golden hour, wide, mist
+
+[వెన్నెల రాత్రి అరుగు మీద తాతయ్య కథలు]
+moonlight, fireflies
+
+[వర్షంలో తడిసిన కాగితపు పడవ ప్రయాణం]
+soft light, mist
+
+[మట్టి ప్రమిదలో వెలిగిన దీపావళి ఆశ]
+moonlight, fireflies
+
+[పూల తోటలో ఒక రోజు నేర్పిన ప్రశాంతత]
+golden hour, petals
+
+[నిశ్శబ్దంగా సహాయం చేసిన అపరిచితుడు]
+soft light, mist
+
+[ఓటమి తర్వాత మళ్లీ లేచిన కుమ్మరి చక్రం]
+golden hour, slow push
+
+[ఒక కప్పు టీ వెనుక ఉన్న రైతు శ్రమ]
+golden hour, mist
+
+[తెల్లవారుజామున నిద్రలేచే అలవాటు మార్చిన జీవితం]
+golden hour, mist, wide
+
+[చిన్న పొదుపుతో పెద్ద కలను నిజం చేసిన కుటుంబం]
+soft light, slow push
+
+[పుకార్లను నమ్మకుండా నిజాన్ని తెలుసుకున్న ఊరు]
+soft light, wide
+
+[ప్రకృతికి కృతజ్ఞత చెప్పిన సంక్రాంతి ఉదయం]
+golden hour, petals, wide
+
+[కాకతీయ చెరువుల గొలుసుకట్టు నీటి ఇంజనీరింగ్]
+golden hour, wide, mist
+
+[విజయనగర కాలం నాటి రహదారులు మరియు సత్రాలు]
+golden hour, wide
+
+[తాళపత్ర గ్రంథాలను కాపాడిన పాతకాలపు పండితులు]
+soft light, slow push
+
+[గ్రామ సభలో అందరూ కలిసి తీసుకున్న న్యాయమైన తీర్పు]
+soft light, wide
+
+[రేపటి తరం కోసం విత్తన బ్యాంకు పెట్టిన రైతు కూతురు]
+golden hour, petals, wide
