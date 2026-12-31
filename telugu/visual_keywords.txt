@@ -8,6 +8,18 @@
 # Editing this file does not publish a Short.
 [*]
 slow push
+# Active rendering effects. Remove a line to disable that effect.
+textures
+roughness map
+normal map
+ambient occlusion
+key light
+subsurface scattering
+emission and bloom
+planar reflection
+volumetric light
+depth of field
+filmic tone mapping
 
 [చెరువు కట్ట కాపాడిన పాతకాలపు రైతు]
 golden hour, wide, mist

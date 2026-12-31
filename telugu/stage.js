@@ -258,6 +258,8 @@ function makeStage(canvas, story, font) {
     }
   }
   const tags = story.style || []
+  const materials = typeof makeMaterials==='function'?makeMaterials:require('./materials.js')
+  const fx=materials(canvas,c,tags,S)
   const light = tags.filter(x=>['moon','gold','soft'].includes(x)).at(-1)
   const camera = tags.filter(x=>x==='wide'||x==='push').at(-1)
   const lightSide=seeded(story.title)()>.5
@@ -341,12 +343,13 @@ function makeStage(canvas, story, font) {
     if(scene==='library')study(scene,t)
     if(dark)box(-60,-80,700,1120,'#12225155')
     if(light==='gold'&&!dark)box(-55,-55,660,1100,grad(40,750,'#fd75415e','#ffbc5914'))
-    if(indoor){
+    if(indoor&&!tags.includes('shafts')){
       for(let j=0;j<3;j++){
         const a=51+j*52
         path([a,242,a+38,242,a+390,758,a+308,758],grad(230,530,dark?'#b0dbff46':'#fff6bc60','#ffeaad0b'))
       }
     }
+    fx.environment(scene,t,x,dark)
     if(!dark && !indoor && !scene.startsWith('farm') && scene!=='forest'){
       for(let j=0;j<4;j++){
         const bx=695-((t*16+j*22)%820), by=181+12*sin(j*5)+j*6, wing=4*sin(6*t+j)
@@ -398,6 +401,7 @@ function makeStage(canvas, story, font) {
     const bump=walking?-Math.abs(phase)*(running?15:9):working?6+reach*8:crouching?23+5*beat:happy?-Math.max(0,beat)*8:breath*2
     const tilt=working?(f?.075:.055)+reach*.035:crouching?.12:action==='survey'||action==='think'?.045:walking?(running?.14:.07):active?.055*beat:0
     save();at(x,y);c.scale(dir*k*style.build,k*style.height)
+    fx.occlusion(0,1,113,19)
     for(let i=0;i<4;i++)oval(-9-i*6,3,66+i*12,8+i*3,'#30153128')
     for(let j of [-1,1]){
       const stride=walking?sin(t*cadence+j*PI/2)*(running?30:19):working?j*6:0
@@ -453,6 +457,7 @@ function makeStage(canvas, story, font) {
       q(-hem+3,-40,0,-27,hem-3,-40,trim,5)
     }
     box(-47,-171,94,91,dress,ink,24)
+    fx.cloth()
     if(style.outfit==='sari'||style.outfit==='shawl'){
       path([-36,-166,44,-96,51,-66,26,-73,-50,-139],trim,ink)
       q(-42,-144,2,-109,45,-81,gold,3)
@@ -500,10 +505,11 @@ function makeStage(canvas, story, font) {
       else oval(-59,-42,31,39,hair,ink)
     }
     for(let j of [-1,1]){
-      oval(j*72,9,14,20,skin,ink)
+      oval(j*72,9,14,20,skin,ink);fx.ear(j*72)
       if(f||epic)oval(j*76,27,7,10,gold,ink)
     }
     oval(0,0,style.faceWidth,style.faceHeight,grad(-57,125,style.highlight,skin),ink)
+    fx.face(style,dir)
     q(-style.faceWidth+4,-9,-style.faceWidth+1,25,-style.faceWidth+22,43,'#fff1bbe0',2.8)
     if(style.headwear==='wrap'){
       oval(-5,-62,82,36,style.lower,ink,-.06)
@@ -576,6 +582,7 @@ function makeStage(canvas, story, font) {
       c.rotate(.65);box(-10,-34,20,126,gold,ink,5);box(2,52,40,21,gold,ink);box(0,80,30,14,gold,ink)
       oval(0,-59,41,41,gold,ink);oval(0,-59,22,22,'#352336',ink)
     }else if(id==='lamp'){
+      fx.bloom(0,-35,150+6*sin(t*8))
       oval(0,-26,70,78,'#ffc74650');oval(0,-29,25,54,'#ff981f');oval(0,-20,13,36,'#fff997')
       box(-72,22,144,21,gold,ink,9);path([-65,43,65,43,24,79,-24,79],'#de7022',ink)
     }else if(id==='letter'){
@@ -588,6 +595,7 @@ function makeStage(canvas, story, font) {
       back()
       path([-99,-62,0,7,99,-62,99,66,-99,66],grad(-62,130,'#ffd78b','#efa050'),ink,3)
       path([-99,66,0,-2,99,66],'#ffd384',ink,2)
+      fx.surface('paper',-98,-60,196,124,.68)
       oval(0,10,16,16,'#b82332',ink)
     }else{
       box(-93,-76,186,152,'#c57437',ink,10);box(-81,-64,162,128,'#153f44',ink,6)
@@ -624,6 +632,8 @@ function makeStage(canvas, story, font) {
     if(scene!=='library')world(scene,time,u,action)
     else box(-60,-60,670,1100,grad(530,530,'#bc906e','#66535a'))
     lighting(scene,time,pan)
+    fx.reflection(scene,time)
+    fx.focus(face,insert)
     for(let f of [true,false]){
       const gender=f?'f':'m',active=who===gender,featured=focus===gender
       if(face&&!featured)continue
@@ -656,6 +666,7 @@ function makeStage(canvas, story, font) {
       c.globalAlpha=opacity;box(-30,-30,600,1020,'#120e2885');prop(shot,time,u);c.globalAlpha=1
     }
     back()
+    fx.tone()
     const previous=story.rows?.[rowIndex-1]?.line?.[0]
     if(previous&&previous!==scene&&u<.08){
       c.globalAlpha=.48*(1-ease(u/.12));box(0,0,540,960,memory?'#ead09a':'#17283d');c.globalAlpha=1

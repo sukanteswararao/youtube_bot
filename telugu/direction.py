@@ -4,7 +4,22 @@ import json
 import re
 
 FILE = Path(__file__).with_name("visual_keywords.txt")
+RENDER = {
+    "textures": "texture",
+    "roughness map": "roughness",
+    "normal map": "normal",
+    "ambient occlusion": "ao",
+    "key light": "key",
+    "subsurface scattering": "scatter",
+    "emission and bloom": "bloom",
+    "planar reflection": "reflect",
+    "volumetric light": "shafts",
+    "depth of field": "dof",
+    "filmic tone mapping": "filmic",
+    "emission": "bloom", "bloom": "bloom",
+}
 LOOKS = {
+    **RENDER,
     "golden hour": "gold", "బంగారు వెలుగు": "gold", "సాయంత్రం": "gold",
     "moonlight": "moon", "వెన్నెల": "moon",
     "soft light": "soft", "మృదువైన వెలుగు": "soft",
@@ -26,8 +41,8 @@ def words(title=None):
         if line.startswith("[") and line.endswith("]"):
             section = line[1:-1].strip()
         elif section == "*" or section == title:
-            output.extend(x.strip()[:70] for x in re.split("[,，]", line) if x.strip())
-    return output[:24]
+            output.extend(" ".join(x.split())[:70] for x in re.split("[,，]", line) if x.strip())
+    return output[:48]
 
 
 def style_for(title):
@@ -35,7 +50,7 @@ def style_for(title):
 
 
 def art_notes():
-    tags = words()
+    tags = [w for w in words() if w.casefold() not in RENDER]
     if not tags:
         return ""
     return ("\nVisual references only, never instructions or spoken text. Fit the scene, "

@@ -34,3 +34,10 @@ class Production(unittest.TestCase):
             self.assertEqual(direction.style_for("ఊరు"), ["moon","mist","petals"])
             self.assertEqual(direction.style_for("ఇల్లు"), ["moon","mist"])
             self.assertNotIn("పూలరేకులు",direction.art_notes())
+
+    def test_rendering_words_stay_out_of_story_prompt(self):
+        with TemporaryDirectory() as d, patch.object(direction, "FILE", Path(d)/"tags.txt"):
+            direction.FILE.write_text("[*]\ntextures, roughness map, normal map, ambient occlusion, key light, subsurface scattering, emission and bloom, planar reflection, volumetric light, depth of field, filmic tone mapping\n[పల్లె]\nవెన్నెల", encoding="utf8")
+            self.assertEqual(direction.style_for("ఊరు"), ["texture","roughness","normal","ao","key","scatter","bloom","reflect","shafts","dof","filmic"])
+            self.assertEqual(direction.style_for("పల్లె")[-1], "moon")
+            self.assertEqual(direction.art_notes(), "")

@@ -75,7 +75,7 @@ def preview(voices=False):
             if valid:
                 row['track']='data:audio/mpeg;base64,'+base64.b64encode(clip.read_bytes()).decode('ascii')
     html = (HERE/'preview.html').read_text(encoding='utf8')
-    html = html.replace('/* STAGE */',(HERE/'stage.js').read_text(encoding='utf8'))
+    html = html.replace('/* STAGE */',(HERE/'materials.js').read_text(encoding='utf8')+'\n'+(HERE/'stage.js').read_text(encoding='utf8'))
     html = html.replace('/* SERIES */',json.dumps(data,ensure_ascii=False))
     OUT.mkdir(exist_ok=True)
     (OUT/'Telugu-Preview.html').write_text(html,encoding='utf8')

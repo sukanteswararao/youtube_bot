@@ -64,3 +64,40 @@ test('new city, historical, interior and nature scenes animate safely',()=>{
   const draw=makeStage({width:1080,getContext:()=>ctx},{title:'కొత్త కథ',kind:'special',part:1,rows:rows.map(line=>({line}))},'Noto Sans Telugu')
   for(const [i,r] of rows.entries())for(const u of [0,.25,.66,.99])assert.doesNotThrow(()=>draw(r,i*5+u*4,u,.7,'తెలుగు కథ',i))
 })
+
+test('material and lighting controls each change a rendered frame',()=>{
+  let createCanvas
+  try {({createCanvas}=require('@napi-rs/canvas'))}
+  catch(err){if(err.code==='MODULE_NOT_FOUND')return;throw err}
+  const style=["texture","roughness","normal","ao","key","scatter","bloom","reflect","shafts","dof","filmic"]
+  const line=['library','m','face','smile','తాతయ్య']
+  function frame(tags, row=line){
+    const canvas=createCanvas(270,480)
+    const draw=makeStage(canvas,{...story,style:tags},'Noto Sans Telugu')
+    draw(row,1.8,.5,.6,'',0)
+    return canvas.toBuffer('image/png')
+  }
+  for(const key of style){
+    const row=key==='reflect'?['river','n','wide','smile','నీరు']:line
+    assert.ok(!frame(style,row).equals(frame(style.filter(x=>x!==key),row)),key)
+  }
+  assert.ok(frame(style).equals(frame(style)),'same time and camera must be deterministic')
+})
+
+test('tone mapping preserves frame coordinates at preview and production scales',()=>{
+  let createCanvas
+  try {({createCanvas}=require('@napi-rs/canvas'))}
+  catch(err){if(err.code==='MODULE_NOT_FOUND')return;throw err}
+  for(const scale of [.8,2]){
+    const canvas=createCanvas(540*scale,960*scale)
+    const c=canvas.getContext('2d')
+    const fx=require('./materials.js')(canvas,c,['filmic'],scale)
+    c.scale(scale,scale)
+    c.fillStyle='#182333';c.fillRect(0,0,540,960)
+    c.fillStyle='#feb840';c.fillRect(285,405,45,60)
+    fx.tone()
+    const red=(x,y)=>c.getImageData(x*scale,y*scale,1,1).data[0]
+    assert.ok(red(306,433)>220 && red(250,410)<40 && red(387,500)<40)
+    assert.ok(Math.abs(c.getTransform().a-scale)<.0001)
+  }
+})
