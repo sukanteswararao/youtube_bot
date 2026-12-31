@@ -1,6 +1,6 @@
 # Telugu Story Bot
 
-Original Telugu animated stories with voiceover, captions, descriptions and relevant hashtags. Supports a serial every other day at 6:30 AM IST, personal story submissions, and coordinated YouTube Shorts / Instagram Reels publishing.
+Original Telugu animated stories with voiceover, captions, descriptions and relevant hashtags. Supports a serial every other day at 6:30 PM IST, personal story submissions, and coordinated YouTube Shorts / Instagram Reels publishing.
 
 ## Start here
 
