@@ -381,8 +381,8 @@ def main():
         return record_external(state,args.record_external)
     now=datetime.now(IST)
     day=now.date().isoformat()
-    if not args.special_only and (not regular_date(day) or (now.hour,now.minute)<(6,30)):
-        print('Outside the publishing window. Regular uploads run every other day at 06:30 IST.')
+    if not args.special_only and (not regular_date(day) or (now.hour,now.minute)<(18,30)):
+        print('Outside the publishing window. Regular uploads run every other day at 18:30 IST.')
         return
     publish(state,day,special_only=args.special_only,regular_slot=not args.special_only)
 

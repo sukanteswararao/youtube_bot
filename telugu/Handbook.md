@@ -6,7 +6,7 @@ Use these eleven workflows in this YouTube Bot project. Type `/yt` as a chat mes
 
 For a first run, allow about ten minutes, have the channel link and three of your best videos ready, then try `/yt-script Why does an egg float in salt water?` Expect five scored openings, one recommendation and a complete script. In a separate chat, attach this handbook and ask the assistant to follow the relevant section. Python checks require the project files and a Python 3 runtime.
 
-These workflows prepare drafts for review. They never publish, schedule, change credentials, reply publicly or write to the custom-story folder. Preserve the [21 Telugu production rules](RULES.md) and existing bot behavior. The regular YouTube and Instagram target is every other day at 6:30 AM IST. A newly committed custom story remains an immediate extra, including on a gap day. Keep the upgraded render separate until the owner reviews it.
+These workflows prepare drafts for review. They never publish, schedule, change credentials, reply publicly or write to the custom-story folder. Preserve the [21 Telugu production rules](RULES.md) and existing bot behavior. The regular YouTube and Instagram target is every other day at 6:30 PM IST. A newly committed custom story remains an immediate extra, including on a gap day. Keep the upgraded render separate until the owner reviews it.
 
 ## 2. Shared voice and evidence
 
