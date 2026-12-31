@@ -45,6 +45,10 @@ LABELS['special_serial']=LABELS['special']
 MAX_CUSTOM_PARTS = 20  # Bound one generated script for reliable validation/rendering.
 
 
+from channel_rules import DIRECTOR
+DIRECTING_RULES += "\n" + DIRECTOR
+
+
 def pilot():
     name, raw = (HERE / 'pilot.txt').read_text(encoding='utf8').split('\n', 1)
     parts = []

@@ -309,7 +309,8 @@ def publish(state, day, special_only=False, regular_slot=False):
             checkpoint(state)
         story=validate(state['current'],state['titles'])
         i=state['index']
-    info=metadata(story,i)
+    from channel_rules import review_metadata
+    info=review_metadata(metadata(story,i), story['kind'] in ('factual','real'))
     movie=render(story,i)
     # Process privately, then reserve both public operations.
     container=reels.prepare(movie,info) if reels else None

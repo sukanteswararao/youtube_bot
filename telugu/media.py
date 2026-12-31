@@ -18,16 +18,11 @@ STEP = RATE // FPS
 OUT = HERE.parent / "telugu_output"
 
 
+from channel_rules import check_scene, groups, spoken_lines
+
+
 def captions(text):
-    lines = []
-    for word in text.split():
-        if lines and len(lines[-1])+len(word)<24:
-            lines[-1] += ' '+word
-        else:
-            lines.append(word)
-    chunks = ['\n'.join(lines[i:i+2]) for i in range(0,len(lines),2)]
-    weights = [len(s) for s in chunks]
-    return [dict(text=s,end=sum(weights[:i+1])/sum(weights)) for i,s in enumerate(chunks)]
+    return groups(text)
 
 
 def closing(index, count):
@@ -43,7 +38,7 @@ def timeline(story, index):
     part = story['parts'][index]
     rows = [dict(line=line, caps=captions(line[-1]),
                  frames=round(max(2.4,len(line[-1].split())*.49)*FPS))
-            for line in part['lines']]
+            for line in spoken_lines(story,part)]
     # Spoken invitation only. Keep all numbering off screen, including captions.
     end = [rows[-1]['line'][0], 'f', 'face', 'smile', closing(index,len(story['parts']))]
     rows.append(dict(line=end, caps=[dict(text='',end=1)], frames=6*FPS, outro=True))
@@ -54,8 +49,8 @@ def timeline(story, index):
         m_child=any(word in combined for word in ('బాలుడు','చిన్నబ్బాయి')),
         m_elder=any(word in combined for word in ('తాత','వృద్ధుడు')),
         f_elder=any(word in combined for word in ('అవ్వ','అమ్మమ్మ','వృద్ధురాలు')))
-    return dict(title=story['title'], kind=story['kind'], part=index+1,
-                name=part['title'], fps=FPS, rows=rows, cast_context=cast_context)
+    return check_scene(dict(title=story['title'], kind=story['kind'], part=index+1,
+                name=part['title'], fps=FPS, rows=rows, cast_context=cast_context))
 
 
 def preview(voices=False):
@@ -181,10 +176,13 @@ def audio(ep, directory, recorded=None):
         rms=np.sqrt(np.mean(samples.reshape(-1,STEP)**2,axis=1))
         r.update(frames=frames,levels=np.minimum(1,rms*5).round(3).tolist())
         # Place caption changes at a nearby speech pause.
-        for cap in r['caps'][:-1]:
+        previous=0
+        for k,cap in enumerate(r['caps'][:-1]):
             center=int(cap['end']*(frames-4))
-            lo=max(2,center-5)
-            cap['end']=(lo+int(np.argmin(rms[lo:center+6])))/frames
+            lo=max(previous+1,center-5)
+            hi=min(frames-(len(r['caps'])-k-1)+1, max(lo+1,center+6))
+            previous=lo+int(np.argmin(rms[lo:hi]))
+            cap['end']=previous/frames
         if r['line'][2]=='bell':
             t=np.arange(len(samples))/RATE
             for start in (.03,.49,.95) if i==0 else (.05,):
@@ -231,6 +229,7 @@ def render(story, index, recorded=None, output='short.mp4'):
         config.write_text(json.dumps(ep),encoding='utf8')
         sp.run(['node',str(HERE/'render.cjs'),str(config),str(OUT/'cover.png')],check=True)
         audio(ep,folder,recorded)
+        check_scene(ep)
         config.write_text(json.dumps(ep),encoding='utf8')
         env={k:v for k,v in os.environ.items() if k not in
              ('GEMINI_API_KEY','ELEVEN_API_KEY','TOKEN_PICKLE_BASE64','YOUTUBE_TOKEN_JSON',

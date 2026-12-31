@@ -517,8 +517,22 @@ function makeStage(canvas, story, font) {
     if(!caption)return
     box(0,679,540,281,grad(679,218,'#10142a00','#10142aeb'))
     box(26,723,446,99,'#13162bec',null,18)
-    const lines=caption.split('\n')
-    lines.forEach((line,i)=>label(line,249,777+38*(i-(lines.length-1)/2),29,i?'#ffe183':'white',419))
+    const phrase=caption.trim().split(/\s+/).join(' ')
+    const words=phrase.split(' ')
+    const key=words.reduce((k,w,i)=>w.length>words[k].length?i:k,0)
+    let size=33
+    do {c.font='bold '+size--+'px "'+font+'"'} while(c.measureText(phrase).width>415 && size>12)
+    const space=c.measureText(' ').width
+    const widths=words.map(w=>c.measureText(w).width)
+    const width=widths.reduce((a,b)=>a+b,0)+space*(words.length-1)
+    if(width>419){label(phrase,249,777,28,'white',419);return}
+    let left=249-width/2
+    c.textAlign='left'; c.textBaseline='middle'
+    words.forEach((word,i)=>{
+      c.fillStyle=i===key?'#ffab42':'#fff'
+      c.fillText(word,left,777)
+      left+=widths[i]+space
+    })
 
   }
 }
