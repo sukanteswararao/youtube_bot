@@ -50,7 +50,8 @@ def timeline(story, index):
         m_elder=any(word in combined for word in ('తాత','వృద్ధుడు')),
         f_elder=any(word in combined for word in ('అవ్వ','అమ్మమ్మ','వృద్ధురాలు')))
     from direction import style_for
-    return check_scene(dict(style=style_for(story['title']),title=story['title'], kind=story['kind'], part=index+1,
+    style_title=story.get('visual_title',story['title'])
+    return check_scene(dict(style=style_for(style_title),title=story['title'], kind=story['kind'], part=index+1,
                 name=part['title'], fps=FPS, rows=rows, cast_context=cast_context))
 
 

@@ -1,4 +1,4 @@
-"""Plain-text creative direction, independent from the custom story queue."""
+"""Visual direction and scheduled story ideas, separate from immediate submissions."""
 from pathlib import Path
 import json
 import re
@@ -29,6 +29,20 @@ LOOKS = {
     "petals": "petals", "పూలరేకులు": "petals",
     "mist": "mist", "పొగమంచు": "mist",
 }
+
+
+def story_titles():
+    """Only Telugu section headings are prompts. Ignore comments and effect lines."""
+    if not FILE.is_file():
+        return []
+    titles = {}
+    for line in FILE.read_text(encoding="utf-8-sig").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line.startswith("[") and line.endswith("]"):
+            title = line[1:-1].strip()
+            if re.fullmatch(r"[ఁ-౿ \u200c\u200d.,!?…“”‘’\-–—]{2,120}", title) and re.search("[అ-హ]", title):
+                titles.setdefault(" ".join(title.split()), title)
+    return list(titles.values())
 
 
 def words(title=None):

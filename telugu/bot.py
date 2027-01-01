@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 
 from media import preview, render
 from social import Reels, audience
-from stories import HERE, create, validate, metadata, special_story, special_source, standalone
+from stories import HERE, create, validate, metadata, special_story, special_source, standalone, next_visual_title
 
 ROOT = HERE.parent
 STATE = ROOT/'telugu_state.json'
@@ -110,6 +110,8 @@ def complete(state, story, i, day, video, media_id, special_key=None, filler_key
     state['last_regular_day']=state.get('last_regular_day',state['last_day']) if state['receipts'][-1]['extra'] else day
     state.update(pending=None,last_day=day,last_video=video,last_reel=media_id)
     if filler_key:
+        if story.get('visual_title'):
+            state['receipts'][-1]['visual_title']=story['visual_title']
         state.setdefault('filler_titles',[]).append(story['title'])
         if story['kind']=='factual' and story['source'] not in state.setdefault('sources',[]):
             state['sources'].append(story['source'])
@@ -288,16 +290,22 @@ def publish(state, day, special_only=False, regular_slot=False):
         state['custom_current']=fresh
         checkpoint(state)
     special_key=filler_key=None
+    # A saved script always wins over a fresh draw, including on a later retry.
+    filler=state.get('filler_current')
+    visual_title=next_visual_title(state) if regular_slot and not custom and not filler else None
     if custom and part_due(day,custom.get('last_part_day') or (state['last_day'] if custom['index'] else None),len(custom['story']['parts']),regular_slot):
         story=validate(custom['story'])
         i=custom['index']
         special_key=custom['key']
-    elif custom or (state['index'] and not part_due(day,state.get('regular_last_part_day',state['last_day']),len(state['current']['parts']))):
+    elif filler or visual_title or custom or (state['index'] and not part_due(day,state.get('regular_last_part_day',state['last_day']),len(state['current']['parts']))):
         # Fill the gap with a separate complete original story, not a repeat
         # or an early episode. Save its script before any publication.
-        filler=state.get('filler_current')
         if not filler:
-            filler=dict(key=day,story=standalone(dict(state,themes=audience_interests(state,reels,service)),day))
+            if visual_title:
+                script=standalone(state,day,visual_title=visual_title)
+            else:
+                script=standalone(dict(state,themes=audience_interests(state,reels,service)),day)
+            filler=dict(key=day,story=script)
             state['filler_current']=filler
             checkpoint(state)
         story=validate(filler['story'])

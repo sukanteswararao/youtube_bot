@@ -4,8 +4,9 @@
 # Camera: slow push, wide
 # Details: fireflies, petals, mist
 # Other global phrases guide new AI scripts only. Do not put secrets or stories here.
-# To apply a supported effect to one story, add [exact Telugu title] and keywords below it.
-# Editing this file does not publish a Short.
+# Each [Telugu title] below is also a story idea. Put its effects on the following line.
+# After two ordinary posts the bot draws one unused idea for a standalone Short.
+# Editing this file never triggers an immediate upload. Use custom_stories for that.
 [*]
 slow push
 # Active rendering effects. Remove a line to disable that effect.

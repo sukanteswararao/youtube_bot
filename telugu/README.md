@@ -1,5 +1,15 @@
 # తెలుగు కథలు
 
+## Scheduled story ideas
+
+Keep global effects under `[*]` in [visual_keywords.txt](visual_keywords.txt).
+Each Telugu heading in brackets supplies a story idea. List its effects underneath.
+After two ordinary uploads, the next available regular slot uses one randomly
+chosen unused heading. Extra posts do not count. Custom stories take priority.
+The series resumes at the same episode, and an exhausted list leaves the series running.
+The full heading controls the visuals even when the generated screen title is shorter.
+Only a completed publication marks the idea used. Editing this file alone never posts.
+
 ## Custom story and migration to automatic publishing
 
 - Add your own story in [custom_stories](custom_stories/README.md). One `.txt` file is one submission. Paste `Title:`, `Theme:` and optional `Parts: 1-20` (or `Parts: auto`) to generate an original connected Telugu series, or paste a full story to split it according to its length. New custom submissions publish immediately, even as an extra upload on an already-published day; previously active serials resume safely. Following episodes use regular slots at least two calendar days apart.

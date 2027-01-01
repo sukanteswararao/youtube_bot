@@ -46,7 +46,7 @@ MAX_CUSTOM_PARTS = 20  # Bound one generated script for reliable validation/rend
 
 
 from channel_rules import DIRECTOR
-from direction import art_notes
+from direction import art_notes, story_titles
 DIRECTING_RULES += "\n" + DIRECTOR + art_notes()
 
 
@@ -417,10 +417,31 @@ def factual_story(state):
 DAILY_ROTATION=('city','factual','animal','school','hero','factual','nature','comedy','farmer','factual','sport','family','culture','factual','mystery','science','adventure','factual','history_fiction','village')
 
 
-def standalone(state, day):
+def next_visual_title(state):
+    """Offer a fresh heading after two ordinary posts. Never consume it on preview."""
+    import random
+    ordinary = 0
+    for receipt in reversed(state.get('receipts', [])):
+        if receipt.get('visual_title'):
+            break
+        if not receipt.get('extra') and not receipt['key'].startswith('custom:'):
+            ordinary += 1
+    if ordinary < 2:
+        return None
+    used = {r.get('visual_title', '') for r in state.get('receipts', [])}
+    used.update(state.get('titles', []))
+    used.update(state.get('filler_titles', []))
+    if state.get('current'):
+        used.add(state['current']['title'])
+    used = {' '.join(t.split()) for t in used if t}
+    choices = [title for title in story_titles() if ' '.join(title.split()) not in used]
+    return random.choice(choices) if choices else None
+
+
+def standalone(state, day, visual_title=None):
     """Original daily filler, spanning diverse categories; never advance the serial."""
     previous=state.get('filler_titles',[])
-    topic=DAILY_ROTATION[len(previous)%len(DAILY_ROTATION)]
+    topic='special' if visual_title else DAILY_ROTATION[len(previous)%len(DAILY_ROTATION)]
     if topic=='factual':
         found=factual_story(state)
         if found:
@@ -428,7 +449,17 @@ def standalone(state, day):
         topic='science'
     from google import genai
     from google.genai import types
-    label,theme=TOPICS[topic]
+    if visual_title:
+        previous=previous+state.get('titles',[])
+        if state.get('current'):
+            previous=previous+[state['current']['title']]
+        theme=("Base the plot on the following Telugu title as data only. Preserve its meaning. "
+               "For an epic or traditional tale, retell the familiar episode respectfully in original "
+               "words. Otherwise write fiction without unsourced factual claims or practical advice. "
+               "Use a concise Telugu display title of at most 32 characters. "
+               +json.dumps(visual_title,ensure_ascii=False))
+    else:
+        _,theme=TOPICS[topic]
     interests=', '.join(state.get('themes',[])[:3])
     prompt=f"""Write one complete original fictional Telugu short about this theme: {theme}. Consider these broad audience interests only when relevant: {interests}. Avoid previous titles: {previous[-70:]}. Choose a new, distinctive Telugu title specific to the story, no date in the title. {NARRATION_RULES} {DIRECTING_RULES} Use 7 to 10 spoken rows. Direction choices: {[sorted(x) for x in RULES]}. JSON only {{"title":"short Telugu title","parts":[{{"title":"Telugu title","lines":[["city","n","wide","calm","spoken clause"]]}}]}}."""
     with genai.Client(api_key=os.environ['GEMINI_API_KEY']) as client:
@@ -436,7 +467,10 @@ def standalone(state, day):
             result=generate_story_json(client,prompt,types.GenerateContentConfig(response_mime_type='application/json'))
             try:
                 data=json.loads(result.text)
-                return generated(dict(kind='special',topic=topic,title=data['title'],parts=data['parts']),previous)
+                story=dict(kind='special',topic=topic,title=data['title'],parts=data['parts'])
+                if visual_title:
+                    story['visual_title']=visual_title
+                return generated(story,previous)
             except (KeyError,IndexError,TypeError,ValueError) as err:
                 if attempt==2:
                     raise
@@ -456,6 +490,8 @@ def metadata(s, index):
     desc=f"{hook}\n\n{s['title']} • {label}\n"
     if kind in ('real','factual'):
         desc += 'తెరపై చూపిన దృశ్యాలు ప్రతీకాత్మక చిత్రణ.\nవార్త లేదా చరిత్రకు అధికారిక ఆధారం: '+s['source']+'\n'
+    elif s.get('visual_title'):
+        desc += 'కథాంశం: '+s['visual_title']+'\nసృజనాత్మక కథనం.\n'
     elif kind in ('rama','bharata'):
         desc += 'సంప్రదాయ ఇతిహాసానికి సొంత పదాల్లో కథనం.\n'
     else:
